@@ -1,4 +1,4 @@
-## Interface: 120007, 120100, 120105
+## Interface: 120007, 120100, 120105, 120107
 ## Title: |cffbe4ae9NerzorsBlacklistKeeper|r Chat Filters
 # ## Category: |cffbe4ae9NerzorsBlacklistKeeper|r
 ## Group: NerzorsBlacklistKeeper
@@ -11,7 +11,7 @@
 ## Notes-esES: Filtra mensajes del chat que contienen palabras configurables. Modo ocultar o censurar, activable por canal.
 ## Notes-ruRU: Фильтрует сообщения чата с настраиваемыми словами. Режим скрытия или цензуры, включается для каждого канала.
 ## Author: Nerzors
-## Version: 2.5.1
+## Version: 2.5.2
 ## Dependencies: NerzorsBlacklistKeeper_Data, NerzorsBlacklistKeeper
 ## SavedVariables: NerzorsBlacklistKeeperChatFiltersDB, NerzorsBlacklistKeeperChatHistoryDB
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Midnight_Logo

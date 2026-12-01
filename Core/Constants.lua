@@ -71,9 +71,9 @@ NBK.SOCIAL_LINKS = {
     {
         id      = "web",
         enabled = true,
-        url     = "https://nbk.nerzors.com/en/",
+        url     = "https://blacklistkeeper.com/en/",
         icon    = "social-web.png",
-        tooltip = "nbk.nerzors.com",
+        tooltip = "blacklistkeeper.com",
     },
     {
         id      = "discord",
@@ -99,7 +99,7 @@ NBK.SOCIAL_LINKS = {
     {
         id      = "feedback",
         enabled = true,
-        url     = "https://nbk.nerzors.com/en/feedback",
+        url     = "https://blacklistkeeper.com/en/feedback",
         icon    = "social-feedback.png",
         tooltip = "Feedback & Bug Report",
     },

@@ -1,4 +1,4 @@
-## Interface: 120007, 120100, 120105
+## Interface: 120007, 120100, 120105, 120107
 ## Title: |cffbe4ae9NerzorsBlacklistKeeper|r Group Finder
 # ## Category: |cffbe4ae9NerzorsBlacklistKeeper|r
 ## Group: NerzorsBlacklistKeeper
@@ -11,7 +11,7 @@
 ## Notes-esES: Muestra el estado de la lista negra en el buscador de grupos: resultados marcados, avisos al apuntarte y alertas de solicitantes.
 ## Notes-ruRU: Показывает статус блэклиста в поиске групп: отмеченные результаты, предупреждения при подаче заявки и оповещения о кандидатах.
 ## Author: Nerzors
-## Version: 2.5.1
+## Version: 2.5.2
 ## Dependencies: NerzorsBlacklistKeeper_Data, NerzorsBlacklistKeeper
 ## SavedVariables: NerzorsBlacklistKeeperGroupFinderDB
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Midnight_Logo

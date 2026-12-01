@@ -1,4 +1,4 @@
-## Interface: 120007, 120100, 120105
+## Interface: 120007, 120100, 120105, 120107
 ## Title: |cffbe4ae9NerzorsBlacklistKeeper|r Sync
 # ## Category: |cffbe4ae9NerzorsBlacklistKeeper|r
 ## Group: NerzorsBlacklistKeeper
@@ -11,7 +11,7 @@
 ## Notes-esES: Comparte la lista negra entre jugadores por el canal AddOn-Comm (susurro / hermandad). Añade la pestaña Compartir y los comandos /nbk share.
 ## Notes-ruRU: Обмен блэклистом между игроками через канал AddOn-Comm (шёпот / гильдия). Добавляет вкладку «Обмен» и команды /nbk share.
 ## Author: Nerzors
-## Version: 2.5.1
+## Version: 2.5.2
 ## Dependencies: NerzorsBlacklistKeeper_Data, NerzorsBlacklistKeeper
 ## SavedVariables: NerzorsBlacklistKeeperSyncDB
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Midnight_Logo

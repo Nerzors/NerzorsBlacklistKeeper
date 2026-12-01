@@ -202,8 +202,8 @@ NBK.WHATS_NEW = {
                         go = "settings:Notifications",
                     },
                     {
-                        en = "Thanks to everyone who tested the beta and sent in bugs and wishes - on our website nbk.nerzors.com, on Discord, GitHub and CurseForge!",
-                        de = "Danke an alle, die die Beta getestet und Fehler und Wünsche gemeldet haben - auf unserer Webseite nbk.nerzors.com, im Discord, auf GitHub und CurseForge!",
+                        en = "Thanks to everyone who tested the beta and sent in bugs and wishes - on our website blacklistkeeper.com, on Discord, GitHub and CurseForge!",
+                        de = "Danke an alle, die die Beta getestet und Fehler und Wünsche gemeldet haben - auf unserer Webseite blacklistkeeper.com, im Discord, auf GitHub und CurseForge!",
                     },
                 },
             },
@@ -315,8 +315,8 @@ NBK.WHATS_NEW = {
                         go = "list:ignore",
                     },
                     {
-                        en = "Thanks to everyone who tested the two betas and sent in bugs - on our website nbk.nerzors.com, on Discord, GitHub and CurseForge!",
-                        de = "Danke an alle, die die beiden Betas getestet und Fehler gemeldet haben - auf unserer Webseite nbk.nerzors.com, im Discord, auf GitHub und CurseForge!",
+                        en = "Thanks to everyone who tested the two betas and sent in bugs - on our website blacklistkeeper.com, on Discord, GitHub and CurseForge!",
+                        de = "Danke an alle, die die beiden Betas getestet und Fehler gemeldet haben - auf unserer Webseite blacklistkeeper.com, im Discord, auf GitHub und CurseForge!",
                     },
                 },
             },
@@ -449,8 +449,8 @@ NBK.WHATS_NEW = {
                 kind  = "note",
                 items = {
                     {
-                        en = "Thanks to everyone who tested the four betas and sent in bugs and wishes - on our website nbk.nerzors.com, on Discord, GitHub and CurseForge!",
-                        de = "Danke an alle, die die vier Betas getestet und Fehler und Wünsche gemeldet haben - auf unserer Webseite nbk.nerzors.com, im Discord, auf GitHub und CurseForge!",
+                        en = "Thanks to everyone who tested the four betas and sent in bugs and wishes - on our website blacklistkeeper.com, on Discord, GitHub and CurseForge!",
+                        de = "Danke an alle, die die vier Betas getestet und Fehler und Wünsche gemeldet haben - auf unserer Webseite blacklistkeeper.com, im Discord, auf GitHub und CurseForge!",
                     },
                 },
             },
@@ -561,8 +561,8 @@ NBK.WHATS_NEW = {
                 kind  = "note",
                 items = {
                     {
-                        en = "Thanks to everyone who tested the two betas! Please keep reporting anything odd on our website nbk.nerzors.com (report a bug, feedback) - or on Discord, GitHub or CurseForge.",
-                        de = "Danke an alle, die die beiden Betas getestet haben! Bitte melde Auffälligkeiten weiter auf unserer Webseite nbk.nerzors.com (Fehler melden, Feedback) - oder im Discord, auf GitHub oder CurseForge.",
+                        en = "Thanks to everyone who tested the two betas! Please keep reporting anything odd on our website blacklistkeeper.com (report a bug, feedback) - or on Discord, GitHub or CurseForge.",
+                        de = "Danke an alle, die die beiden Betas getestet haben! Bitte melde Auffälligkeiten weiter auf unserer Webseite blacklistkeeper.com (Fehler melden, Feedback) - oder im Discord, auf GitHub oder CurseForge.",
                     },
                 },
             },
@@ -688,8 +688,8 @@ NBK.WHATS_NEW = {
                 kind  = "note",
                 items = {
                     {
-                        en = "Thanks to everyone who tested the two betas! Please keep reporting anything odd on our website nbk.nerzors.com (report a bug, feedback) - or on Discord, GitHub or CurseForge.",
-                        de = "Danke an alle, die die beiden Betas getestet haben! Bitte melde Auffälligkeiten weiter auf unserer Webseite nbk.nerzors.com (Fehler melden, Feedback) - oder im Discord, auf GitHub oder CurseForge.",
+                        en = "Thanks to everyone who tested the two betas! Please keep reporting anything odd on our website blacklistkeeper.com (report a bug, feedback) - or on Discord, GitHub or CurseForge.",
+                        de = "Danke an alle, die die beiden Betas getestet haben! Bitte melde Auffälligkeiten weiter auf unserer Webseite blacklistkeeper.com (Fehler melden, Feedback) - oder im Discord, auf GitHub oder CurseForge.",
                     },
                 },
             },
