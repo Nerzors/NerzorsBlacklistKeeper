@@ -19,7 +19,8 @@ jobs:
           fetch-depth: 0
 
       - name: Package and release
-        uses: BigWigsMods/packager@master
+        # Pinned (NBK 3.0, branch v3): every tag builds the same way; update by hand
+        uses: BigWigsMods/packager@v2.7.0
         env:
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
