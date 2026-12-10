@@ -1,12 +1,18 @@
-local NBK = _G.NBK
-if not NBK then return end
+local V3 = _G.NBK
+if not V3 then return end
 
-NBK:RegisterLocaleStrings("ptBR", {
-    ["Group Finder warnings"]                              = "Avisos do Localizador de Grupos",
-    ["Enable Group Finder warnings"]                       = "Ativar avisos no Localizador de Grupos",
-    ["Flag blacklisted leaders in search results"]         = "Marcar líderes da lista negra nos resultados",
-    ["Warn before applying to a blacklisted leader"]       = "Avisar antes de se candidatar com um líder da lista negra",
-    ["Warn when a blacklisted player applies to my group"] = "Avisar quando um jogador da lista negra se candidatar ao meu grupo",
-    ["Highlight remembered players (Remember Me)"] = "Destacar jogadores favoritos",
-    ["LFG applicant |cff%s%s|r-%s is blacklisted (%s)"]    = "O candidato |cff%s%s|r-%s está na lista negra (%s)",
+V3.AddTexts("ptBR", {
+    ["%s applies to your group - on your blacklist: %s"] = "%s se candidatou ao seu grupo - na sua lista negra: %s",
+
+    ["In the group finder"] = "No Localizador de Grupos",
+    ["Warnings in the group finder"] = "Avisos no Localizador de Grupos",
+    ["Switches everything below together."] = "Liga e desliga tudo abaixo junto.",
+    ["Mark listed leaders"] = "Marcar líderes listados",
+    ["Red in the search results, with a line in the group's tooltip."] = "Em vermelho nos resultados, com uma linha na dica do grupo.",
+    ["Warn before I apply"] = "Avisar antes de eu me candidatar",
+    ["When the leader is on your blacklist. The sound is the one of the warnings above."] = "Quando o líder está na sua lista negra. O som é o dos avisos acima.",
+    ["Warn about applicants"] = "Avisar sobre candidatos",
+    ["When a listed player wants to join your group: a line in the chat, red in the list."] = "Quando um jogador listado quer entrar no seu grupo: uma linha no bate-papo, em vermelho na lista.",
+    ["Highlight remembered players"] = "Destacar jogadores favoritos",
+    ["Green, with your rating."] = "Em verde, com sua avaliação.",
 })

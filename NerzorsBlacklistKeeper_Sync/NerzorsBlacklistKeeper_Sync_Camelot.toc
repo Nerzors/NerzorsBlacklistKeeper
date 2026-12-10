@@ -1,22 +1,28 @@
 ## Interface: 16001
-## Title: |cffbe4ae9NerzorsBlacklistKeeper|r Sync
-# ## Category: |cffbe4ae9NerzorsBlacklistKeeper|r
-## Group: NerzorsBlacklistKeeper
-## Notes: Peer-to-peer blacklist sharing via the AddOn-Comm channel (whisper / guild). Adds the Sharing settings tab and /nbk share commands.
-## Notes-deDE: Teilen der Blacklist über den AddOn-Comm-Kanal (Flüstern / Gilde). Ergänzt den Reiter "Teilen" und die /nbk share Befehle.
-## Notes-itIT: Condivisione della lista nera tra giocatori tramite il canale AddOn-Comm (sussurro / gilda). Aggiunge la scheda Condivisione e i comandi /nbk share.
-## Notes-frFR: Partage de liste noire entre joueurs via le canal AddOn-Comm (chuchotement / guilde). Ajoute l'onglet Partage et les commandes /nbk share.
-## Notes-ptBR: Compartilhamento da lista negra entre jogadores pelo canal AddOn-Comm (sussurro / guilda). Adiciona a aba Compartilhar e os comandos /nbk share.
-## Notes-esMX: Comparte la lista negra entre jugadores por el canal AddOn-Comm (susurro / hermandad). Agrega la pestaña Compartir y los comandos /nbk share.
-## Notes-esES: Comparte la lista negra entre jugadores por el canal AddOn-Comm (susurro / hermandad). Añade la pestaña Compartir y los comandos /nbk share.
-## Notes-ruRU: Обмен блэклистом между игроками через канал AddOn-Comm (шёпот / гильдия). Добавляет вкладку «Обмен» и команды /nbk share.
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Sync
+## Notes: Module of Nerzors Blacklist Keeper: share entries with friends and your guild. Switch it in NBK's settings under Modules.
+## Notes-deDE: Modul von Nerzors Blacklist Keeper: Einträge mit Freunden und deiner Gilde teilen. Geschaltet wird es in NBKs Einstellungen unter Module.
+## Notes-esMX: Módulo de Nerzors Blacklist Keeper: comparte entradas con amigos y tu hermandad. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-esES: Módulo de Nerzors Blacklist Keeper: comparte entradas con amigos y tu hermandad. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-frFR: Module de Nerzors Blacklist Keeper : partage des entrées avec vos contacts et votre guilde. Se règle dans les réglages de NBK, sous Modules.
+## Notes-itIT: Modulo di Nerzors Blacklist Keeper: condividi voci con amici e con la tua gilda. Si attiva nelle impostazioni di NBK, in Moduli.
+## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: compartilhe entradas com amigos e sua guilda. Ligue ou desligue nas configurações do NBK, em Módulos.
+## Notes-ruRU: Модуль Nerzors Blacklist Keeper: обмен записями с друзьями и гильдией. Включается в параметрах NBK, в разделе «Модули».
 ## Author: Nerzors
-## Version: 2.5.2
-## Dependencies: NerzorsBlacklistKeeper_Data, NerzorsBlacklistKeeper
+## Version: 3.0.0-beta.1
+## Dependencies: NerzorsBlacklistKeeper
 ## SavedVariables: NerzorsBlacklistKeeperSyncDB
-## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Forever_Logo
+## Group: NerzorsBlacklistKeeper
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Forever
 ## Category: Social
 
-Locales\Locales.xml
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esMX.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
 Sync.lua
-SharingTab.lua
+SyncPage.lua

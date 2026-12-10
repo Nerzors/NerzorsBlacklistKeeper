@@ -1,8 +1,9 @@
-local NBK = _G.NBK
-if not NBK then return end
+local V3 = _G.NBK
+if not V3 then return end
 
-NBK:RegisterLocaleStrings("esES", {
+V3.AddTexts("esES", {
 
-    ["Tip: addon-whispers need the recipient online + a recent contact relationship (friend / guildmate / group / recent /w). If they see nothing, send them a normal whisper first or use Guild channel."]
-        = "Consejo: los susurros entre addons requieren que el destinatario esté conectado y que haya un contacto reciente (amigo / miembro de la hermandad / grupo / susurro reciente). Si no le llega nada, envíale primero un susurro normal o usa el canal de hermandad.",
+    ["Private entries stay here. The game delivers whispers of addons only to friends, guild and group mates, or after a normal whisper."] = "Las entradas privadas se quedan aquí. El juego solo entrega susurros de addons a amigos, hermandad y grupo, o después de un susurro normal.",
+
+    ["Tip: an addon whisper only arrives with friends, guild mates, group mates, or after a normal whisper."] = "Consejo: un susurro de addon solo llega a amigos, hermandad, grupo, o después de un susurro normal.",
 })

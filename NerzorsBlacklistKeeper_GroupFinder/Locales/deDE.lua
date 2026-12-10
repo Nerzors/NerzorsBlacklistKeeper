@@ -1,12 +1,18 @@
-local NBK = _G.NBK
-if not NBK then return end
+local V3 = _G.NBK
+if not V3 then return end
 
-NBK:RegisterLocaleStrings("deDE", {
-    ["Group Finder warnings"]                              = "Gruppensuche-Warnungen",
-    ["Enable Group Finder warnings"]                       = "Warnungen in der Gruppensuche aktivieren",
-    ["Flag blacklisted leaders in search results"]         = "Gelistete Anführer in Suchergebnissen markieren",
-    ["Warn before applying to a blacklisted leader"]       = "Warnen, bevor ich mich bei einem gelisteten Anführer bewerbe",
-    ["Warn when a blacklisted player applies to my group"] = "Warnen, wenn ein gelisteter Spieler meiner Gruppe beitreten will",
-    ["Highlight remembered players (Remember Me)"] = "Gemerkte Spieler hervorheben (Merken)",
-    ["LFG applicant |cff%s%s|r-%s is blacklisted (%s)"]    = "Gruppensuche-Bewerber |cff%s%s|r-%s ist auf der Sperrliste (%s)",
+V3.AddTexts("deDE", {
+    ["%s applies to your group - on your blacklist: %s"] = "%s bewirbt sich bei deiner Gruppe - steht auf deiner Blacklist: %s",
+
+    ["In the group finder"] = "In der Gruppensuche",
+    ["Warnings in the group finder"] = "Warnungen in der Gruppensuche",
+    ["Switches everything below together."] = "Schaltet alles darunter gemeinsam.",
+    ["Mark listed leaders"] = "Gelistete Anführer markieren",
+    ["Red in the search results, with a line in the group's tooltip."] = "Rot in den Suchergebnissen, mit einer Zeile im Tooltip der Gruppe.",
+    ["Warn before I apply"] = "Vor meiner Bewerbung warnen",
+    ["When the leader is on your blacklist. The sound is the one of the warnings above."] = "Wenn der Anführer auf deiner Blacklist steht. Der Ton ist der der Warnungen oben.",
+    ["Warn about applicants"] = "Bei Bewerbern warnen",
+    ["When a listed player wants to join your group: a line in the chat, red in the list."] = "Wenn ein gelisteter Spieler zu deiner Gruppe will: eine Zeile im Chat, rot in der Liste.",
+    ["Highlight remembered players"] = "Gemerkte Spieler hervorheben",
+    ["Green, with your rating."] = "Grün, mit deiner Bewertung.",
 })

@@ -1,26 +1,104 @@
 ## Interface: 16001
 ## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r
-## Notes: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r adds a handy blacklist management feature that allows you to quickly block and manage unwanted players.
-## Notes-deDE: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r bietet eine praktische Funktion zur Verwaltung einer Blacklist, mit der du unerwünschte Spieler schnell blockieren und verwalten kannst.
-## Notes-itIT: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r aggiunge una pratica gestione della lista nera per bloccare e gestire rapidamente i giocatori indesiderati.
-## Notes-frFR: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r ajoute une gestion pratique de liste noire pour bloquer et gérer rapidement les joueurs indésirables.
-## Notes-ptBR: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r adiciona um gerenciamento prático de lista negra para bloquear e gerenciar rapidamente jogadores indesejados.
-## Notes-esMX: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r agrega una práctica lista negra para bloquear y administrar rápidamente a jugadores no deseados.
-## Notes-esES: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r añade una práctica lista negra para bloquear y gestionar rápidamente a jugadores no deseados.
-## Notes-ruRU: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r добавляет удобный блэклист, чтобы быстро блокировать нежелательных игроков и управлять ими.
+## Notes: Remember whom you don't want to play with again: warnings in your group, muted chat, your notes.
+## Notes-deDE: Merk dir, mit wem du nicht mehr spielen willst: Warnungen in der Gruppe, stummer Chat, deine Notizen.
+## Notes-esMX: Recuerda con quién no quieres volver a jugar: avisos en tu grupo, chat silenciado, tus notas.
+## Notes-esES: Recuerda con quién no quieres volver a jugar: avisos en tu grupo, chat silenciado, tus notas.
+## Notes-frFR: Retenez avec qui vous ne voulez plus jouer : avertissements dans votre groupe, discussion muette, vos remarques.
+## Notes-itIT: Ricorda con chi non vuoi più giocare: avvisi nel tuo gruppo, chat silenziata, le tue note.
+## Notes-ptBR: Lembre com quem você não quer mais jogar: avisos no seu grupo, bate-papo silenciado, suas notas.
+## Notes-ruRU: Запоминайте, с кем больше не хотите играть: предупреждения в группе, заглушённый чат, ваши заметки.
 ## Author: Nerzors
-## Version: 2.5.2
-## Dependencies: NerzorsBlacklistKeeper_Data
+## Version: 3.0.0-beta.1
+## Dependencies: NerzorsBlacklistKeeper_Store
 ## SavedVariables: NBKDB
-## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Forever_Logo
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Forever
 ## Category: Social
 ## X-Curse-Project-ID: 1554935
 ## X-Wago-ID: QKy9a7K7
 
-# Includes
-Core\Core.xml
-Locales\Locales.xml
-UI\Ui.xml
-Modules\Modules.xml
-# Commands
-Core\SlashCommands.lua
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDeflate\LibDeflate.lua
+Libs\NerzorsUILib-2.0\NerzorsUILib-2.0.lua
+Libs\NerzorsUILib-2.0\Paint.lua
+Libs\NerzorsUILib-2.0\Skin.lua
+Libs\NerzorsUILib-2.0\Window.lua
+Libs\NerzorsUILib-2.0\Popup.lua
+Libs\NerzorsUILib-2.0\Button.lua
+Libs\NerzorsUILib-2.0\Input.lua
+Libs\NerzorsUILib-2.0\List.lua
+Libs\NerzorsUILib-2.0\Dialog.lua
+Libs\NerzorsUILib-2.0\Chart.lua
+
+Core\Init.lua
+Core\Errors.lua
+Core\Events.lua
+Core\Codec.lua
+Data\Schema.lua
+Data\Database.lua
+Data\Defaults.lua
+Data\Settings.lua
+Core\Locale.lua
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esMX.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Core\Modules.lua
+Core\WhatsNew.lua
+Services\Names.lua
+Services\Classes.lua
+Services\Reasons.lua
+Services\Blacklist.lua
+Services\History.lua
+Services\Cleanup.lua
+Services\Ignore.lua
+Services\IgnoreImport.lua
+Services\Group.lua
+Services\Warn.lua
+Services\ChatLock.lua
+Services\Mute.lua
+Services\Requests.lua
+Services\Exchange.lua
+Services\Search.lua
+Services\Stats.lua
+Data\Takeover.lua
+Core\PublicAPI.lua
+UI\Themes.lua
+UI\UI.lua
+UI\Report.lua
+UI\Questions.lua
+UI\Warning.lua
+UI\Notices.lua
+UI\UnitTooltip.lua
+UI\Menus.lua
+UI\Main.lua
+UI\Actions.lua
+UI\Tools.lua
+UI\ListPage.lua
+UI\Card.lua
+UI\CardBlacklist.lua
+UI\CardWindow.lua
+UI\SmallRow.lua
+UI\HomePage.lua
+UI\BlacklistPage.lua
+UI\IgnorePage.lua
+UI\SearchPage.lua
+UI\StatsPage.lua
+UI\Launcher.lua
+UI\Options.lua
+UI\Settings.lua
+UI\Intro.lua
+UI\Tour.lua
+UI\News.lua
+UI\Takeover.lua
+UI\ExchangeWindow.lua
+Core\Diagnose.lua
+Core\Measure.lua
+Core\Commands.lua
+UI\Seasonal.lua

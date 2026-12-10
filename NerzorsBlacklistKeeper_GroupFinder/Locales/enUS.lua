@@ -1,12 +1,18 @@
-local NBK = _G.NBK
-if not NBK then return end
+local V3 = _G.NBK
+if not V3 then return end
 
-NBK:RegisterLocaleStrings("enUS", {
-    ["Group Finder warnings"]                                   = true,
-    ["Enable Group Finder warnings"]                            = true,
-    ["Flag blacklisted leaders in search results"]              = true,
-    ["Warn before applying to a blacklisted leader"]            = true,
-    ["Warn when a blacklisted player applies to my group"]      = true,
-    ["Highlight remembered players (Remember Me)"] = true,
-    ["LFG applicant |cff%s%s|r-%s is blacklisted (%s)"]         = true,
-}, true)
+V3.AddTexts("enUS", {
+    ["%s applies to your group - on your blacklist: %s"] = true,
+
+    ["In the group finder"] = true,
+    ["Warnings in the group finder"] = true,
+    ["Switches everything below together."] = true,
+    ["Mark listed leaders"] = true,
+    ["Red in the search results, with a line in the group's tooltip."] = true,
+    ["Warn before I apply"] = true,
+    ["When the leader is on your blacklist. The sound is the one of the warnings above."] = true,
+    ["Warn about applicants"] = true,
+    ["When a listed player wants to join your group: a line in the chat, red in the list."] = true,
+    ["Highlight remembered players"] = true,
+    ["Green, with your rating."] = true,
+})

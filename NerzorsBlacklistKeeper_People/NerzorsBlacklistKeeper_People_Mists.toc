@@ -1,0 +1,30 @@
+## Interface: 50504
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Remember & groups
+## Notes: Module of Nerzors Blacklist Keeper: remembered players and recent groups. Switch it in NBK's settings under Modules.
+## Notes-deDE: Modul von Nerzors Blacklist Keeper: Merken und Letzte Gruppen. Geschaltet wird es in NBKs Einstellungen unter Module.
+## Notes-esMX: Módulo de Nerzors Blacklist Keeper: favoritos y grupos recientes. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-esES: Módulo de Nerzors Blacklist Keeper: favoritos y grupos recientes. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-frFR: Module de Nerzors Blacklist Keeper : favoris et groupes récents. Se règle dans les réglages de NBK, sous Modules.
+## Notes-itIT: Modulo di Nerzors Blacklist Keeper: preferiti e gruppi recenti. Si attiva nelle impostazioni di NBK, in Moduli.
+## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: favoritos e grupos recentes. Ligue ou desligue nas configurações do NBK, em Módulos.
+## Notes-ruRU: Модуль Nerzors Blacklist Keeper: избранное и недавние группы. Включается в параметрах NBK, в разделе «Модули».
+## Author: Nerzors
+## Version: 3.0.0-beta.1
+## Dependencies: NerzorsBlacklistKeeper
+## Group: NerzorsBlacklistKeeper
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Classic
+## Category: Social
+
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esMX.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Remember.lua
+Rate.lua
+RememberPage.lua
+Recents.lua
+RecentsPage.lua

@@ -1,12 +1,18 @@
-local NBK = _G.NBK
-if not NBK then return end
+local V3 = _G.NBK
+if not V3 then return end
 
-NBK:RegisterLocaleStrings("ruRU", {
-    ["Group Finder warnings"]                              = "Предупреждения в поиске группы",
-    ["Enable Group Finder warnings"]                       = "Включить предупреждения в поиске группы",
-    ["Flag blacklisted leaders in search results"]         = "Отмечать лидеров из блэклиста в результатах поиска",
-    ["Warn before applying to a blacklisted leader"]       = "Предупреждать перед заявкой к лидеру из блэклиста",
-    ["Warn when a blacklisted player applies to my group"] = "Предупреждать, когда игрок из блэклиста подаёт заявку в мою группу",
-    ["Highlight remembered players (Remember Me)"] = "Выделять игроков из избранного",
-    ["LFG applicant |cff%s%s|r-%s is blacklisted (%s)"]    = "Кандидат |cff%s%s|r-%s в блэклисте (%s)",
+V3.AddTexts("ruRU", {
+    ["%s applies to your group - on your blacklist: %s"] = "%s подаёт заявку в вашу группу - в вашем блэклисте: %s",
+
+    ["In the group finder"] = "В поиске группы",
+    ["Warnings in the group finder"] = "Предупреждения в поиске группы",
+    ["Switches everything below together."] = "Включает и выключает всё, что ниже, вместе.",
+    ["Mark listed leaders"] = "Отмечать лидеров из списка",
+    ["Red in the search results, with a line in the group's tooltip."] = "Красным в результатах поиска, со строкой в подсказке группы.",
+    ["Warn before I apply"] = "Предупреждать перед моей заявкой",
+    ["When the leader is on your blacklist. The sound is the one of the warnings above."] = "Когда лидер в вашем блэклисте. Звук тот же, что у предупреждений выше.",
+    ["Warn about applicants"] = "Предупреждать о кандидатах",
+    ["When a listed player wants to join your group: a line in the chat, red in the list."] = "Когда игрок из списка хочет вступить в вашу группу: строка в чате, красным в списке.",
+    ["Highlight remembered players"] = "Выделять игроков из избранного",
+    ["Green, with your rating."] = "Зелёным, с вашей оценкой.",
 })
