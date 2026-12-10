@@ -1,22 +1,27 @@
 ## Interface: 120007, 120100, 120105, 120107
-## Title: |cffbe4ae9NerzorsBlacklistKeeper|r Group Finder
-# ## Category: |cffbe4ae9NerzorsBlacklistKeeper|r
-## Group: NerzorsBlacklistKeeper
-## Notes: Surfaces blacklist status inside the Premade Group Finder: flagged search results, application warnings, applicant alerts.
-## Notes-deDE: Zeigt den Blacklist-Status in der Gruppensuche: markierte Sucheinträge, Bewerbungs-Warnungen, Bewerber-Hinweise.
-## Notes-itIT: Mostra lo stato della lista nera nella ricerca dei gruppi: risultati contrassegnati, avvisi prima di candidarti e notifiche sui candidati.
-## Notes-frFR: Affiche le statut de liste noire dans la recherche de groupes : résultats signalés, avertissements avant candidature, alertes sur les candidats.
-## Notes-ptBR: Mostra o status da lista negra no Localizador de Grupos: resultados marcados, avisos ao se candidatar e alertas de candidatos.
-## Notes-esMX: Muestra el estado de la lista negra en el buscador de grupos: resultados marcados, avisos al postularte y alertas de solicitantes.
-## Notes-esES: Muestra el estado de la lista negra en el buscador de grupos: resultados marcados, avisos al apuntarte y alertas de solicitantes.
-## Notes-ruRU: Показывает статус блэклиста в поиске групп: отмеченные результаты, предупреждения при подаче заявки и оповещения о кандидатах.
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Group finder
+## Notes: Module of Nerzors Blacklist Keeper: marks and warnings in the group finder (Retail). Switch it in NBK's settings under Modules.
+## Notes-deDE: Modul von Nerzors Blacklist Keeper: Markierungen und Warnungen in der Gruppensuche (Retail). Geschaltet wird es in NBKs Einstellungen unter Module.
+## Notes-esMX: Módulo de Nerzors Blacklist Keeper: marcas y advertencias en el buscador de grupos (Retail). Cámbialo en la configuración de NBK, en Módulos.
+## Notes-esES: Módulo de Nerzors Blacklist Keeper: marcas y advertencias en el buscador de grupos (Retail). Cámbialo en la configuración de NBK, en Módulos.
+## Notes-frFR: Module de Nerzors Blacklist Keeper : marques et avertissements dans la recherche de groupe (Retail). Se règle dans les réglages de NBK, sous Modules.
+## Notes-itIT: Modulo di Nerzors Blacklist Keeper: segni e avvisi nella ricerca gruppi (Retail). Si attiva nelle impostazioni di NBK, in Moduli.
+## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: marcas e avisos no Localizador de Grupos (Retail). Ligue ou desligue nas configurações do NBK, em Módulos.
+## Notes-ruRU: Модуль Nerzors Blacklist Keeper: метки и предупреждения в поиске группы (Retail). Включается в параметрах NBK, в разделе «Модули».
 ## Author: Nerzors
-## Version: 2.5.2
-## Dependencies: NerzorsBlacklistKeeper_Data, NerzorsBlacklistKeeper
+## Version: 3.0.0-beta.1
+## Dependencies: NerzorsBlacklistKeeper
 ## SavedVariables: NerzorsBlacklistKeeperGroupFinderDB
-## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Midnight_Logo
+## Group: NerzorsBlacklistKeeper
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo
 ## Category: Social
 
-Locales\Locales.xml
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esMX.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
 GroupFinder.lua
-GroupFinderTab.lua

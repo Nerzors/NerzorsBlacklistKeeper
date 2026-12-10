@@ -1,0 +1,18 @@
+## Interface: 120007, 120100, 120105, 120107
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Storage
+## Notes: Keeps the data of Nerzors Blacklist Keeper. Needed, please leave it on.
+## Notes-deDE: Bewahrt die Daten von Nerzors Blacklist Keeper auf. Wird gebraucht, bitte eingeschaltet lassen.
+## Notes-esMX: Guarda los datos de Nerzors Blacklist Keeper. Es necesario, déjalo activado.
+## Notes-esES: Guarda los datos de Nerzors Blacklist Keeper. Es necesario, déjalo activado.
+## Notes-frFR: Conserve les données de Nerzors Blacklist Keeper. Nécessaire, laissez-le activé.
+## Notes-itIT: Conserva i dati di Nerzors Blacklist Keeper. Necessario, lascialo attivo.
+## Notes-ptBR: Guarda os dados do Nerzors Blacklist Keeper. Necessário, deixe ligado.
+## Notes-ruRU: Хранит данные Nerzors Blacklist Keeper. Нужен, не выключайте его.
+## Author: Nerzors
+## Version: 3.0.0-beta.1
+## SavedVariables: NBKStoreDB, NBKBackupDB
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo
+## Category: Social
+
+# No code: only the tables. 2.5 does not know this folder, so they survive a
+# way back to it (docs/release-3.0.0.md N18).

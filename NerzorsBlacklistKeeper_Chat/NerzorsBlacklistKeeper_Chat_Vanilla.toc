@@ -1,0 +1,28 @@
+## Interface: 11508, 11509
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Chat filter & messages
+## Notes: Module of Nerzors Blacklist Keeper: word filter and the messages of muted players. Switch it in NBK's settings under Modules.
+## Notes-deDE: Modul von Nerzors Blacklist Keeper: Wortfilter und die Nachrichten stummer Spieler. Geschaltet wird es in NBKs Einstellungen unter Module.
+## Notes-esMX: Módulo de Nerzors Blacklist Keeper: filtro de palabras y los mensajes de jugadores silenciados. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-esES: Módulo de Nerzors Blacklist Keeper: filtro de palabras y los mensajes de jugadores silenciados. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-frFR: Module de Nerzors Blacklist Keeper : filtre de mots et messages des joueurs muets. Se règle dans les réglages de NBK, sous Modules.
+## Notes-itIT: Modulo di Nerzors Blacklist Keeper: filtro parole e messaggi dei giocatori silenziati. Si attiva nelle impostazioni di NBK, in Moduli.
+## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: filtro de palavras e as mensagens de jogadores silenciados. Ligue ou desligue nas configurações do NBK, em Módulos.
+## Notes-ruRU: Модуль Nerzors Blacklist Keeper: фильтр слов и сообщения заглушённых игроков. Включается в параметрах NBK, в разделе «Модули».
+## Author: Nerzors
+## Version: 3.0.0-beta.1
+## Dependencies: NerzorsBlacklistKeeper
+## SavedVariables: NBKChatDB
+## Group: NerzorsBlacklistKeeper
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Classic
+## Category: Social
+
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esMX.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Words.lua
+Messages.lua
+MessagesPage.lua

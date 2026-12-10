@@ -1,7 +1,7 @@
-local _, NBK = ...
+local _, V3 = ...
 
 local Codec = {}
-NBK.Codec = Codec
+V3.Codec = Codec
 
 local ESCAPE = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
 local function quote(s)
@@ -119,7 +119,6 @@ function read(s, at, depth)
 end
 
 function Codec.FromJson(s)
-    if type(s) ~= "string" then return nil end
     local ok, value = pcall(function()
         local v, at = read(s, skip(s, 1), 1)
         if skip(s, at) <= #s then bad() end
@@ -147,7 +146,6 @@ function Codec.ToBase64(s)
 end
 
 function Codec.FromBase64(s)
-    if type(s) ~= "string" then return nil end
     s = s:gsub("%s", "")
     if #s % 4 ~= 0 or not s:find("^[%w+/]*=?=?$") then return nil end
     local floor, out = math.floor, {}
@@ -160,14 +158,11 @@ function Codec.FromBase64(s)
     return table.concat(out)
 end
 
-local function deflate() return LibStub("LibDeflate") end
+local Deflate = LibStub("LibDeflate")
 
-function Codec.Pack(value) return Codec.ToBase64((deflate():CompressZlib(write(value)))) end
+function Codec.Pack(value) return Codec.ToBase64((Deflate:CompressZlib(write(value)))) end
 
 function Codec.Unpack(text)
-    local raw = Codec.FromBase64(text)
-    if not raw then return nil end
-    local Deflate = deflate()
-    local ok, json = pcall(Deflate.DecompressZlib, Deflate, raw)
+    local ok, json = pcall(Deflate.DecompressZlib, Deflate, Codec.FromBase64(text))
     return ok and json and Codec.FromJson(json) or nil
 end

@@ -1,29 +1,28 @@
 ## Interface: 16001
-## Title: |cffbe4ae9NerzorsBlacklistKeeper|r Ignore Manager
-# ## Category: |cffbe4ae9NerzorsBlacklistKeeper|r
-## Group: NerzorsBlacklistKeeper
-## Notes: Ignore Manager for all your characters: one overview of every character's ignore list, queued changes for characters that are logged out, and players that no longer exist.
-## Notes-deDE: Ignore-Manager für alle Charaktere: eine Übersicht über die Ignorieren-Listen aller Charaktere, vorgemerkte Änderungen für ausgeloggte Charaktere und Spieler, die es nicht mehr gibt.
-## Notes-itIT: Gestione ignorati per tutti i personaggi: una panoramica degli elenchi ignorati di ogni personaggio, modifiche in coda per i personaggi non connessi e giocatori che non esistono più.
-## Notes-frFR: Gestion des ignorés pour tous vos personnages : une vue d'ensemble des listes d'ignorés de chaque personnage, des modifications en attente pour les personnages déconnectés et les joueurs qui n'existent plus.
-## Notes-ptBR: Gerenciador de ignorados para todos os personagens: uma visão geral das listas de ignorados de cada personagem, alterações pendentes para personagens desconectados e jogadores que não existem mais.
-## Notes-esMX: Gestor de ignorados para todos tus personajes: un resumen de las listas de ignorados de cada personaje, cambios pendientes para personajes desconectados y jugadores que ya no existen.
-## Notes-esES: Gestor de ignorados para todos tus personajes: un resumen de las listas de ignorados de cada personaje, cambios pendientes para personajes desconectados y jugadores que ya no existen.
-## Notes-ruRU: Менеджер игнора для всех персонажей: обзор чёрных списков каждого персонажа, отложенные изменения для персонажей не в игре и игроки, которых больше нет.
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Ignore manager
+## Notes: Module of Nerzors Blacklist Keeper: the ignore lists of all your characters. Switch it in NBK's settings under Modules.
+## Notes-deDE: Modul von Nerzors Blacklist Keeper: die Ignorieren-Listen aller deiner Charaktere. Geschaltet wird es in NBKs Einstellungen unter Module.
+## Notes-esMX: Módulo de Nerzors Blacklist Keeper: las listas de ignorados de todos tus personajes. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-esES: Módulo de Nerzors Blacklist Keeper: las listas de ignorados de todos tus personajes. Cámbialo en la configuración de NBK, en Módulos.
+## Notes-frFR: Module de Nerzors Blacklist Keeper : les listes des ignorés de tous vos personnages. Se règle dans les réglages de NBK, sous Modules.
+## Notes-itIT: Modulo di Nerzors Blacklist Keeper: gli elenchi ignorati di tutti i tuoi personaggi. Si attiva nelle impostazioni di NBK, in Moduli.
+## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: as listas de ignorados de todos os seus personagens. Ligue ou desligue nas configurações do NBK, em Módulos.
+## Notes-ruRU: Модуль Nerzors Blacklist Keeper: чёрные списки всех ваших персонажей. Включается в параметрах NBK, в разделе «Модули».
 ## Author: Nerzors
-## Version: 2.5.2
-## Dependencies: NerzorsBlacklistKeeper_Data, NerzorsBlacklistKeeper
-## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Forever_Logo
+## Version: 3.0.0-beta.1
+## Dependencies: NerzorsBlacklistKeeper
+## Group: NerzorsBlacklistKeeper
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Forever
 ## Category: Social
 
-Locales\Locales.xml
-AllCharacters.lua
-Queue.lua
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esMX.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Manager.lua
 Prompt.lua
-Everywhere.lua
-Deleted.lua
-Targets.lua
-Copy.lua
-Cleanup.lua
-ImportExport.lua
-Overview.lua
+ManagerPage.lua
+Tools.lua

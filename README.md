@@ -29,6 +29,15 @@
 
 </div>
 
+> [!NOTE]
+> **This branch is the NBK 3.0 beta.** NBK 3.0 is rebuilt from the inside out: a new
+> window whose look recalls NBK's first design, a start page, the player card, one search for
+> all lists, settings ordered by task and eight languages. To try it, set NBK's release type
+> (CurseForge) or channel (Wago) to **Beta**. Your data from NBK 2 stays as it was; switch
+> back to release and 2.5 is there as before. What's new and where your settings are now:
+> [patch notes](https://blacklistkeeper.com/en/patch-notes). The rest of this README still
+> describes 2.5 and is updated with the 3.0.0 release.
+
 > *"Trust is earned in dungeons and lost in one bad behavior."*
 
 **Nerzors Blacklist Keeper (NBK)** is a modular addon for World of Warcraft that helps you keep track of players you do, or do not -> want to play with again.

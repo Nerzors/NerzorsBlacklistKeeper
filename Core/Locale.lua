@@ -1,98 +1,99 @@
-local _, NBK = ...
+local _, V3 = ...
 
-NBK.locales = NBK.locales or {}
+local texts, flavorTexts = {}, {}
 
-function NBK:GetLocale(name, isDefault)
-    self.locales[name] = self.locales[name] or {}
-    if isDefault then self.defaultLocale = self.locales[name] end
-    return self.locales[name]
+function V3.AddTexts(locale, strings)
+    local t = texts[locale]
+    if not t then t = {}; texts[locale] = t end
+    for k, v in pairs(strings) do t[k] = v == true and k or v end
 end
 
-function NBK:RegisterLocaleStrings(locale, strings, isDefault)
-    if type(locale) ~= "string" or type(strings) ~= "table" then return end
-    local L = self:GetLocale(locale, isDefault)
-    for k, v in pairs(strings) do
-        L[k] = v
-    end
-    return L
+function V3.AddFlavorTexts(flavor, locale, strings)
+    if flavor ~= V3.flavor then return end
+    local t = flavorTexts[locale]
+    if not t then t = {}; flavorTexts[locale] = t end
+    for k, v in pairs(strings) do t[k] = v end
 end
 
-NBK.flavorLocales = NBK.flavorLocales or {}
+local Locale = {}
+V3.Locale = Locale
 
-function NBK:RegisterFlavorStrings(flavor, locale, strings)
-    if flavor ~= self.FLAVOR or type(locale) ~= "string" or type(strings) ~= "table" then return end
-    self.flavorLocales[locale] = self.flavorLocales[locale] or {}
-    for k, v in pairs(strings) do
-        if type(v) == "string" then self.flavorLocales[locale][k] = v end
-    end
-end
-
-local clientLocale = GetLocale() or "enUS"
-if clientLocale == "enGB" then clientLocale = "enUS" end
-
-local DEV_FORCE_LOCALE = nil
-
-local currentLocaleName = DEV_FORCE_LOCALE or clientLocale
-
-NBK.LANGUAGES = {
-    { code = "enUS", label = "English" },
-    { code = "deDE", label = "Deutsch" },
-    { code = "esES", label = "Español (España)" },
-    { code = "esMX", label = "Español (México)" },
-    { code = "frFR", label = "Français" },
-    { code = "itIT", label = "Italiano" },
-    { code = "ptBR", label = "Português (Brasil)" },
-    { code = "ruRU", label = "Русский" },
+Locale.LANGUAGES = {
+    { "enUS", "English" },
+    { "deDE", "Deutsch" },
+    { "esES", "Español (España)" },
+    { "esMX", "Español (México)" },
+    { "frFR", "Français" },
+    { "itIT", "Italiano" },
+    { "ptBR", "Português (Brasil)" },
+    { "ruRU", "Русский" },
 }
 
-function NBK:ClientLocale() return clientLocale end
+local FALLBACK = { esES = "esMX" }
 
-local function isLanguage(code)
-    for _, l in ipairs(NBK.LANGUAGES) do
-        if l.code == code then return true end
+local client = GetLocale() or "enUS"
+if client == "enGB" then client = "enUS" end
+local current = client
+
+function Locale.Client() return client end
+function Locale.Current() return current end
+
+function Locale.Available()
+    local t = {}
+    for _, l in ipairs(Locale.LANGUAGES) do
+        if texts[l[1]] then t[#t + 1] = l end
     end
-    return false
+    return t
 end
 
-function NBK:SetLocale(code)
-    local want = (type(code) == "string" and code ~= "auto" and isLanguage(code)) and code or clientLocale
-    currentLocaleName = DEV_FORCE_LOCALE or want
-    self.currentLocale = currentLocaleName
-    return currentLocaleName
+function Locale.Name(code)
+    for _, l in ipairs(Locale.LANGUAGES) do
+        if l[1] == code then return l[2] end
+    end
+    return code
 end
 
-local LOCALE_FALLBACK = {
-    esES = "esMX",
-}
-
-local function pick(loc, key)
-    local v = loc and loc[key]
-    if type(v) == "string" then return v end
+function Locale.Resolve(code)
+    for _, l in ipairs(Locale.LANGUAGES) do
+        if l[1] == code then return code end
+    end
+    return client
 end
 
-local L = setmetatable({}, {
-    __index = function(_, key)
-        local fallback = LOCALE_FALLBACK[currentLocaleName]
-        local flavor   = NBK.flavorLocales
-        return pick(flavor[currentLocaleName], key)
-            or (fallback and pick(flavor[fallback], key))
-            or pick(NBK.locales[currentLocaleName], key)
-            or pick(NBK.locales[fallback], key)
-            or pick(flavor.enUS, key)
-            or pick(NBK.defaultLocale, key)
-            or key
-    end,
-})
+function Locale.Set(code)
+    current = Locale.Resolve(code)
+    return current
+end
 
-NBK.L = L
-NBK.currentLocale = currentLocaleName
+function Locale.Translations(key)
+    local t = {}
+    for _, strings in pairs(texts) do
+        if strings[key] then t[#t + 1] = strings[key] end
+    end
+    return t
+end
 
-function NBK:FormatDate(ts)
+local function pick(t, locale, key)
+    t = locale and t[locale]
+    return t and t[key]
+end
+
+V3.L = setmetatable({}, { __index = function(_, key)
+    local fallback = FALLBACK[current]
+    return pick(flavorTexts, current, key) or pick(flavorTexts, fallback, key)
+        or pick(texts, current, key) or pick(texts, fallback, key)
+        or pick(flavorTexts, "enUS", key) or pick(texts, "enUS", key)
+        or key
+end })
+local L = V3.L
+
+function V3.FormatDate(ts)
     if not ts then return "-" end
     return date(L["%d.%m.%Y"], ts)
 end
-
-function NBK:FormatDateTime(ts)
+function V3.FormatDateTime(ts)
     if not ts then return "-" end
     return date(L["%d.%m. %H:%M"], ts)
 end
+
+V3.WhenOpen(function() Locale.Set(V3.Settings.Get("look.language")) end)

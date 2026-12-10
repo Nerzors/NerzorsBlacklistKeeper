@@ -1,22 +1,21 @@
 ## Interface: 120007, 120100, 120105, 120107
-## Title: |cffbe4ae9NerzorsBlacklistKeeper|r Chat Filters
-# ## Category: |cffbe4ae9NerzorsBlacklistKeeper|r
-## Group: NerzorsBlacklistKeeper
-## Notes: Filters chat messages containing configurable words. Hide or censor mode, per-channel toggles.
-## Notes-deDE: Filtert Chat-Nachrichten, die konfigurierbare Wörter enthalten. Hide- oder Zensur-Modus, kanalweise schaltbar.
-## Notes-itIT: Filtra i messaggi di chat che contengono parole configurabili. Modalità nascondi o censura, attivabile per canale.
-## Notes-frFR: Filtre les messages de discussion contenant des mots configurables. Mode masquer ou censurer, activable par canal.
-## Notes-ptBR: Filtra mensagens do chat que contêm palavras configuráveis. Modo ocultar ou censurar, ativável por canal.
-## Notes-esMX: Filtra mensajes del chat que contienen palabras configurables. Modo ocultar o censurar, activable por canal.
-## Notes-esES: Filtra mensajes del chat que contienen palabras configurables. Modo ocultar o censurar, activable por canal.
-## Notes-ruRU: Фильтрует сообщения чата с настраиваемыми словами. Режим скрытия или цензуры, включается для каждого канала.
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Data from NBK 2: Chat filters
+## Notes: No code. Keeps the data of NBK 2 so NBK can take it over. Can stay on.
+## Notes-deDE: Kein Code. Bewahrt die Daten von NBK 2 auf, damit NBK sie übernehmen kann. Kann an bleiben.
+## Notes-esMX: Sin código. Guarda los datos de NBK 2 para que NBK pueda transferirlos. Puede quedarse activado.
+## Notes-esES: Sin código. Guarda los datos de NBK 2 para que NBK pueda transferirlos. Puede quedarse activado.
+## Notes-frFR: Sans code. Conserve les données de NBK 2 pour que NBK puisse les reprendre. Peut rester activé.
+## Notes-itIT: Nessun codice. Conserva i dati di NBK 2 perché NBK possa trasferirli. Può restare attivo.
+## Notes-ptBR: Sem código. Guarda os dados do NBK 2 para o NBK poder transferi-los. Pode ficar ligado.
+## Notes-ruRU: Без кода. Хранит данные NBK 2, чтобы NBK мог их перенести. Можно не выключать.
 ## Author: Nerzors
-## Version: 2.5.2
-## Dependencies: NerzorsBlacklistKeeper_Data, NerzorsBlacklistKeeper
+## Version: 3.0.0-beta.1
+## LoadOnDemand: 1
 ## SavedVariables: NerzorsBlacklistKeeperChatFiltersDB, NerzorsBlacklistKeeperChatHistoryDB
-## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper_Data\Textures\NerzorsBlacklistKeeper_Midnight_Logo
+## Group: NerzorsBlacklistKeeper
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo
 ## Category: Social
 
-Locales\Locales.xml
-ChatFilters.lua
-MessageHistory.lua
+# A fetch folder (docs/release-3.0.0.md N19, §2.6): the folder and TOC names of 2.5, so the
+# game keeps NBK 2's tables of it, and an old 2.5 TOC of the same name is overwritten. No
+# code; NBK loads it only to take the data over (Data/Takeover.lua). Never changed there.

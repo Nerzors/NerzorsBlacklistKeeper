@@ -1,12 +1,18 @@
-local NBK = _G.NBK
-if not NBK then return end
+local V3 = _G.NBK
+if not V3 then return end
 
-NBK:RegisterLocaleStrings("itIT", {
-    ["Group Finder warnings"]                              = "Avvisi della Ricerca gruppi",
-    ["Enable Group Finder warnings"]                       = "Attiva gli avvisi nella Ricerca gruppi",
-    ["Flag blacklisted leaders in search results"]         = "Segnala i capogruppo in lista nera nei risultati",
-    ["Warn before applying to a blacklisted leader"]       = "Avvisa prima di candidarti da un capogruppo in lista nera",
-    ["Warn when a blacklisted player applies to my group"] = "Avvisa quando un giocatore in lista nera si candida al mio gruppo",
-    ["Highlight remembered players (Remember Me)"] = "Evidenzia i giocatori preferiti",
-    ["LFG applicant |cff%s%s|r-%s is blacklisted (%s)"]    = "Il candidato |cff%s%s|r-%s è nella lista nera (%s)",
+V3.AddTexts("itIT", {
+    ["%s applies to your group - on your blacklist: %s"] = "%s si candida al tuo gruppo - nella tua lista nera: %s",
+
+    ["In the group finder"] = "Nella ricerca gruppi",
+    ["Warnings in the group finder"] = "Avvisi nella ricerca gruppi",
+    ["Switches everything below together."] = "Attiva e disattiva insieme tutto quello che segue.",
+    ["Mark listed leaders"] = "Segna i capigruppo in elenco",
+    ["Red in the search results, with a line in the group's tooltip."] = "In rosso nei risultati, con una riga nel tooltip del gruppo.",
+    ["Warn before I apply"] = "Avvisa prima della mia candidatura",
+    ["When the leader is on your blacklist. The sound is the one of the warnings above."] = "Quando il capogruppo è nella tua lista nera. Il suono è quello degli avvisi sopra.",
+    ["Warn about applicants"] = "Avvisa per i candidati",
+    ["When a listed player wants to join your group: a line in the chat, red in the list."] = "Quando un giocatore in elenco vuole unirsi al tuo gruppo: una riga in chat, in rosso nell'elenco.",
+    ["Highlight remembered players"] = "Evidenzia i giocatori preferiti",
+    ["Green, with your rating."] = "In verde, con la tua valutazione.",
 })
