@@ -75,6 +75,21 @@ local function coded(text)
     return doc.list, doc.entries
 end
 
+local MAX_WORDS_AFTER = 8
+local function codeTries(text)
+    local code = text:match("!NBK:%a+:([%w+/=%s]*)")
+    if not code then return nil end
+    local padded = code:match("^([^=]*=+)")
+    if padded then return { padded } end
+    local tries = { code }
+    for _ = 1, MAX_WORDS_AFTER do
+        code = code:match("^(.-%S)%s+%S+%s*$")
+        if not code then break end
+        tries[#tries + 1] = code
+    end
+    return tries
+end
+
 local IN = { ["\\"] = "\\", p = "|", n = "\n" }
 local function split(line)
     local t = {}
@@ -107,9 +122,18 @@ function Exchange.Parse(text)
     text = type(text) == "string" and text:gsub("\r\n?", "\n"):match("^%s*(.-)%s*$") or ""
     if text == "" then return nil, "empty" end
 
-    local code = text:match("!NBK:%a+:([%w+/=%s]*)")
+    local tries = codeTries(text)
     local id, records, which
-    if code then id, records = coded(code) else id, records, which = plain(text) end
+    if tries then
+
+        for i, try in ipairs(tries) do
+            local tid, got = coded(try)
+            if tid or i == 1 then id, records = tid, got end
+            if tid or got ~= "damaged" then break end
+        end
+    else
+        id, records, which = plain(text)
+    end
     if not id then return nil, records, which end
     local spec = lists[id]
     if not spec then return nil, "unknown list", tostring(id) end

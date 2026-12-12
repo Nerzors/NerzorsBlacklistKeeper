@@ -52,6 +52,7 @@ V3.DEFAULTS = {
     ["ignore.autoImport"] = false,
     ["ignore.autoIgnore"] = false,
     ["ignore.autoQueue"]  = false,
+    ["ignore.autoQueueBlacklist"] = false,
     ["ignore.staleMonths"] = 6,
 
     ["remember.enabled"]      = true,

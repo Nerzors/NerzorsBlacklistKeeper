@@ -86,7 +86,9 @@ V3.AddTexts("ruRU", {
     ["Cleaned up: %s"] = "Очищено: %s",
 
     ["Run planned changes at login"] = "Выполнять запланированное при входе",
-    ["Otherwise NBK asks first. The blacklist never changes then."] = "Иначе NBK сначала спросит. Блэклист при этом никогда не меняется.",
+    ["Otherwise NBK asks first. Nobody is taken off the blacklist by this."] = "Иначе NBK сначала спросит. Из блэклиста при этом никто не удаляется.",
+    ["Put ignored players on the blacklist too"] = "Также добавлять игнорируемых в блэклист",
+    ["When a planned change ignores a player, they go onto your blacklist as well."] = "Если запланированное изменение игнорирует игрока, он попадает и в ваш блэклист.",
     ["ignore manager automatically"] = "менеджер игнора автоматически",
     ["Ignored for longer than this, and NBK hasn't seen them since: for the filter and \"Clean up\"."] = "Игнорируются дольше этого, и NBK их с тех пор не видел: для фильтра и \"Очистить\".",
     ["ignore manager clean up"] = "менеджер игнора очистка",

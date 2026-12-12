@@ -6,6 +6,7 @@ V3.AddTexts("deDE", {
     ["No"] = "Nein",
     ["Close"] = "Schließen",
     ["Press Ctrl+C to copy, Esc to close."] = "Strg+C kopiert, Esc schließt.",
+
     ["%d.%m.%Y"] = "%d.%m.%Y",
     ["%d.%m. %H:%M"] = "%d.%m. %H:%M",
 
@@ -511,6 +512,7 @@ V3.AddTexts("deDE", {
     ["Met again most often"] = "Am häufigsten wieder getroffen",
     ["Top realms"] = "Häufigste Realms",
     ["Show all"] = "Alle zeigen",
+
     ["Jan"] = "Jan.", ["Feb"] = "Feb.", ["Mar"] = "März", ["Apr"] = "Apr.", ["May"] = "Mai", ["Jun"] = "Juni",
     ["Jul"] = "Juli", ["Aug"] = "Aug.", ["Sep"] = "Sept.", ["Oct"] = "Okt.", ["Nov"] = "Nov.", ["Dec"] = "Dez.",
 
@@ -662,4 +664,25 @@ V3.AddTexts("deDE", {
     ["Blacklist, lists and settings. What NBK 3.0 already has stays."] = "Blacklist, Listen und Einstellungen. Was NBK 3.0 schon hat, bleibt.",
     ["Take over..."] = "Übernehmen...",
     ["NBK 2 old version import"] = "NBK 2 alte Version importieren",
+
+    ["Target a player first."] = "Wähle zuerst einen Spieler als Ziel.",
+    ["Macros"] = "Makros",
+    ["Target onto the blacklist"] = "Ziel auf die Blacklist",
+    ["On it already: its card opens."] = "Steht es schon drauf, öffnet sich seine Karte.",
+    ["Target off the blacklist"] = "Ziel von der Blacklist",
+    ["With undo in the history."] = "Im Verlauf wiederherstellbar.",
+    ["Remember the target"] = "Ziel merken",
+    ["On the list already: it opens."] = "Ist es schon gemerkt, öffnet es sich.",
+    ["Open and close NBK"] = "NBK öffnen und schließen",
+    ["The main window."] = "Das Hauptfenster.",
+    ["Onto the bar"] = "Auf die Leiste",
+    ["The game's macros"] = "Makros des Spiels",
+    ["Where you change or delete them (/macro)."] = "Dort änderst oder löschst du sie (/macro).",
+    ["Open"] = "Öffnen",
+    ["macro key bind target"] = "Makro Taste Belegung Ziel",
+    ["macro"] = "Makro",
+    ["Not in combat."] = "Nicht im Kampf.",
+    ["Your account macros are full: delete one in /macro first."] = "Deine Account-Makros sind voll: lösche erst eines unter /macro.",
+    ["The game made no macro."] = "Das Spiel hat kein Makro angelegt.",
+    ["Macro %s on the mouse: drop it on an action bar."] = "Makro %s am Mauszeiger: zieh es auf eine Aktionsleiste.",
 })

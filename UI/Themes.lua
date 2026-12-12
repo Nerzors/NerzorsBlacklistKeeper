@@ -7,7 +7,8 @@ V3.THEMES = {
     nerzors = Lib.Theme({ label = "Nerzors", base = "#0e1419", panel = "#161e26", elev = "#1d2731", hover = "#243240", line = "#2a3744",
         text = "#e6edf3", muted = "#8b9aa8", accent = "#48a8dc", inv = "#0e1419" }),
     midnight = Lib.Theme({ label = "Midnight", base = "#0d0a14", panel = "#15101e", elev = "#1d1628", hover = "#281e36", line = "#3a2d4a",
-        text = "#ece6f3", muted = "#9b8fb0", accent = "#be4ae9", inv = "#0d0a14" }),
+
+        text = "#ece6f3", muted = "#9b8fb0", accent = "#c45aeb", inv = "#0d0a14" }),
     forever = Lib.Theme({ label = "Forever∞", base = "#0e101a", panel = "#141824", elev = "#161d30", hover = "#203148", line = "#285a64",
         text = "#eae9e1", muted = "#969eb2", accent = "#d6b884", inv = "#0c1a24" }),
 

@@ -413,8 +413,10 @@ local function atLogin()
     dropObsolete()
     if #Manager.Jobs() == 0 then return end
     if S.Get("ignore.autoQueue") then
-        local done, failed = Manager.Run(false, false)
+
+        local done, failed, _, onto = Manager.Run(false, S.Get("ignore.autoQueueBlacklist"))
         V3.Print(V3.L["Ignore manager - planned changes done: %d, failed: %d"]:format(done, failed))
+        if onto > 0 then V3.Print(V3.L["Put on the blacklist: %d"]:format(onto)) end
     else
         V3.Fire("IGNORE_QUEUE")
     end

@@ -43,7 +43,11 @@ function Prompt.Show()
         yes = L["Run now"], no = L["Later"], extra = L["Discard"], checks = checks, enter = false,
         onYes = function(_, t)
             local o = states(t)
-            if o.auto then S.Set("ignore.autoQueue", true) end
+            if o.auto then
+                S.Set("ignore.autoQueue", true)
+
+                if o.on ~= nil then S.Set("ignore.autoQueueBlacklist", o.on and true or false) end
+            end
             local done, failed, wentOff, cameOn = Manager.Run(o.off, o.on)
             V3.Print(L["Ignore manager - planned changes done: %d, failed: %d"]:format(done, failed))
             if wentOff > 0 then V3.Print(L["Removed from the blacklist: %d"]:format(wentOff)) end

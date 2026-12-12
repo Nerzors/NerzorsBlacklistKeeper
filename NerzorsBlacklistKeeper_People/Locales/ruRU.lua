@@ -77,4 +77,6 @@ V3.AddTexts("ruRU", {
     ["A click on a star remembers the player."] = "Щелчок по звезде добавляет игрока в избранное.",
     ["Remembered by rating"] = "Избранное по оценке",
     ["Remembered per month"] = "Избранное по месяцам",
+
+    ["Remembering players is switched off in the settings."] = "Запоминание игроков выключено в настройках.",
 })

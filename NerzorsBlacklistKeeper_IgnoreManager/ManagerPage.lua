@@ -246,7 +246,10 @@ Actions.AddMenu(70, function(add, key, entry, w)
 end)
 
 V3.Options.AddGroup("ignore", { name = "All characters", options = {
-    { type = "switch", set = "ignore.autoQueue", name = "Run planned changes at login", text = "Otherwise NBK asks first. The blacklist never changes then.", words = "ignore manager automatically" },
+    { type = "switch", set = "ignore.autoQueue", name = "Run planned changes at login", text = "Otherwise NBK asks first. Nobody is taken off the blacklist by this.", words = "ignore manager automatically" },
+
+    { type = "switch", set = "ignore.autoQueueBlacklist", name = "Put ignored players on the blacklist too", text = "When a planned change ignores a player, they go onto your blacklist as well.",
+        words = "ignore manager automatically", dep = function() return S.Get("ignore.autoQueue") and not S.Get("ignore.autoImport") end },
     { type = "select", set = "ignore.staleMonths", name = "Not seen for a long time", text = "Ignored for longer than this, and NBK hasn't seen them since: for the filter and \"Clean up\".",
         choices = { { 3, "3 months" }, { 6, "6 months" }, { 12, "12 months" } }, words = "ignore manager clean up" },
 } })

@@ -226,6 +226,25 @@ V3.Menus.Add(20, function(root, p)
     end
 end)
 
+V3.AddTargetCommand("remember", function(p, args)
+    local L = V3.L
+    if not on() then V3.Print(L["Remembering players is switched off in the settings."]) return end
+    local b = Blacklist.Find(p.key)
+    if b then V3.Print(L["%s is already on your blacklist."]:format(Names.Display(b.name, b.realm, Classes.Hex(b.class)))) return end
+    local n = tonumber(args:match("^%s*([1-5])%s*$"))
+    local e = Remember.Find(p.key)
+    if e then
+        if n then
+            if Remember.Update(p.key, { rating = n }) then told(e, L["Rated: %s"]) end
+        else
+            Main:Open("remember"); V3.EditPlayer(p.key)
+        end
+        return
+    end
+    local entry = Remember.Add({ name = p.name, realm = p.realm, class = p.class, unit = "target", rating = n })
+    if entry then told(entry, L["Remembered: %s"]) end
+end)
+
 local BRAND, GREEN, DIM = "|cff9b59b6NBK|r ", "|cff5cb85c%s|r", "|cff888c99%s|r"
 
 V3.UnitTooltip.Add(20, function(tooltip, key)

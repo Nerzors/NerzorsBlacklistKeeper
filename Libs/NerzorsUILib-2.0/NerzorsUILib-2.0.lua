@@ -21,7 +21,7 @@
 -- Nothing in here knows NBK. Texts come from the addon.
 
 local _, ns = ...
-local MAJOR, MINOR = "NerzorsUILib-2.0", 2
+local MAJOR, MINOR = "NerzorsUILib-2.0", 3
 local Lib = LibStub:NewLibrary(MAJOR, MINOR)
 -- nil when a newer copy is loaded: the other files of this one then do nothing
 ns.NerzorsUILib2 = Lib

@@ -9,7 +9,7 @@
 ## Notes-ptBR: Guarda os dados do Nerzors Blacklist Keeper. Necessário, deixe ligado.
 ## Notes-ruRU: Хранит данные Nerzors Blacklist Keeper. Нужен, не выключайте его.
 ## Author: Nerzors
-## Version: 3.0.0-beta.1
+## Version: 3.0.0-beta.2
 ## SavedVariables: NBKStoreDB, NBKBackupDB
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Classic
 ## Category: Social

@@ -77,4 +77,6 @@ V3.AddTexts("deDE", {
     ["A click on a star remembers the player."] = "Ein Klick auf einen Stern merkt den Spieler.",
     ["Remembered by rating"] = "Gemerkt nach Bewertung",
     ["Remembered per month"] = "Gemerkt je Monat",
+
+    ["Remembering players is switched off in the settings."] = "Spieler merken ist in den Einstellungen ausgeschaltet.",
 })

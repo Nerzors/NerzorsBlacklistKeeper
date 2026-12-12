@@ -9,7 +9,7 @@
 ## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: compartilhe entradas com amigos e sua guilda. Ligue ou desligue nas configurações do NBK, em Módulos.
 ## Notes-ruRU: Модуль Nerzors Blacklist Keeper: обмен записями с друзьями и гильдией. Включается в параметрах NBK, в разделе «Модули».
 ## Author: Nerzors
-## Version: 3.0.0-beta.1
+## Version: 3.0.0-beta.2
 ## Dependencies: NerzorsBlacklistKeeper
 ## SavedVariables: NerzorsBlacklistKeeperSyncDB
 ## Group: NerzorsBlacklistKeeper

@@ -117,6 +117,50 @@ end
 News.ENTRIES = {
     {
 
+        version = "3.0.0-beta.2", date = "2026-12-12",
+        sections = {
+            {
+                kind = "new",
+                items = {
+                    {
+                        en = "Macros with one click: settings > \"Data\" > \"Macros\". A button puts the macro on your mouse, you drop it on an action bar. It adds your target to the blacklist, takes it off, remembers it, or opens NBK.",
+                        de = "Makros mit einem Klick: Einstellungen > „Daten“ > „Makros“. Ein Knopf hängt das Makro an deinen Mauszeiger, du legst es auf eine Aktionsleiste. Es setzt dein Ziel auf die Blacklist, nimmt es herunter, merkt es oder öffnet NBK.",
+                        go = "settings:data",
+                    },
+                    {
+                        en = "For your own macros: /nbk target add [reason], /nbk target remove and /nbk target remember [1-5] act on your target.",
+                        de = "Für eigene Makros: /nbk target add [Grund], /nbk target remove und /nbk target remember [1-5] wirken auf dein Ziel.",
+                    },
+                    {
+                        en = "Planned changes for other characters that run by themselves can now put the players they ignore on your blacklist too: \"Put ignored players on the blacklist too\".",
+                        de = "Geplante Änderungen für andere Charaktere, die von selbst laufen, können die Spieler, die sie ignorieren, jetzt auch auf deine Blacklist setzen: „Ignorierte auch auf die Blacklist setzen“.",
+                        module = "ignoreManager", go = "settings:ignore",
+                    },
+                },
+            },
+            {
+                kind = "fixed",
+                items = {
+                    {
+                        en = "A list code with a word after it (\"... thanks!\") is read again instead of counting as damaged.",
+                        de = "Ein Listen-Code mit einem Wort dahinter („… danke!“) wird wieder gelesen, statt als beschädigt zu gelten.",
+                    },
+                },
+            },
+            {
+                kind = "changed",
+                items = {
+                    {
+                        en = "The design \"Midnight\": its purple is a little lighter, so highlighted text stays easy to read.",
+                        de = "Das Design „Midnight“: Sein Lila ist etwas heller, damit hervorgehobener Text gut lesbar bleibt.",
+                        go = "settings:look",
+                    },
+                },
+            },
+        },
+    },
+    {
+
         version = "3.0.0-beta.1", date = "2026-12-10",
         sections = {
             {

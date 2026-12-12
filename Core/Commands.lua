@@ -58,6 +58,48 @@ function commands.undo()
     elseif err == "already blacklisted" then V3.Print(L["%s is already on your blacklist."]:format(shown(record.entry))) end
 end
 
+local targetVerbs = {}
+
+function V3.AddTargetCommand(verb, fn) targetVerbs[verb] = fn end
+function V3.TargetVerbs()
+    local t = {}
+    for verb in pairs(targetVerbs) do t[#t + 1] = verb end
+    table.sort(t)
+    return t
+end
+
+local function target()
+    local key, name, realm = Names.UnitKey("target")
+    if not key or key == Names.UnitKey("player") then return nil end
+    return { key = key, name = name, realm = realm, class = Classes.OfUnit("target") }
+end
+
+targetVerbs.add = function(who, args)
+
+    if Blacklist.Find(who.key) then return V3.EditPlayer(who.key) end
+    local entry, err = Blacklist.Add({ name = who.name, realm = who.realm, class = who.class, reason = args ~= "" and args or nil })
+    if not entry then V3.Print(V3.L["could not add:"] .. " " .. V3.L[err]) end
+end
+
+targetVerbs.remove = function(who)
+    local L = V3.L
+    if not Blacklist.Find(who.key) then V3.Print(L["not on the list:"] .. " " .. Names.Display(who.name, who.realm)) return end
+    local ok, err = Blacklist.RemoveKey(who.key)
+    if not ok then V3.Print(L["could not remove:"] .. " " .. L[err]) end
+end
+
+function commands.target(args)
+    local verb, rest = args:match("^(%S*)%s*(.-)$")
+    local fn = targetVerbs[verb:lower()]
+    if not fn then
+        V3.Print(V3.L["usage:"] .. " /nbk target " .. table.concat(V3.TargetVerbs(), " | ") .. " (add [reason])")
+        return
+    end
+    local who = target()
+    if not who then V3.Print(V3.L["Target a player first."]) return end
+    fn(who, rest)
+end
+
 function commands.settings() V3.OpenSettings() end
 commands.config = commands.settings
 
@@ -151,6 +193,6 @@ SlashCmdList["NBK"] = function(msg)
     if name == "" then fn = function() V3.Main:Toggle() end end
     if V3.asleep and not ASLEEP[name] then fn = commands.status end
     if not fn or fn(args) == false then
-        V3.Print(V3.L["usage:"] .. " /nbk | add <name[-realm]> [reason] | remove <name> | check <name> | list | undo | settings | report")
+        V3.Print(V3.L["usage:"] .. " /nbk | add <name[-realm]> [reason] | remove <name> | check <name> | target add|remove | list | undo | settings | report")
     end
 end

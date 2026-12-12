@@ -86,7 +86,9 @@ V3.AddTexts("frFR", {
     ["Cleaned up: %s"] = "Nettoyé : %s",
 
     ["Run planned changes at login"] = "Appliquer les changements prévus à la connexion",
-    ["Otherwise NBK asks first. The blacklist never changes then."] = "Sinon, NBK demande d'abord. La liste noire ne change jamais pour autant.",
+    ["Otherwise NBK asks first. Nobody is taken off the blacklist by this."] = "Sinon, NBK demande d'abord. Personne n'est retiré de la liste noire pour autant.",
+    ["Put ignored players on the blacklist too"] = "Mettre aussi les joueurs ignorés sur la liste noire",
+    ["When a planned change ignores a player, they go onto your blacklist as well."] = "Quand un changement prévu ignore un joueur, il va aussi sur votre liste noire.",
     ["ignore manager automatically"] = "gestion des ignorés automatiquement",
     ["Ignored for longer than this, and NBK hasn't seen them since: for the filter and \"Clean up\"."] = "Ignorés depuis plus longtemps, et NBK ne les a pas revus depuis : pour le filtre et \"Nettoyer\".",
     ["ignore manager clean up"] = "gestion des ignorés nettoyer",

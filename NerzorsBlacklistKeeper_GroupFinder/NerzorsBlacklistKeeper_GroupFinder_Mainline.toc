@@ -9,7 +9,7 @@
 ## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: marcas e avisos no Localizador de Grupos (Retail). Ligue ou desligue nas configurações do NBK, em Módulos.
 ## Notes-ruRU: Модуль Nerzors Blacklist Keeper: метки и предупреждения в поиске группы (Retail). Включается в параметрах NBK, в разделе «Модули».
 ## Author: Nerzors
-## Version: 3.0.0-beta.1
+## Version: 3.0.0-beta.2
 ## Dependencies: NerzorsBlacklistKeeper
 ## SavedVariables: NerzorsBlacklistKeeperGroupFinderDB
 ## Group: NerzorsBlacklistKeeper

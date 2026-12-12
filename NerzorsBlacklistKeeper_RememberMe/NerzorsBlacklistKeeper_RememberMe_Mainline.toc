@@ -9,7 +9,7 @@
 ## Notes-ptBR: Sem código. Guarda os dados do NBK 2 para o NBK poder transferi-los. Pode ficar ligado.
 ## Notes-ruRU: Без кода. Хранит данные NBK 2, чтобы NBK мог их перенести. Можно не выключать.
 ## Author: Nerzors
-## Version: 3.0.0-beta.1
+## Version: 3.0.0-beta.2
 ## LoadOnDemand: 1
 ## SavedVariables: NerzorsBlacklistKeeperRememberMeDB
 ## Group: NerzorsBlacklistKeeper

@@ -77,4 +77,6 @@ V3.AddTexts("enUS", {
     ["A click on a star remembers the player."] = true,
     ["Remembered by rating"] = true,
     ["Remembered per month"] = true,
+
+    ["Remembering players is switched off in the settings."] = true,
 })

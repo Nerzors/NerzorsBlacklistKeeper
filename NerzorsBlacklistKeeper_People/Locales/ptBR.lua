@@ -77,4 +77,6 @@ V3.AddTexts("ptBR", {
     ["A click on a star remembers the player."] = "Um clique em uma estrela adiciona o jogador aos favoritos.",
     ["Remembered by rating"] = "Favoritos por avaliação",
     ["Remembered per month"] = "Favoritos por mês",
+
+    ["Remembering players is switched off in the settings."] = "Lembrar jogadores está desligado nas configurações.",
 })

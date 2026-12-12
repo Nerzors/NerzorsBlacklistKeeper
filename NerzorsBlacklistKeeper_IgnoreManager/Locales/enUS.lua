@@ -86,7 +86,9 @@ V3.AddTexts("enUS", {
     ["Cleaned up: %s"] = true,
 
     ["Run planned changes at login"] = true,
-    ["Otherwise NBK asks first. The blacklist never changes then."] = true,
+    ["Otherwise NBK asks first. Nobody is taken off the blacklist by this."] = true,
+    ["Put ignored players on the blacklist too"] = true,
+    ["When a planned change ignores a player, they go onto your blacklist as well."] = true,
     ["ignore manager automatically"] = true,
     ["Ignored for longer than this, and NBK hasn't seen them since: for the filter and \"Clean up\"."] = true,
     ["ignore manager clean up"] = true,
