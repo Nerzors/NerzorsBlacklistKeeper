@@ -40,6 +40,7 @@ function Manager.Forget(charKey)
 end
 
 function Manager.CharName(c)
+    if Names.Streaming() then return Names.Hide(c.name) end
     if c.realm == "" or Names.Lower(c.realm) == Names.Lower(Names.OwnRealm()) then return c.name end
     return c.name .. "-" .. c.realm
 end

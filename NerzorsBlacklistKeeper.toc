@@ -9,7 +9,7 @@
 ## Notes-ptBR: Lembre com quem você não quer mais jogar: avisos no seu grupo, bate-papo silenciado, suas notas.
 ## Notes-ruRU: Запоминайте, с кем больше не хотите играть: предупреждения в группе, заглушённый чат, ваши заметки.
 ## Author: Nerzors
-## Version: 3.0.0-beta.2
+## Version: 3.0.0-beta.3
 ## Dependencies: NerzorsBlacklistKeeper_Store
 ## SavedVariables: NBKDB
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo
@@ -55,6 +55,7 @@ Services\Names.lua
 Services\Classes.lua
 Services\Reasons.lua
 Services\Blacklist.lua
+Services\Guilds.lua
 Services\History.lua
 Services\Cleanup.lua
 Services\Ignore.lua
@@ -63,6 +64,7 @@ Services\Group.lua
 Services\Warn.lua
 Services\ChatLock.lua
 Services\Mute.lua
+Services\Guids.lua
 Services\Requests.lua
 Services\Exchange.lua
 Services\Search.lua
@@ -76,6 +78,7 @@ UI\Questions.lua
 UI\Warning.lua
 UI\Notices.lua
 UI\UnitTooltip.lua
+UI\Who.lua
 UI\Menus.lua
 UI\Main.lua
 UI\Actions.lua
@@ -87,6 +90,7 @@ UI\CardWindow.lua
 UI\SmallRow.lua
 UI\HomePage.lua
 UI\BlacklistPage.lua
+UI\GuildList.lua
 UI\IgnorePage.lua
 UI\SearchPage.lua
 UI\StatsPage.lua

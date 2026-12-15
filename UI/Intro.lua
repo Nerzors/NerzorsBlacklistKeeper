@@ -47,6 +47,10 @@ local QUESTIONS = {
         shown = function() return V3.Ignore.Available() end },
     { key = "tip", name = "Note in the tooltip", text = "Reason and notes when you point at a player", choices = { { "on", "Yes" }, { "off", "No" } },
         get = function() return S.Get("tooltip.enabled") and "on" or "off" end, set = function(v) S.Set("tooltip.enabled", v == "on") end },
+
+    { key = "visible", name = "Tell others about NBK", text = "Show other NBK users that I have NBK (for sync)", choices = { { "on", "Yes" }, { "off", "No" } },
+        get = function() return S.Get("sync.visible") and "on" or "off" end, set = function(v) S.Set("sync.visible", v == "on") end,
+        shown = function() return st ~= nil and st.on.sync == true end },
 }
 
 local NEWS = {
@@ -370,7 +374,7 @@ local TITLES = {
     modules = function()
         return st.who == "new" and "Which modules do you want?" or "Your modules", "Each can be switched on and off later under \"Modules\"."
     end,
-    options = function() return "How should NBK behave?", "The four most important settings. The rest has good defaults." end,
+    options = function() return "How should NBK behave?", "The most important settings. The rest has good defaults." end,
     done = function() return "All set", "The tour shows you in five stops where you find what." end,
 }
 

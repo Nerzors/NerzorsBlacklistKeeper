@@ -60,7 +60,7 @@ UnitTooltip.Add(10, function(tooltip, key, unit)
         local reason = filled(entry.reason) and Reasons.Text(entry.reason) or DIM:format(L["no reason logged"])
         line(WHITE, L["Reason"], reason, 1, 0.85, 0.85)
     end
-    if on("notes") and filled(entry.notes) then line(DIM, L["Notes"], entry.notes, 0.8, 0.8, 0.85) end
+    if on("notes") and filled(entry.notes) then line(DIM, L["Notes"], V3.Names.Note(entry.notes), 0.8, 0.8, 0.85) end
     if on("zone") and filled(entry.zone) then line(DIM, L["Added in"], entry.zone, 0.75, 0.75, 0.8) end
     local count = entry.encounterCount or 0
     if on("encounters") and count > 0 then
@@ -69,5 +69,19 @@ UnitTooltip.Add(10, function(tooltip, key, unit)
     end
     if on("mute") and entry.mute ~= false then tooltip:AddLine(MUTE:format(L["Chat muted"])) end
     if on("pin") and entry.pinned then tooltip:AddLine(DIM:format(L["Pinned"])) end
+    return true
+end)
+
+UnitTooltip.Add(30, function(tooltip, _, unit)
+    if not V3.Settings.Get("guilds.tooltip") then return end
+    local g, gkey = V3.Guilds.ForUnit(unit)
+    if not g then return end
+    local L = V3.L
+    V3.Guilds.Seen(gkey)
+    tooltip:AddLine(" ")
+    tooltip:AddDoubleLine(BRAND .. RED:format(L["Guild on your blacklist"]), DIM:format("<" .. V3.Guilds.Text(g) .. ">"), 1, 1, 1, 1, 1, 1)
+    local reason = filled(g.reason) and Reasons.Text(g.reason) or DIM:format(L["no reason logged"])
+    tooltip:AddLine(WHITE:format(L["Reason"] .. ":") .. " " .. reason, 1, 0.85, 0.85, true)
+    if filled(g.notes) then tooltip:AddLine(DIM:format(L["Notes"] .. ":") .. " " .. V3.Names.Note(g.notes), 0.8, 0.8, 0.85, true) end
     return true
 end)

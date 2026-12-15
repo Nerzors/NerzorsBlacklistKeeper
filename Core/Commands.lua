@@ -120,6 +120,12 @@ function commands.set(args)
     V3.Print(id .. " = " .. tostring(S.Get(id)) .. (S.IsChanged(id) and "" or " (default)"))
 end
 
+function commands.streamer()
+    local S, L = V3.Settings, V3.L
+    S.Set("look.streamer", not S.Get("look.streamer"))
+    V3.Print(S.Get("look.streamer") and L["Streamer mode on: names show their first letter only, notes are hidden."] or L["Streamer mode off."])
+end
+
 function commands.warn()
     local list = {}
     for key, entry in pairs(Blacklist.All()) do
@@ -193,6 +199,6 @@ SlashCmdList["NBK"] = function(msg)
     if name == "" then fn = function() V3.Main:Toggle() end end
     if V3.asleep and not ASLEEP[name] then fn = commands.status end
     if not fn or fn(args) == false then
-        V3.Print(V3.L["usage:"] .. " /nbk | add <name[-realm]> [reason] | remove <name> | check <name> | target add|remove | list | undo | settings | report")
+        V3.Print(V3.L["usage:"] .. " /nbk | add <name[-realm]> [reason] | remove <name> | check <name> | target add|remove | list | undo | streamer | settings | report")
     end
 end

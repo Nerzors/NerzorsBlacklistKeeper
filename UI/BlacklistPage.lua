@@ -31,7 +31,7 @@ local SPEC = {
                 if Ignore.Find(key) then t[#t + 1] = { "ignored", L["Ignored on this character"] } end
                 return t
             end },
-        { key = "realm", text = "Realm", width = 120, drop = 4, sort = "realm", show = realms, cell = function(e) return e.realm or "" end },
+        { key = "realm", text = "Realm", width = 120, drop = 4, sort = "realm", show = realms, cell = function(e) return not Names.Streaming() and e.realm or "" end },
         { key = "class", text = "Class", width = 100, drop = 5, sort = "class", show = function() return V3.Settings.Get("list.class") == "name" end,
             cell = function(e) return V3.Search.ClassName(e.class) end },
         { key = "reason", text = "Reason", sort = "reason", cell = function(e) return Reasons.Text(filled(e.reason)) or "-" end,
@@ -150,9 +150,28 @@ local function makeHistory(parent)
     return h
 end
 
+local CHIPS = {}
+SPEC.views = CHIPS
+
 local function make(parent)
     local page = CreateFrame("Frame", nil, parent)
-    local history
+    local history, guilds
+    page.current = "players"
+    local function guildList()
+        if not guilds then
+            guilds = V3.GuildList(page, CHIPS)
+            guilds:SetAllPoints()
+            page.guilds = guilds
+        end
+        return guilds
+    end
+    local function show(which)
+        page.current = which
+        if which == "guilds" then guildList():Open() else list:Open() end
+        Main:Draw()
+    end
+    CHIPS[1] = { text = "Players", on = function() return page.current ~= "guilds" end, go = function() show("players") end }
+    CHIPS[2] = { text = "Guilds", on = function() return page.current == "guilds" end, go = function() show("guilds") end }
     SPEC.buttons = { { text = function() return V3.L["Tools"] end, onClick = function(b) Tools.Menu(b) end }, { text = function()
         local run = History.Run()
         local n = #History.Manual() + (run and #run.items or 0)
@@ -172,11 +191,17 @@ local function make(parent)
         if on then history.tab = "own" end
         Main:Draw()
     end
-    function page:Open(o) self.inHistory = false; list:Open(o) end
+    function page:Open(o)
+        self.inHistory = false
+        if o and o.view then self.current = o.view == "guilds" and "guilds" or "players" end
+        if self.current == "guilds" then guildList():Open(o) else list:Open(o) end
+    end
     function page:Draw(width)
-        list:SetShown(not self.inHistory)
+        local now = self.current == "guilds" and guildList() or list
+        list:SetShown(not self.inHistory and now == list)
+        if guilds then guilds:SetShown(not self.inHistory and now == guilds) end
         if history then history:SetShown(self.inHistory) end
-        if self.inHistory then history:Draw(width) else list:Draw(width) end
+        if self.inHistory then history:Draw(width) else now:Draw(width) end
     end
     V3.On("BLACKLIST_CHANGED", function() list.dirty = true end)
     return page

@@ -49,7 +49,7 @@ local function makeFields(c)
     end })
     p.own = Card.Input(c, { field = "reason", hint = L["Custom reason..."], max = 100 })
     p.noteL = Card.Label(c, L["Notes"])
-    p.note = Card.Input(c, { field = "notes", multi = true, max = 1000, height = 64 })
+    p.note = Card.Notes(c, { field = "notes", multi = true, max = 1000, height = 64 })
     p.classL, p.roleL = Card.Label(c, L["Class"]), Card.Label(c, L["Role"])
     p.class = ui:Dropdown(c, { options = classes, onSelect = function(key) Card:Set("class", key) end })
     p.role = ui:Dropdown(c, { options = roles, onSelect = function(key) Card:Set("role", key) end })
@@ -67,7 +67,7 @@ local function drawFields(p, at, has)
     at:Put(p.reason, 6); p.reason:Set(own and OWN or reason)
     if own then at:Put(p.own, 6); p.own:Fill(Card.own == "new" and known[reason] and "" or Reasons.Text(reason)) end
     at:Put(p.noteL, 3, 14)
-    at:Put(p.note, 8); p.note:Fill(Card:Get("notes"))
+    p.note:PutAt(at, Card:Get("notes"))
     local class, role = has("class"), has("role")
     if class and role then
         at:Half(p.classL, p.roleL, 3, 14)
@@ -92,6 +92,8 @@ local function info(e)
         t[1] = e.zone and e.zone ~= "" and L["Added on %s in %s."]:format(V3.FormatDate(e.addedAt), e.zone) or L["Added on %s."]:format(V3.FormatDate(e.addedAt))
     end
     if e.lastSeen then t[#t + 1] = L["Seen again: %d, last on %s."]:format(e.encounterCount or 0, V3.FormatDate(e.lastSeen)) else t[#t + 1] = L["Not seen since."] end
+    local former = Names.FormerShown(e.formerNames)
+    if former ~= "" then t[#t + 1] = L["Formerly: %s."]:format(former) end
     return table.concat(t, " ")
 end
 
@@ -244,7 +246,7 @@ local function drawForm(p, at, f)
         local b = p.offer[i]
         b.player = s
         b:Label(Names.Display(s.name, nil, V3.Settings.Get("list.classColor") and Classes.Hex(s.class) or nil))
-        b.tip = Names.RealmSuffix(s.realm) ~= "" and s.name .. Names.RealmSuffix(s.realm) or nil
+        b.tip = not Names.Streaming() and Names.RealmSuffix(s.realm) ~= "" and s.name .. Names.RealmSuffix(s.realm) or nil
         b:Select(Names.Key(f.name) == s.key)
         row[i] = b
     end

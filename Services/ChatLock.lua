@@ -46,13 +46,23 @@ local function api()
     return ChatFrame_AddMessageEventFilter, ChatFrame_RemoveMessageEventFilter
 end
 
+local function senderApi()
+    local U = ChatFrameUtil
+    if type(U) == "table" and type(U.AddSenderNameFilter) == "function" then return U.AddSenderNameFilter, U.RemoveSenderNameFilter end
+end
+
 local function put(f, on)
     if f.on == on then return end
-    local add, remove = api()
+    local add, remove
+    if f.events then add, remove = api() else add, remove = senderApi() end
     local call = on and add or remove
 
     if not call then return end
-    for _, event in ipairs(f.events) do pcall(call, event, f.fn) end
+    if f.events then
+        for _, event in ipairs(f.events) do pcall(call, event, f.fn) end
+    else
+        pcall(call, f.fn)
+    end
     f.on = on
 end
 
@@ -67,6 +77,14 @@ function ChatLock.Filter(events, fn)
     local f = { events = list, fn = fn, on = false }
     filters[#filters + 1] = f
     put(f, not state)
+end
+
+function ChatLock.SenderFilter(fn)
+    if not senderApi() then return false end
+    local f = { fn = fn, on = false }
+    filters[#filters + 1] = f
+    put(f, not state)
+    return true
 end
 
 function ChatLock.Active() return state end

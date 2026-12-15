@@ -177,8 +177,9 @@ function Exchange.Apply(parsed, mode)
     return counts
 end
 
-local TEXTS = { "name", "realm", "class", "role", "reason", "notes", "zone", "addedBy" }
-local PLAIN = { "name", "realm", "class", "addedAt", "reason", "notes", "mute", "zone", "addedBy", "shareable" }
+local TEXTS = { "name", "realm", "class", "role", "reason", "notes", "zone", "addedBy", "guid", "formerNames" }
+
+local PLAIN = { "name", "realm", "class", "addedAt", "reason", "notes", "mute", "zone", "addedBy", "shareable", "guid" }
 
 local function forever(name, realm, by)
     if realm == "" or realm:find("[%s%-]") or name:find("[%s%-]") or not by:find("%-%S*%d") then return name, realm end
@@ -221,8 +222,9 @@ Exchange.Register("blacklist", {
         return r
     end,
     row = function(e)
+
         return { e.name, e.realm or "", e.class or "", tostring(e.addedAt or 0), e.reason or "", e.notes or "",
-            e.mute ~= false and "1" or "0", e.zone or "", e.addedBy or "", e.shareable == false and "0" or "1" }
+            e.mute ~= false and "1" or "0", e.zone or "", e.addedBy or "", e.shareable == false and "0" or "1", e.guid }
     end,
     parse = function(r)
         local e = Blacklist.Clean(r)
@@ -235,6 +237,8 @@ Exchange.Register("blacklist", {
         entry.name, entry.realm = forever(e.name, e.realm or "", e.addedBy or "")
         entry.realm = entry.realm or ""
         if not Classes.COLORS[e.class] then entry.class = nil end
+        if not V3.Guids.Valid(entry.guid) then entry.guid = nil end
+        if entry.formerNames and entry.formerNames:find("[|%c]") then entry.formerNames = nil end
         entry.reason = entry.reason and Reasons.Key(entry.reason)
 
         if entry.name:find("[|%c]") or (V3.flavor ~= "forever" and entry.name:find("%S%s+%S")) then return nil end
@@ -257,4 +261,74 @@ Exchange.Register("blacklist", {
         for key in pairs(Blacklist.All()) do if not keys[key] then gone[#gone + 1] = key end end
         return Blacklist.RemoveKeys("import", gone)
     end,
+})
+
+local Guilds = V3.Guilds
+local GUILD_TEXTS = { "name", "realm", "reason", "notes", "addedBy" }
+local GUILD_PLAIN = { "name", "realm", "addedAt", "reason", "notes", "addedBy", "shareable" }
+
+local function guildKey(entry) return (Guilds.Key(entry.name, entry.realm)) end
+
+local function ownGuild(key)
+    if not (IsInGuild and IsInGuild()) then return false end
+    local ok, name, _, _, realm = pcall(GetGuildInfo, "player")
+    return ok and type(name) == "string" and Guilds.Key(name, realm) == key
+end
+
+Exchange.Register("guilds", {
+    name = "Guilds", label = "Guilds", unit = "guilds", newOnly = true,
+    entries = function(o)
+        if not o.sharedOnly then return Guilds.All() end
+        local t = {}
+        for key, entry in pairs(Guilds.All()) do
+            if entry.shareable ~= false then t[key] = entry end
+        end
+        return t
+    end,
+    key = guildKey,
+    has = function(key) return Guilds.Find(key) ~= nil end,
+    record = function(e)
+        local r = { addedAt = e.addedAt, shareable = e.shareable ~= false }
+        for _, field in ipairs(GUILD_TEXTS) do
+            if e[field] ~= "" then r[field] = e[field] end
+        end
+        return r
+    end,
+    plain = function(f)
+        if #f < 2 then return false end
+        local r = {}
+        for i, field in ipairs(GUILD_PLAIN) do r[field] = f[i] end
+        r.addedAt, r.shareable = tonumber(f[3]), f[7] ~= "0"
+        return r
+    end,
+    row = function(e)
+        return { e.name, e.realm or "", tostring(e.addedAt or 0), e.reason or "", e.notes or "", e.addedBy or "",
+            e.shareable == false and "0" or "1" }
+    end,
+    parse = function(r)
+        local e = Guilds.Clean(r)
+        if not e.name or e.name:find("[|%c]") then return nil end
+        local _, name, realm = Guilds.Key(e.name, e.realm)
+        if not name then return nil end
+        local at = e.addedAt or 0
+        local entry = { name = name, realm = realm, addedAt = at > 0 and at <= time() and at or nil, shareable = e.shareable ~= false }
+        for _, field in ipairs({ "reason", "notes", "addedBy" }) do
+            if type(e[field]) == "string" and e[field] ~= "" then entry[field] = e[field] end
+        end
+        entry.reason = entry.reason and Reasons.Key(entry.reason)
+        return entry
+    end,
+    apply = function(entry, mode)
+        local key = guildKey(entry)
+        if ownGuild(key) then return "skipped" end
+        local old = Guilds.Find(key)
+        if not old then
+            return Guilds.Put(copy(entry), { why = "import" }) and "added" or "skipped"
+        elseif mode == "merge" then
+            return "skipped"
+        end
+        Guilds.Put(over(old, entry, mode), { replace = true })
+        return "overwritten"
+    end,
+
 })

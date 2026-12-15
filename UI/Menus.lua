@@ -32,7 +32,10 @@ end
 local function player(context)
     local unit = context.unit
     local key, name, realm = Names.UnitKey(unit)
-    if key then return { key = key, name = name, realm = realm, class = Classes.OfUnit(unit) } end
+    if key then
+        pcall(V3.Guilds.OfUnit, unit)
+        return { key = key, name = name, realm = realm, class = Classes.OfUnit(unit) }
+    end
 
     local full, server
     if context.bnetIDAccount ~= nil then

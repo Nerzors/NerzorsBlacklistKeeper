@@ -79,7 +79,8 @@ function Import.Auto()
     for _, name in ipairs(Ignore.Untracked()) do
         local key = Names.Key(name)
         local rec = c and key and c.names[key]
-        if key and not (rec and rec.noBlacklist) then fulls[#fulls + 1] = name end
+
+        if key and not (rec and rec.noBlacklist) and not Ignore.Probing(key) then fulls[#fulls + 1] = name end
     end
     if #fulls == 0 then return 0 end
     return Ignore.Import(fulls, "auto")

@@ -3,22 +3,34 @@ local _, V3 = ...
 local Schema = {}
 V3.Schema = Schema
 
-Schema.VERSION = 1
+Schema.VERSION = 2
 
-Schema.STEPS = {}
+Schema.STEPS = {
+
+    [1] = function() end,
+}
 
 local BLACKLIST = {
     name = "string!", realm = "string", class = "string", role = "string",
     reason = "string", notes = "string", zone = "string",
     addedAt = "number", addedBy = "string", lastSeen = "number", encounterCount = "number",
     mute = "boolean", shareable = "boolean", pinned = "boolean", ignoredByNBK = "boolean",
+    guid = "string", formerNames = "string",
 }
 Schema.BLACKLIST = BLACKLIST
 local REMEMBER = {
     name = "string!", realm = "string", class = "string", role = "string",
     rating = "number", notes = "string", zone = "string", run = "string",
     addedAt = "number", addedBy = "string",
+    guid = "string", formerNames = "string",
 }
+
+local GUILD = {
+    name = "string!", realm = "string", reason = "string", notes = "string",
+    addedAt = "number", addedBy = "string", lastSeen = "number", encounterCount = "number",
+    shareable = "boolean",
+}
+Schema.GUILD = GUILD
 local RECENT = {
     name = "string!", realm = "string", class = "string", zone = "string",
     count = "number", firstSeen = "number", lastSeen = "number",
@@ -45,6 +57,7 @@ Schema.SECTIONS = {
         queue   = { map = { map = PLANNED } },
     },
     remember  = { map = REMEMBER },
+    guilds    = { map = GUILD },
     recents   = { account = { list = RECENT }, chars = { map = { list = RECENT } } },
     chat      = { counters = { map = "number" } },
     takeover  = { map = "any" },

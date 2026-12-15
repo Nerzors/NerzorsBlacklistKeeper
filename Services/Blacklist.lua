@@ -164,7 +164,7 @@ function Blacklist.Update(key, fields)
     local changed = {}
     for field, value in pairs(fields) do
         local kind = V3.Schema.BLACKLIST[field]
-        if not kind or field == "name" or field == "realm" then error("no such field: " .. tostring(field), 2) end
+        if not kind or field == "name" or field == "realm" or field == "guid" or field == "formerNames" then error("no such field: " .. tostring(field), 2) end
         if field == "reason" then value = Reasons.Key(value) end
         if type(value) ~= kind then error(("%s: %s expected, got %s"):format(field, kind, type(value)), 2) end
         if value == "" and (field == "class" or field == "role") then value = nil end
@@ -178,6 +178,42 @@ function Blacklist.Update(key, fields)
     V3.Fire("BLACKLIST_UPDATED", key, entry, changed)
     V3.Changed("BLACKLIST_CHANGED")
     return true
+end
+
+function Blacklist.SetGuid(key, guid)
+    local entry = entries()[key]
+    if entry and type(guid) == "string" then entry.guid = guid end
+end
+
+function Blacklist.Rename(oldKey, name, realm, guid)
+    if not V3.db then return nil, "not ready" end
+    local entry = entries()[oldKey]
+    if not entry then return nil, "not found" end
+    local key, n, r = Names.Key(name, realm)
+    if not key then return nil, "invalid name" end
+    if key == oldKey then return nil, "same name" end
+    local other = entries()[key]
+    V3.Batch(function()
+        local moved = copy(entry)
+        moved.formerNames = Names.AddFormer(entry.formerNames, entry.name, entry.realm)
+        moved.name, moved.realm, moved.guid = n, r, guid or entry.guid
+        if other then
+            moved.notes = Names.JoinNotes(entry.notes, other.notes)
+            if (moved.reason or "") == "" then moved.reason = other.reason end
+            moved.addedAt = math.min(entry.addedAt or time(), other.addedAt or time())
+            moved.lastSeen = math.max(entry.lastSeen or 0, other.lastSeen or 0)
+            if moved.lastSeen == 0 then moved.lastSeen = nil end
+            moved.encounterCount = (entry.encounterCount or 0) + (other.encounterCount or 0)
+            moved.pinned = entry.pinned or other.pinned or false
+            moved.class = moved.class or other.class
+            Blacklist.RemoveKey(key, { why = "rename", lift = false })
+        end
+        entries()[oldKey], entries()[key] = nil, moved
+        V3.Fire("BLACKLIST_RENAMED", oldKey, key, moved, other)
+        V3.Fire("BLACKLIST_UPDATED", key, moved, { "name" })
+        V3.Changed("BLACKLIST_CHANGED")
+    end)
+    return key
 end
 
 local PAUSE = 30 * 60

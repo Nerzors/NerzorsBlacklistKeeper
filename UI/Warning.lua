@@ -26,12 +26,22 @@ local function reason(entry)
     local L = V3.L
     return entry.reason and entry.reason ~= "" and Reasons.Text(entry.reason) or L["no reason logged"]
 end
-local function shown(entry) return Names.Display(entry.name, entry.realm, Classes.Hex(entry.class)) end
+
+local function shown(entry)
+    local text = Names.Display(entry.name, entry.realm, Classes.Hex(entry.class))
+    if entry.guild then text = text .. " " .. V3.L["of the guild <%s>"]:format(V3.Guilds.Text(entry.guild)) end
+    return text
+end
+
+local function maybeOther(entry)
+    if not V3.Guids.Other((Names.Key(entry.name, entry.realm))) then return "" end
+    return "\n" .. V3.L["Maybe another character with this name."]
+end
 
 function V3.WarningText(entries)
     local L, lines = V3.L, {}
     local n = #entries > MAX and MAX - 1 or #entries
-    for i = 1, n do lines[i] = shown(entries[i]) .. "\n" .. L["Reason"] .. ": " .. reason(entries[i]) end
+    for i = 1, n do lines[i] = shown(entries[i]) .. "\n" .. L["Reason"] .. ": " .. reason(entries[i]) .. maybeOther(entries[i]) end
     if #entries > n then lines[n + 1] = L["and %d more"]:format(#entries - n) end
     return L["In your group"],
         ALERT .. (#entries == 1 and L["A player from your blacklist:"] or L["%d players from your blacklist:"]:format(#entries))
@@ -43,7 +53,7 @@ local function show(keys)
     for _, key in ipairs(keys) do add(open, key) end
     local entries = {}
     for _, key in ipairs(open) do
-        local entry = Blacklist.Find(key)
+        local entry = V3.WarnEntry(key)
         if entry then entries[#entries + 1] = entry end
     end
     if #entries == 0 then return end
@@ -54,7 +64,11 @@ local function show(keys)
         title = title,
         text = text,
         yes = yes,
-        onYes = function() open = {}; V3.OpenPlayer(list[1]) end,
+        onYes = function()
+            open = {}
+            local first = V3.WarnEntry(list[1])
+            if first and first.guild and V3.OpenGuild then V3.OpenGuild(first.guild) else V3.OpenPlayer(list[1]) end
+        end,
         no = no,
         onNo = function() open = {} end,
 
@@ -75,7 +89,8 @@ V3.On("GROUP_WARNING", function(list, test)
     local L, S = V3.L, V3.Settings
     if S.Get("warn.chat") then
         for _, w in ipairs(list) do
-            V3.Print("|cffff6666" .. L["Group warning: %s is on your blacklist - %s"]:format(shown(w.entry), reason(w.entry)) .. "|r")
+            V3.Print("|cffff6666" .. L["Group warning: %s is on your blacklist - %s"]:format(shown(w.entry), reason(w.entry)) .. "|r"
+                .. (V3.Guids.Other(w.key) and " " .. L["Maybe another character with this name."] or ""))
         end
     end
     if S.Get("warn.sound") then V3.PlaySound(S.Get("warn.soundFile"), "AirHorn") end

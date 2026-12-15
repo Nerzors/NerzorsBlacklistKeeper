@@ -48,6 +48,8 @@ function Search.Text(entry)
         entry.name .. Names.RealmSuffix(entry.realm),
         Search.ClassName(entry.class), entry.class or "",
         Reasons.Text(entry.reason) or "", entry.notes or "", entry.zone or "", addedBy(entry),
+
+        table.concat(Names.Former(entry.formerNames), "\n"),
     }, "\n"))
 end
 

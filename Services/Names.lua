@@ -31,6 +31,8 @@ local function trim(s) return (s:gsub("^%s+", ""):gsub("%s+$", ""):gsub("%s+", "
 
 local function cleanRealm(s) return (s:gsub("[%s%-]+", "")) end
 
+Names.CleanRealm = cleanRealm
+
 function Names.OwnRealm()
     if forever() then return "" end
     local realm = (GetNormalizedRealmName and GetNormalizedRealmName()) or (GetRealmName and GetRealmName()) or ""
@@ -88,9 +90,34 @@ function Names.RealmSuffix(realm)
 end
 
 function Names.Display(name, realm, hex)
+    local streaming = Names.Streaming()
     local shown = name or "?"
+    if streaming then shown = Names.Hide(shown) end
     if hex then shown = ("|cff%s%s|r"):format(hex, shown) end
-    return shown .. Names.RealmSuffix(realm)
+    return shown .. (streaming and "" or Names.RealmSuffix(realm))
+end
+
+Names.HIDDEN = "•••"
+
+function Names.Streaming()
+    local S = V3.Settings
+    return S ~= nil and S.Get("look.streamer") == true
+end
+
+function Names.Hide(name)
+    if secret(name) or type(name) ~= "string" then return "?" .. Names.HIDDEN end
+    local first = name:match("^[%z\1-\127\194-\244][\128-\191]*") or "?"
+    return first .. Names.HIDDEN
+end
+
+function Names.Full(name, realm)
+    if Names.Streaming() then return Names.Hide(name) end
+    return (name or "?") .. Names.RealmSuffix(realm)
+end
+
+function Names.Note(text)
+    if Names.Streaming() and type(text) == "string" and text ~= "" and not secret(text) then return V3.L["(hidden)"] end
+    return text
 end
 
 function Names.SplitArg(args)
@@ -104,6 +131,41 @@ function Names.SplitArg(args)
         if second then return first .. " " .. second, rest2 end
     end
     return first, after
+end
+
+local MAX_FORMER = 5
+
+function Names.Former(text)
+    local t = {}
+    if type(text) ~= "string" then return t end
+    for part in text:gmatch("[^,]+") do
+        local name = trim(part)
+        if name ~= "" then t[#t + 1] = name end
+    end
+    return t
+end
+
+function Names.FormerShown(text)
+    local t = Names.Former(text)
+    if Names.Streaming() then for i, n in ipairs(t) do t[i] = Names.Hide(n) end end
+    return table.concat(t, ", ")
+end
+
+function Names.AddFormer(text, name, realm)
+    local full = name .. Names.RealmSuffix(realm)
+    local t, seen = { full }, { [Names.Key(full) or full] = true }
+    for _, f in ipairs(Names.Former(text)) do
+        local k = Names.Key(f) or f
+        if not seen[k] and #t < MAX_FORMER then t[#t + 1], seen[k] = f, true end
+    end
+    return table.concat(t, ", ")
+end
+
+function Names.JoinNotes(a, b)
+    a, b = a or "", b or ""
+    if a == "" or a == b then return b end
+    if b == "" then return a end
+    return a .. " / " .. b
 end
 
 function Names.FormatRun(map, level)

@@ -72,7 +72,7 @@ local SPEC = {
                 for i = 1, 5 do t[i] = { i <= n and "star" or "star-empty", tip, i <= n and "star" or "muted" } end
                 return t
             end },
-        { key = "notes", text = "Notes", sort = function(e) return e.notes or "" end, cell = function(e) return filled(e.notes) and e.notes or "-" end },
+        { key = "notes", text = "Notes", sort = function(e) return e.notes or "" end, cell = function(e) return filled(e.notes) and Names.Note(e.notes) or "-" end },
         { key = "run", text = "Run", width = 150, drop = 2, show = function() return V3.flavor == "retail" end,
             sort = function(e) return e.run or "" end, cell = function(e) return filled(e.run) and e.run or "-" end },
         { key = "date", text = "Added", width = 96, drop = 1, desc = true, sort = function(e) return e.addedAt or 0 end, cell = function(e) return V3.FormatDate(e.addedAt) end },
@@ -131,6 +131,8 @@ local function info(e)
     local L = V3.L
     local t = filled(e.zone) and L["Added on %s in %s."]:format(V3.FormatDate(e.addedAt), e.zone) or L["Added on %s."]:format(V3.FormatDate(e.addedAt))
     if filled(e.run) then t = t .. " " .. L["Run: %s."]:format(e.run) end
+    local former = Names.FormerShown(e.formerNames)
+    if former ~= "" then t = t .. " " .. L["Formerly: %s."]:format(former) end
     return t
 end
 
@@ -151,7 +153,7 @@ Card.AddSection({
         local L, p = V3.L, {}
         p.stars = ui:Stars(c, { size = 18, onRate = function(n) Card:Set("remember.rating", n) end })
         p.noteL = Card.Label(c, L["Notes"])
-        p.note = Card.Input(c, { field = "remember.notes", multi = true, max = 1000, height = 64 })
+        p.note = Card.Notes(c, { field = "remember.notes", multi = true, max = 1000, height = 64 })
         p.info = ui:Text(c, "", 12, "muted"); p.info:SetWordWrap(true)
         p.add = ui:Button(c, { text = L["Remember"], onClick = function() remember(Card.who) end })
         return p
@@ -161,7 +163,7 @@ Card.AddSection({
         if not e then return at:Row({ p.add }) end
         at:Put(p.stars, 8, 18); p.stars:Set(Card:Get("remember.rating"))
         at:Put(p.noteL, 3, 14)
-        at:Put(p.note, 8); p.note:Fill(Card:Get("remember.notes"))
+        p.note:PutAt(at, Card:Get("remember.notes"))
         at:Text(p.info, info(e), 4)
     end,
 })
@@ -255,15 +257,15 @@ V3.UnitTooltip.Add(20, function(tooltip, key)
     local function line(label, value) tooltip:AddLine(DIM:format(label .. ":") .. " " .. value, 0.8, 0.9, 0.8, true) end
     tooltip:AddLine(" ")
     tooltip:AddDoubleLine(BRAND .. GREEN:format(L["Remembered"]), Remember.Stars(e.rating, 14), 1, 1, 1, 1, 1, 1)
-    if filled(e.notes) then line(L["Notes"], e.notes) end
+    if filled(e.notes) then line(L["Notes"], Names.Note(e.notes)) end
     if filled(e.zone) then line(L["Added in"], e.zone) end
     if filled(e.run) then line(L["Run"], e.run) end
     return true
 end)
 
-local TEXTS = { "name", "realm", "class", "role", "notes", "zone", "run", "addedBy" }
+local TEXTS = { "name", "realm", "class", "role", "notes", "zone", "run", "addedBy", "guid", "formerNames" }
 
-local PLAIN = { "name", "realm", "class", "rating", "notes", "role", "addedAt", "zone", "addedBy", "run" }
+local PLAIN = { "name", "realm", "class", "rating", "notes", "role", "addedAt", "zone", "addedBy", "run", "guid" }
 
 local function keyOf(e) return (Names.Key(e.name, e.realm)) end
 
@@ -287,7 +289,7 @@ local spec = {
 
     row = function(e)
         return { e.name, e.realm or "", e.class or "", tostring(e.rating or 4), e.notes or "", e.role or "",
-            tostring(e.addedAt or 0), e.zone or "", e.addedBy or "", e.run or "" }
+            tostring(e.addedAt or 0), e.zone or "", e.addedBy or "", e.run or "", e.guid }
     end,
     parse = function(r)
         if type(r.name) ~= "string" then return nil end
@@ -295,6 +297,8 @@ local spec = {
         for _, field in ipairs(TEXTS) do if type(r[field]) == "string" and r[field] ~= "" then entry[field] = r[field] end end
         entry.realm = entry.realm or ""
         if not Classes.COLORS[entry.class] then entry.class = nil end
+        if not V3.Guids.Valid(entry.guid) then entry.guid = nil end
+        if entry.formerNames and entry.formerNames:find("[|%c]") then entry.formerNames = nil end
         if type(r.rating) == "number" then entry.rating = Remember.Rating(r.rating) end
         local at = type(r.addedAt) == "number" and r.addedAt or 0
         entry.addedAt = at > 0 and at <= time() and at or nil

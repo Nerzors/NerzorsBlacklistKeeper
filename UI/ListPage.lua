@@ -67,7 +67,10 @@ local function makeRow(view, list)
         ui:CloseMenu()
         local item = self.item
         if not item then return end
-        if mouse == "RightButton" then Actions.Menu(item.key, item.entry) return end
+        if mouse == "RightButton" then
+            if spec.menu then spec.menu(item.key, item.entry) else Actions.Menu(item.key, item.entry) end
+            return
+        end
         view:Click(item.key, item.entry)
     end
     r:SetScript("OnEnter", function(s) s.over = true; s:Look() end)
@@ -121,7 +124,7 @@ local function fillRow(view, r, item)
         if note then
             local b = r.notes[i] or hint(r, 18, "act-note")
             r.notes[i] = b
-            b.tip = note
+            b.tip = V3.Names.Note(note)
             b:ClearAllPoints(); b:SetPoint("LEFT", x, 0); b:Show()
         end
     end
@@ -329,7 +332,8 @@ function V3.ListPage(parent, spec)
         if total == 0 then self.pick = false end
 
         local full, R = width, PAD
-        local side = spec.side and total > 0
+        local forced = spec.side and spec.side.shown and spec.side.shown(self) or false
+        local side = spec.side and (total > 0 or forced)
         if self.side then self.side:SetShown(side) end
         if side then width, R = width - spec.side.width, PAD + spec.side.width end
 
@@ -433,7 +437,7 @@ function V3.ListPage(parent, spec)
             for i, item in ipairs(self.items) do if item.key == Main.reveal then self.list:ScrollTo(i) end end
         end
         self.none:SetShown(total > 0 and not some)
-        self.empty:SetShown(total == 0)
+        self.empty:SetShown(total == 0 and not forced)
         local text3 = spec.empty[3]
         self.empty.text:SetText(L[type(text3) == "function" and text3() or text3])
         self.empty.button:SetShown(spec.empty[5] ~= nil)

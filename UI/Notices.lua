@@ -22,7 +22,10 @@ local TEXT = {
     duel = "Duel request from %s declined (blacklist, muted).",
     petDuel = "Pet battle duel from %s declined (blacklist, muted).",
     guild = "Guild invite from %s declined (blacklist, muted).",
+    guildList = "Invite into the guild <%s> declined (guild on your blacklist).",
 }
 V3.On("REQUEST_DECLINED", function(kind, key, entry)
-    if once(kind .. " " .. key) then V3.Print(V3.L[TEXT[kind]]:format(shown(entry))) end
+    if not once(kind .. " " .. key) then return end
+    local what = kind == "guildList" and V3.Guilds.Text(entry) or shown(entry)
+    V3.Print(V3.L[TEXT[kind]]:format(what))
 end)

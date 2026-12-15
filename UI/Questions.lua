@@ -12,6 +12,28 @@ V3.On("IGNORE_ASK", function(full, answer)
     })
 end)
 
+local function renameText(q)
+    local L = V3.L
+    if q.list == "remember" then
+        return q.merge and L["%s, whom you remember, is now called %s, whom you remember, too. Make one entry of the two?"]
+            or L["%s, whom you remember, is now called %s. Use the new name?"]
+    end
+    return q.merge and L["%s on your blacklist is now called %s, who is on it, too. Make one entry of the two?"]
+        or L["%s on your blacklist is now called %s. Use the new name?"]
+end
+V3.On("RENAME_ASK", function(q, answer)
+    local L, Names = V3.L, V3.Names
+    local old = Names.Display(q.entry.name, q.entry.realm, V3.Classes.Hex(q.entry.class))
+    ui:Confirm({
+        id = "rename", title = L["New name"],
+        text = renameText(q):format(old, Names.Display(q.name, q.realm)),
+
+        enter = false,
+        onYes = function() answer(true) end,
+        onNo = function() answer(false) end,
+    })
+end)
+
 local secure
 local why = {}
 
@@ -79,6 +101,23 @@ V3.OnGame("PLAYER_REGEN_DISABLED", function()
     why = w
 end)
 V3.OnGame("PLAYER_REGEN_ENABLED", ask)
+
+V3.On("PLAYER_CHECKED", function(key, exists)
+    if exists ~= false then return end
+    local L, Names = V3.L, V3.Names
+    local entry, remembered = V3.Blacklist.Find(key), false
+    if not entry and V3.Remember then entry, remembered = V3.Remember.Find(key), true end
+    if not entry then return end
+    local name = Names.Display(entry.name, entry.realm, V3.Classes.Hex(entry.class))
+    ui:Confirm({
+        id = "playerGone", title = L["Still there?"], danger = true, yes = L["Remove"],
+        text = (remembered and L["%s no longer exists, says the game. Remove them from Remember?"]
+            or L["%s no longer exists, says the game. Remove them from your blacklist?"]):format(name),
+        onYes = function()
+            if remembered then V3.Remember.Remove({ key }) else V3.Ignore.ForgetDeleted({ key }) end
+        end,
+    })
+end)
 
 V3.On("IGNORE_DELETED", function(_, keys)
     if #keys == 0 then return end

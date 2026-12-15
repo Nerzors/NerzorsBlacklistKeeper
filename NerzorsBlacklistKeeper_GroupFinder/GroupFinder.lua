@@ -162,7 +162,7 @@ local function tooltip(tip, resultID)
     local L = V3.L
     tip:AddLine(" ")
     tip:AddDoubleLine(("|cff9b59b6NBK|r |cff5cb85c%s:|r %s"):format(L["Remembered"], Names.Display(r.name, r.realm)), V3.Remember.Stars(rating(r), 14), 1, 1, 1, 1, 1, 1)
-    if type(r.notes) == "string" and r.notes ~= "" then tip:AddLine("|cff888c99" .. L["Notes"] .. ":|r " .. r.notes, 0.85, 0.95, 0.85, true) end
+    if type(r.notes) == "string" and r.notes ~= "" then tip:AddLine("|cff888c99" .. L["Notes"] .. ":|r " .. Names.Note(r.notes), 0.85, 0.95, 0.85, true) end
     if type(r.run) == "string" and r.run ~= "" then tip:AddLine("|cff888c99" .. L["Run"] .. ":|r " .. r.run, 0.75, 0.8, 0.75, true) end
     if tip.Show then tip:Show() end
 end

@@ -1,5 +1,5 @@
 local _, V3 = ...
-local Blacklist, Group = V3.Blacklist, V3.Group
+local Blacklist, Group, Guilds = V3.Blacklist, V3.Group, V3.Guilds
 
 local KEEP = 30 * 60
 local hits = {}
@@ -29,15 +29,51 @@ local function hit(key, entry)
     return true
 end
 
+local guilded = {}
+
+function V3.WarnEntry(key) return Blacklist.Find(key) or guilded[key] end
+
+local function guildHit(m)
+    if not V3.Settings.Get("guilds.warn") or Blacklist.Find(m.key) then return false end
+    local g, gkey
+    if m.unit then g, gkey = Guilds.ForUnit(m.unit) end
+    if not g then
+        local name, realm = Guilds.OfPlayer(m.key)
+        if name then g, gkey = Guilds.Get(name, realm) end
+    end
+    if not g then return false end
+    local entry = { name = m.name, realm = m.realm, class = m.class, reason = g.reason, guild = g }
+    guilded[m.key] = entry
+    if not hit(m.key, entry) then return false end
+    Guilds.Seen(gkey)
+    return true
+end
+
+local AGAIN = 3
+
 V3.On("GROUP_JOINED", function(m)
     local entry = Blacklist.Find(m.key)
-    if entry and hit(m.key, entry) then Blacklist.Seen(m.name, m.realm, m.unit) end
+    if entry then
+        if hit(m.key, entry) then Blacklist.Seen(m.name, m.realm, m.unit) end
+        return
+    end
+    if not guildHit(m) then
+        C_Timer.After(AGAIN, function()
+            local now = Group.Find(m.key)
+            if now and guildHit(now) then send() end
+        end)
+    end
 end)
 V3.On("GROUP_CHANGED", send)
 
+V3.On("GUILD_KNOWN", function(playerKey)
+    local m = Group.Find(playerKey)
+    if m and guildHit(m) then send() end
+end)
+
 V3.On("GROUP_LEFT", function()
     V3.db.state.warned = nil
-    hits = {}
+    hits, guilded = {}, {}
 end)
 
 V3.On("BLACKLIST_ADDED", function(key, entry, why)

@@ -34,8 +34,9 @@ function Win:Read()
     if parsed and #parsed.entries == 0 then
         text, key = L["No player in it."], "danger"
     elseif parsed then
-        local c = Exchange.Classify(parsed)
-        text = L["%s: %d players, %d new, %d already on your list."]:format(L[Exchange.Get(parsed.list).label], c.total, c.new, c.known)
+        local c, spec = Exchange.Classify(parsed), Exchange.Get(parsed.list)
+        text = L[spec.unit == "guilds" and "%s: %d guilds, %d new, %d already on your list." or "%s: %d players, %d new, %d already on your list."]
+            :format(L[spec.label], c.total, c.new, c.known)
         if parsed.skipped > 0 then text = text .. " " .. L["Lines that could not be read: %d"]:format(parsed.skipped) end
         self.leaving = leaving(parsed)
     elseif why == "unknown list" and which == "ignore" then
@@ -158,9 +159,10 @@ function Win:Draw()
     f.whole:SetShown(export and self.keys ~= nil)
     for _, x in ipairs({ f.paste, f.preview, f.explain }) do x:SetShown(not export) end
     if export then
-        local title = self.o and self.o.title or L[Exchange.Get(self.list).label]
-        f.info:SetText(self.keys and L["Selection: %d players, %d characters"]:format(self.count, #self.text)
-            or self.list ~= "blacklist" and L["%s: %d players, %d characters"]:format(title, self.count, #self.text)
+        local spec = Exchange.Get(self.list)
+        local title, guilds = self.o and self.o.title or L[spec.label], spec.unit == "guilds"
+        f.info:SetText(self.keys and L[guilds and "Selection: %d guilds, %d characters" or "Selection: %d players, %d characters"]:format(self.count, #self.text)
+            or self.list ~= "blacklist" and L[guilds and "%s: %d guilds, %d characters" or "%s: %d players, %d characters"]:format(title, self.count, #self.text)
             or L["Your blacklist: %d players, %d characters"]:format(self.count, #self.text))
         for _, b in ipairs(f.modes) do b:Hide() end
         f.import:Hide(); f.importDanger:Hide()

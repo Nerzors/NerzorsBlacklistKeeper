@@ -120,7 +120,7 @@ end)
 Diagnose.Add(70, "what this client has", function(line)
     local has = {}
     for _, x in ipairs({ { "secret values", issecretvalue }, { "Menu.ModifyMenu", Menu and Menu.ModifyMenu }, { "TooltipDataProcessor", TooltipDataProcessor },
-        { "ChatFrameUtil filters", ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter }, { "old chat filters", ChatFrame_AddMessageEventFilter }, { "C_FriendList", C_FriendList },
+        { "ChatFrameUtil filters", ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter }, { "sender name filter", ChatFrameUtil and ChatFrameUtil.AddSenderNameFilter },{ "old chat filters", ChatFrame_AddMessageEventFilter }, { "C_FriendList", C_FriendList },
         { "C_ChallengeMode", C_ChallengeMode }, { "C_LFGList", C_LFGList }, { "C_BattleNet", C_BattleNet }, { "C_EncodingUtil", C_EncodingUtil }, { "EventRegistry", EventRegistry } }) do
         has[#has + 1] = x[1] .. " " .. yes(x[2])
     end

@@ -46,8 +46,10 @@ function Remember.Add(o)
         addedBy = Names.PlayerFull(),
     }
     local record
+    local listed = Blacklist.Find(key)
+    if listed then entry.guid, entry.formerNames = listed.guid, listed.formerNames end
     V3.Batch(function()
-        if Blacklist.Find(key) and Blacklist.RemoveKey(key, { why = "remember" }) then
+        if listed and Blacklist.RemoveKey(key, { why = "remember" }) then
             local top = History.Manual()[1]
             if top and top.key == key then record = top end
         end
@@ -105,6 +107,33 @@ function Remember.Clear()
     return n
 end
 
+function Remember.SetGuid(key, guid)
+    local entry = entries()[key]
+    if entry and type(guid) == "string" then entry.guid = guid end
+end
+
+function Remember.Rename(oldKey, name, realm, guid)
+    if not V3.db then return nil, "not ready" end
+    local entry = entries()[oldKey]
+    if not entry then return nil, "not found" end
+    local key, n, r = Names.Key(name, realm)
+    if not key then return nil, "invalid name" end
+    if key == oldKey then return nil, "same name" end
+    local other = entries()[key]
+    local moved = {}
+    for field, value in pairs(entry) do moved[field] = value end
+    moved.formerNames = Names.AddFormer(entry.formerNames, entry.name, entry.realm)
+    moved.name, moved.realm, moved.guid = n, r, guid or entry.guid
+    if other then
+        moved.notes = Names.JoinNotes(entry.notes, other.notes)
+        moved.addedAt = math.min(entry.addedAt or time(), other.addedAt or time())
+        moved.class = moved.class or other.class
+    end
+    entries()[oldKey], entries()[key] = nil, moved
+    V3.Changed("REMEMBER_CHANGED")
+    return key
+end
+
 V3.On("BLACKLIST_ADDED", function(key, _, why)
     local entry = Remember.Find(key)
     if not entry then return end
@@ -124,16 +153,22 @@ V3.On("SETTING_CHANGED", function(id)
     if id == "remember.enabled" then V3.Changed("REMEMBER_CHANGED") end
 end)
 
-function Remember.Stars(n, size)
-    local ui, t = V3.UI, {}
+local function star(file, size)
+    local ui = V3.UI
     local c = ui:Theme().star
     local r, g, b = math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)
+    return ("|T%s:%d:%d:0:0:64:64:0:64:0:64:%d:%d:%d|t"):format(ui:File(file), size, size, r, g, b)
+end
+
+function Remember.Stars(n, size)
+    local t = {}
     n = tonumber(n) or 0
-    for i = 1, 5 do
-        t[i] = ("|T%s:%d:%d:0:0:64:64:0:64:0:64:%d:%d:%d|t"):format(ui:File(i <= n and "star" or "star-empty"), size, size, r, g, b)
-    end
+    for i = 1, 5 do t[i] = star(i <= n and "star" or "star-empty", size) end
     return table.concat(t)
 end
 
+function Remember.Mark() return star("star", 0) end
+
 V3.Classes.AddSource(function(key) local e = Remember.Find(key); return e and e.class end)
 V3.Search.AddSource(Remember.All)
+V3.Guids.AddList("remember", { find = Remember.Find, all = Remember.All, setGuid = Remember.SetGuid, rename = Remember.Rename })

@@ -117,6 +117,61 @@ end
 News.ENTRIES = {
     {
 
+        version = "3.0.0-beta.3", date = "2026-12-15",
+        sections = {
+            {
+                kind = "new",
+                items = {
+                    {
+                        en = "Guilds on your blacklist: on the page \"Blacklist\", switch to \"Guilds\", or right-click a player. Their members get a line in the tooltip, a warning in your group, red rows in /who, and their invites are declined.",
+                        de = "Gilden auf deiner Blacklist: auf der Seite „Blacklist“ zu „Gilden“ wechseln oder einen Spieler rechts anklicken. Ihre Mitglieder bekommen eine Zeile im Tooltip, eine Warnung in deiner Gruppe, rote Zeilen in /who, und ihre Einladungen werden abgelehnt.",
+                        go = "main:blacklist",
+                    },
+                    {
+                        en = "Renamed players: NBK knows a character by its ID and asks when one turns up with a new name. The old names stay on the card and can be searched.",
+                        de = "Umbenannte Spieler: NBK erkennt einen Charakter an seiner ID und fragt, wenn er mit neuem Namen auftaucht. Die alten Namen bleiben auf der Karte und lassen sich suchen.",
+                        go = "settings:warn",
+                    },
+                    {
+                        en = "\"Still there?\" on the player card: the game tells whether the character still exists.",
+                        de = "„Existiert noch?“ auf der Spieler-Karte: Das Spiel sagt, ob es den Charakter noch gibt.",
+                        go = "main:blacklist",
+                    },
+                    {
+                        en = "[BL] in the chat before players on your blacklist, a star before remembered ones. Clicking the name still works.",
+                        de = "[BL] im Chat vor Spielern deiner Blacklist, ein Stern vor gemerkten. Der Name lässt sich weiter anklicken.",
+                        go = "settings:chat",
+                    },
+                    {
+                        en = "Streamer mode: names show their first letter only, notes are hidden. Settings > \"Look\" or /nbk streamer.",
+                        de = "Streamer-Modus: Namen zeigen nur ihren ersten Buchstaben, Notizen sind verdeckt. Einstellungen > „Aussehen“ oder /nbk streamer.",
+                        go = "settings:look",
+                    },
+                    {
+                        en = "Sharing over Battle.net: your Battle.net friends in this game get your lists, also on other realms and in the other faction. New: \"To your friends\" and the guild list.",
+                        de = "Teilen über Battle.net: Deine Battle.net-Freunde in diesem Spiel bekommen deine Listen, auch auf anderen Realms und in der anderen Fraktion. Neu: „An Freunde“ und die Gilden-Liste.",
+                        module = "sync", go = "settings:sync",
+                    },
+                    {
+                        en = "\"Who has NBK?\" asks your guild, your group and your Battle.net friends. Only those who switched on \"Show others that I have NBK\" answer; it is off unless you turn it on.",
+                        de = "„Wer hat NBK?“ fragt deine Gilde, deine Gruppe und deine Battle.net-Freunde. Antworten tun nur die, die „Anderen zeigen, dass ich NBK habe“ eingeschaltet haben; ab Werk ist es aus.",
+                        module = "sync", go = "settings:sync",
+                    },
+                },
+            },
+            {
+                kind = "changed",
+                items = {
+                    {
+                        en = "Your data gets a new format for the IDs and the guilds. NBK makes a backup first.",
+                        de = "Deine Daten bekommen ein neues Format für die IDs und die Gilden. NBK legt vorher eine Sicherung an.",
+                    },
+                },
+            },
+        },
+    },
+    {
+
         version = "3.0.0-beta.2", date = "2026-12-12",
         sections = {
             {

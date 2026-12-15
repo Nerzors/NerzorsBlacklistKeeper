@@ -34,7 +34,7 @@ local SPEC = {
         { key = "last", text = "Last", width = 104, drop = 1, desc = true, sort = function(p) local m = newest(p); return m and m.at or 0 end,
             cell = function(p) local m = newest(p); return V3.FormatDate(m and m.at) end },
         { key = "text", text = "Last message", sort = function(p) local m = newest(p); return m and m.text or "" end,
-            cell = function(p) local m = newest(p); return m and m.text or "" end },
+            cell = function(p) local m = newest(p); return m and V3.Names.Note(m.text) or "" end },
     },
     rows = {
         { image = function() return "close" end, tip = function() return V3.L["Delete the messages"] end, onClick = function(key) remove({ key }) end },
@@ -71,7 +71,8 @@ Card.AddSection({
             local text = p.texts[n] or ui:Text(at.parent, "", 13, "text")
             p.heads[n], p.texts[n] = head, text
             at:Text(head, ("%s  %s"):format(V3.FormatDateTime(m.at), Messages.ChannelText(m)), 1)
-            at:Text(text, m.text, 8)
+
+            at:Text(text, Card.revealed and m.text or V3.Names.Note(m.text), 8)
         end
         local older = #list - n
         if older > 0 then at:Text(p.more, older == 1 and V3.L["1 older message"] or V3.L["%d older messages"]:format(older), 4) end

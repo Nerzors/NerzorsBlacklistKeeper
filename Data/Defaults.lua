@@ -8,6 +8,7 @@ V3.DEFAULTS = {
     ["warn.chat"]      = true,
     ["warn.sound"]     = true,
     ["warn.soundFile"] = "AirHorn",
+    ["names.askRename"] = true,
 
     ["groupfinder.enabled"]        = true,
     ["groupfinder.flagResults"]    = true,
@@ -18,6 +19,12 @@ V3.DEFAULTS = {
     ["mute.hide"] = true,
     ["mute.new"]  = true,
     ["mute.whisperHint"] = true,
+    ["mute.mark"] = true,
+
+    ["guilds.tooltip"] = true,
+    ["guilds.warn"]    = true,
+    ["guilds.decline"] = true,
+    ["guilds.who"]     = true,
 
     ["requests.trade"] = true,
     ["requests.party"] = true,
@@ -78,6 +85,7 @@ V3.DEFAULTS = {
     ["look.seasonal"]  = true,
     ["look.expert"]    = false,
     ["look.stats"]     = true,
+    ["look.streamer"]  = false,
 
     ["card.instant"] = false,
 
@@ -107,6 +115,8 @@ V3.DEFAULTS = {
 
     ["sync.enabled"]      = true,
     ["sync.from"]         = "friends",
+    ["sync.bnet"]         = true,
+    ["sync.visible"]      = false,
     ["sync.preview"]      = true,
     ["sync.announce"]     = true,
     ["sync.shareNew"]     = true,

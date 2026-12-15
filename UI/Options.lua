@@ -68,11 +68,22 @@ add("warn", "In your group", {
     sw("warn.sound", "With a sound", "Plays the chosen sound once.", { dep = "warn.group" }),
     sel("warn.soundFile", "Warning sound", "Chosen: plays it.", sounds, { dep = "warn.sound", onChange = function(v) V3.PlaySound(v) end }),
 })
+add("warn", "Guilds on your blacklist", {
+    sw("guilds.tooltip", "In the tooltip", "A line under a player of such a guild."),
+    sw("guilds.warn", "Warn about members in my group", "As for players, once the game tells their guild.", { dep = "warn.group" }),
+    sw("guilds.decline", "Decline invites into such a guild", "NBK declines them for you."),
+    sw("guilds.who", "Mark them in the /who list", "Their rows turn red."),
+})
+add("warn", "New names", {
+    sw("names.askRename", "Ask when a player has a new name", "NBK knows a character by its ID, also after a rename. Never in combat.", { words = "rename" }),
+})
 
 add("chat", "Muting", {
     sw("mute.hide", "Hide messages of muted players", "Players on your blacklist who are muted.", { words = "mute" }),
     sw("mute.new", "Mute new entries", "Can be changed for every player.", { words = "mute" }),
     sw("mute.whisperHint", "Tell me when a listed player whispers", "A line in the chat, once per player and session.", { exp = true }),
+    sw("mute.mark", "Mark listed players in the chat", "[BL] before players on your blacklist, a star before remembered ones. Clicking the name still works.",
+        { shown = function() return V3.Mute.CanMark() end }),
 })
 
 local function request(set, name, text)
@@ -123,6 +134,9 @@ add("look", "Window", {
     sw("look.minimap", "Minimap icon", "Left-click: the window, right-click: a menu."),
     sw("look.stats", "Statistics page", "In the main window. It only counts what NBK keeps anyway.", { words = "numbers charts" }),
     sw("look.seasonal", "Christmas decoration in December", "Snow on the main window and its buttons, by itself from 1 to 31 December.", { words = "snow winter seasonal" }),
+})
+add("look", "Streaming", {
+    sw("look.streamer", "Streamer mode", "Names show their first letter only, notes are hidden. Also with /nbk streamer.", { words = "stream hide names" }),
 })
 add("look", "Player card", {
     sel("look.card", "Player card", "Opens when you click a player.", { { "dock", "In the window" }, { "own", "Own window" } }, { words = "details" }),

@@ -56,4 +56,33 @@ function Mute.Filter(_, event, ...)
     return hide
 end
 
-V3.WhenAwake(function() V3.ChatLock.Filter(Mute.EVENTS, Mute.Filter) end)
+local MARKED = {}
+for _, e in ipairs(Mute.EVENTS) do MARKED[e] = true end
+Mute.BL = "|cffd9534f[BL]|r "
+
+local function mark(event, shown, _, sender)
+    if not readable(event) or not MARKED[event] or not readable(shown) or shown == "" then return nil end
+    if not V3.Settings.Get("mute.mark") then return nil end
+    local key = Names.Key(sender)
+    if not key then return nil end
+    if Blacklist.Find(key) then return Mute.BL .. shown end
+    local R = V3.Remember
+    if R and R.Mark and V3.Settings.Get("remember.enabled") and R.Find(key) then return R.Mark() .. " " .. shown end
+    return nil
+end
+
+function Mute.Mark(...)
+    local ok, v = pcall(mark, ...)
+    if not ok then V3.Error(v); return nil end
+    return v
+end
+
+function Mute.CanMark()
+    local U = ChatFrameUtil
+    return type(U) == "table" and type(U.AddSenderNameFilter) == "function"
+end
+
+V3.WhenAwake(function()
+    V3.ChatLock.Filter(Mute.EVENTS, Mute.Filter)
+    V3.ChatLock.SenderFilter(Mute.Mark)
+end)

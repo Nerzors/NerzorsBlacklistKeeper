@@ -164,14 +164,24 @@ function Ignore.Character(create)
     return c
 end
 
+local probe, probed
+
 local function snapshot()
     local c = Ignore.Character(true)
-    if not c then return {} end
-    local now, keys, vanished = time(), Ignore.Keys(), {}
+    if not c then return {}, {} end
+    local now, keys, vanished, appeared = time(), Ignore.Keys(), {}, {}
+    local firstLook = c.firstScanAt == nil
     c.firstScanAt = c.firstScanAt or now
     for key, name in pairs(keys) do
         local rec = c.names[key]
-        if rec then rec.full = name else c.names[key] = { first = now, full = name } end
+        if rec then
+            rec.full = name
+        else
+            c.names[key] = { first = now, full = name }
+            if not firstLook and not pending[key] and not Ignore.Probing(key) then
+                appeared[#appeared + 1] = { key = key, full = name }
+            end
+        end
     end
     for key, rec in pairs(c.names) do
         if not keys[key] then
@@ -181,7 +191,7 @@ local function snapshot()
         end
     end
     c.scannedAt = now
-    return vanished
+    return vanished, appeared
 end
 
 function Ignore.Rows()
@@ -223,7 +233,9 @@ local function match()
 end
 
 local function onSystemMessage(msg)
-    if Names.IsSecret(msg) or type(msg) ~= "string" or not ERR_IGNORE_DELETED or msg ~= ERR_IGNORE_DELETED then return end
+    if Names.IsSecret(msg) or type(msg) ~= "string" then return end
+    if probe and msg == ERR_IGNORE_NOT_FOUND then probed(false) return end
+    if not ERR_IGNORE_DELETED or msg ~= ERR_IGNORE_DELETED then return end
     messages, lastMessage = messages + 1, time()
     if waiting then return end
     waiting = true
@@ -235,12 +247,87 @@ function Ignore.ForgetDeleted(keys)
     return Blacklist.RemoveKeys("deleted", keys)
 end
 
+local RENAMED_WAIT = 3
+
+local function renamed(v, a, at)
+    local deleted = V3.db.ignore.deleted[v.key]
+    if deleted and deleted >= at then return end
+    V3.Guids.Suggest(v.key, a.full)
+end
+
+local PROBE_WAIT = 5
+local hideUntil = 0
+local lately = {}
+
+function Ignore.Probing(key)
+    if probe ~= nil and probe.key == key then return true end
+    return key ~= nil and lately[key] ~= nil and GetTime() < lately[key]
+end
+
+function probed(exists, why)
+    local p = probe
+    if not p then return end
+    probe = nil
+    if exists == false then V3.db.ignore.deleted[p.key] = time()
+    elseif exists then V3.db.ignore.deleted[p.key] = nil end
+    V3.Fire("PLAYER_CHECKED", p.key, exists, why)
+    if p.done then p.done(exists, why) end
+end
+
+function Ignore.CheckExists(name, realm, done)
+    local C = api()
+    local key, n, r = Names.Key(name, realm)
+    local function fail(why)
+        if done then done(nil, why) end
+        return false, why
+    end
+    if not C or not ERR_IGNORE_NOT_FOUND or not V3.db then return fail("not available") end
+    if not key then return fail("invalid name") end
+    if probe then return fail("busy") end
+    if Ignore.Find(key) then
+        probe = { key = key, done = done }
+        probed(true, "ignored")
+        return true
+    end
+    if full or Ignore.Count() >= Ignore.CAP then return fail("ignore list full") end
+    probe = { key = key, name = n, realm = r, done = done }
+    hideUntil = GetTime() + PROBE_WAIT + 3
+    lately[key] = hideUntil
+    Ignore.ownCall = true
+    local ok = pcall(C.AddIgnore, toSend(n, r))
+    Ignore.ownCall = false
+    if not ok then probe = nil; return fail("not available") end
+    C_Timer.After(PROBE_WAIT, function() if probe and probe.key == key then probed(nil, "no answer") end end)
+    return true
+end
+
+local function probeLanded()
+    if not probe or not probe.name or not Ignore.Find(probe.key) then return end
+    Ignore.Remove(probe.name, probe.realm)
+    probed(true)
+end
+
+local function pattern(s) return s and "^" .. s:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0"):gsub("%%%%s", ".+") .. "$" end
+local function hidden(_, _, msg)
+    if GetTime() > hideUntil or Names.IsSecret(msg) or type(msg) ~= "string" then return false end
+    if msg == ERR_IGNORE_NOT_FOUND then return true end
+    for _, s in ipairs({ ERR_IGNORE_ADDED_S, ERR_IGNORE_REMOVED_S }) do
+        if type(s) == "string" and msg:find(pattern(s)) then return true end
+    end
+    return false
+end
+
 local function delivered(by)
     if not ready then ready, how = true, by end
     if full and Ignore.Count() < Ignore.CAP then full = false end
-    local vanished = snapshot()
+    local vanished, appeared = snapshot()
     if #vanished > 0 then gone = { at = time(), list = vanished } end
     match()
+    if #vanished == 1 and #appeared == 1 then
+        local v, a, at = vanished[1], appeared[1], time()
+        C_Timer.After(RENAMED_WAIT, function() renamed(v, a, at) end)
+    end
+    probeLanded()
     V3.Fire("IGNORE_UPDATED")
     V3.Changed("IGNORE_CHANGED")
 end
@@ -268,6 +355,7 @@ V3.WhenAwake(function()
 
     V3.OnGame("FRIENDLIST_UPDATE", function() if not ready then delivered("FRIENDLIST_UPDATE") end end)
     V3.OnGame("CHAT_MSG_SYSTEM", onSystemMessage)
+    V3.ChatLock.Filter({ "CHAT_MSG_SYSTEM" }, hidden)
     V3.OnGame("PLAYER_ENTERING_WORLD", function() request(); retry() end)
     request()
     if not ready then retry() end

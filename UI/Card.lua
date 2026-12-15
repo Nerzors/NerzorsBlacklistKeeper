@@ -37,7 +37,7 @@ local function blur()
 end
 
 local function load(key, who)
-    Main.selected, Card.who, Card.form, Card.draft, Card.own = key, who, nil, {}, nil
+    Main.selected, Card.who, Card.form, Card.draft, Card.own, Card.revealed = key, who, nil, {}, nil, nil
     blur()
     if Card.frame then Card.frame.scroll:Top() end
 end
@@ -196,6 +196,24 @@ function Card.Input(parent, o)
     return box
 end
 function Card.Label(parent, text) return ui:Text(parent, text, 12, "muted") end
+
+function Card.Notes(parent, o)
+    local box = Card.Input(parent, o)
+    box.cover = ui:Link(parent, { text = V3.L["Hidden (streamer mode) - show"], onClick = function()
+        Card.revealed = true
+        Card:Draw()
+        box.edit:SetFocus()
+    end })
+    Card.covers = Card.covers or {}
+    Card.covers[#Card.covers + 1] = box.cover
+    function box:PutAt(at, text)
+        if Names.Streaming() and not Card.form and not Card.revealed and not self.edit:HasFocus() and text ~= "" then
+            return at:Put(self.cover, 8, self.cover:Fit(at.width))
+        end
+        at:Put(self, 8); self:Fill(text)
+    end
+    return box
+end
 function Card.Switch(parent, text, onToggle)
     local r = CreateFrame("Frame", nil, parent)
     r:SetHeight(24)
@@ -271,6 +289,9 @@ local function build()
     f.badges = {}
     f.line = ui:Line(c)
     f.copy = ui:Button(c, { text = L["Copy name"], onClick = function() Actions.Copy(Main.selected, Card.who) end })
+    f.exists = ui:Button(c, { text = L["Still there?"], onClick = function() Card:CheckExists() end })
+    f.existsText = ui:Text(c, "", 12, "muted")
+    f.existsText:SetWordWrap(true)
 
     f.bar = CreateFrame("Frame", nil, f)
     f.bar:SetHeight(FOOT)
@@ -299,8 +320,9 @@ local function build()
     end
     f.title = ui:Text(c, L[form.title], 19, "text")
     f.form = form.make(c)
-    at:Made({ f.class, f.name, f.realm, f.close, f.noList, f.line, f.copy, f.title, f.form })
+    at:Made({ f.class, f.name, f.realm, f.close, f.noList, f.line, f.copy, f.exists, f.existsText, f.title, f.form })
     for _, s in ipairs(sections) do at:Made({ s.line, s.toggle, s.action, s.parts }) end
+    at:Made(Card.covers or {})
     Card.frame = f
 end
 
@@ -343,7 +365,7 @@ local function head(f, who)
     f.name:ClearAllPoints(); f.name:SetPoint("TOPLEFT", x, 0)
     at:Show(f.name)
     at.y = math.ceil(ui:TextHeight(f.name)) + 4
-    if V3.flavor ~= "forever" then at:Text(f.realm, who.realm or "", 6) end
+    if V3.flavor ~= "forever" and not Names.Streaming() then at:Text(f.realm, who.realm or "", 6) end
     local row = {}
     for i, m in ipairs(Card.Badges(who)) do
         f.badges[i] = f.badges[i] or ui:Badge(f.scroll.child)
@@ -408,6 +430,30 @@ local function drawSection(s, who, open)
     if open then s.draw(s.parts, at, who) end
 end
 
+local checks = {}
+
+function Card:CheckExists()
+    local who = self.who
+    if not who or checks[who.key] == "busy" then return end
+    checks[who.key] = "busy"
+    self:Draw()
+    V3.Ignore.CheckExists(who.name, who.realm, function(exists, why)
+        checks[who.key] = exists == nil and why or exists
+        Card:Draw()
+    end)
+end
+
+local function existsText(who)
+    local L, c = V3.L, checks[who.key]
+    local gone = V3.db and V3.db.ignore.deleted[who.key]
+    if c == "busy" then return L["Checking..."] end
+    if c == true then return L["Still exists."] end
+    if gone then return L["No longer exists, says the game (%s)."]:format(V3.FormatDate(gone)) end
+    if c == "ignore list full" then return L["Your ignore list is full: NBK can't check."] end
+    if c == "no answer" or c == "not available" then return L["The game did not answer. Try again later."] end
+    return nil
+end
+
 function Card:Draw()
     local f = self.frame
     if not f or not f:IsVisible() then return end
@@ -445,7 +491,10 @@ function Card:Draw()
         end
         at.y = at.y + 4
         at:Put(f.line, 8, 1)
-        at:Row({ f.copy }, 4)
+        local canCheck = V3.Ignore.Available() and ERR_IGNORE_NOT_FOUND ~= nil
+        at:Row(canCheck and { f.copy, f.exists } or { f.copy }, 4)
+        local said = existsText(self.who)
+        if said then at:Text(f.existsText, said, 4) end
     end)
     at:End()
     f.scroll:Fit(at.y)
