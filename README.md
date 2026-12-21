@@ -1,9 +1,6 @@
 <div align="center">
 <img src="https://media.nerzors.de/addons/nbk/nbk_banner_v1-1.en.webp" width="680" alt="Nerzors Blacklist Keeper"/>
 
-<!--<h1><img src="https://media.nerzors.de/addons/nbk/nbkAddon_Midnight.final-v3.png" width="32" alt="Nerzors Blacklist Keeper Logo"/> Nerzors Blacklist Keeper</h1>
-<p><i>Remember the players you never want to group with again... and the good ones too.</i></p>-->
-
 <p>
   <a href="https://www.curseforge.com/wow/addons/nerzorsblacklistkeeper">
     <img src="https://img.shields.io/badge/CurseForge-1B1F2B?style=for-the-badge&logo=curseforge&logoColor=e04e14&labelColor=1B1F2B" alt="CurseForge"/>
@@ -25,26 +22,27 @@
   <img src="https://img.shields.io/github/stars/Nerzors/NerzorsBlacklistKeeper?style=flat-square&color=A87CE8&labelColor=1B1F2B" alt="Stars"/>
 </p>
 
-[Install](#installation) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Modules](#modules) &nbsp;|&nbsp; [Commands](#slash-commands) &nbsp;|&nbsp; [Changelog](https://github.com/Nerzors/NerzorsBlacklistKeeper/blob/HEAD/CHANGELOG.md)
+[Install](#installation) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Modules](#modules) &nbsp;|&nbsp; [Commands](#slash-commands) &nbsp;|&nbsp; [Guide](https://blacklistkeeper.com/en/docs/getting-started) &nbsp;|&nbsp; [Changelog](https://github.com/Nerzors/NerzorsBlacklistKeeper/blob/HEAD/CHANGELOG.md)
 
 </div>
 
 > [!NOTE]
-> **This branch is the NBK 3.0 beta.** NBK 3.0 is rebuilt from the inside out: a new
-> window whose look recalls NBK's first design, a start page, the player card, one search for
-> all lists, settings ordered by task and eight languages. To try it, set NBK's release type
-> (CurseForge) or channel (Wago) to **Beta**. Your data from NBK 2 stays as it was; switch
-> back to release and 2.5 is there as before. What's new and where your settings are now:
-> [patch notes](https://blacklistkeeper.com/en/patch-notes). The rest of this README still
-> describes 2.5 and is updated with the 3.0.0 release.
+> **NBK 3.0 is here.** Rebuilt from the inside out: a new window, a start page, the player
+> card, one search for all lists, settings ordered by task and eight languages.
+> **Coming from NBK 2 or Core-Only?** There is nothing to do: at its first start NBK 3.0
+> takes over your lists and settings by itself, and NBK 2's data stays as it was.
+> What's new and where your settings are now: [patch notes](https://blacklistkeeper.com/en/patch-notes/v3-0-0).
 
 > *"Trust is earned in dungeons and lost in one bad behavior."*
 
-**Nerzors Blacklist Keeper (NBK)** is a modular addon for World of Warcraft that helps you keep track of players you do, or do not -> want to play with again.
+**Nerzors Blacklist Keeper (NBK)** is a modular addon for World of Warcraft that helps you
+keep track of the players you never want to group with again... and the good ones too.
 
-Maintain your personal blacklist with reasons, notes, mute flags and class information. Get alerts when blacklisted players appear in your group, group finder or chat.
-
-NBK also includes a positive **Remember Me** list for trusted players, recent party tracking and optional post-run rating prompts. Think of it as your own personal Codex of Allies and Adversaries, minus the Light's judgment, plus a mute button.
+Keep your own blacklist with reasons and notes. NBK warns you when a listed player joins
+your group or shows up in the group finder, puts the reason into the tooltip and mutes
+their chat. A positive **Remember** list with star ratings and your recent groups sit right
+beside it. Think of it as your own personal Codex of Allies and Adversaries, minus the
+Light's judgment, plus a mute button.
 
 ---
 
@@ -52,73 +50,73 @@ NBK also includes a positive **Remember Me** list for trusted players, recent pa
 |----------|-------|
 | Author | Nerzors · [www.nerzors.de](https://www.nerzors.de) |
 | Co-Author | Veplo (Discord: Veplo) - [Git](https://github.com/veplo-ops) - [cf](https://www.curseforge.com/members/veplo/projects) |
-| Language | see [Languages](#languages) (auto-detected from your client) |
+| Language | see [Languages](#languages) (follows your client, or pick one in the settings) |
 | Game Version | Retail, Classic Era, Classic MoP and WoW: Forever |
-| Versioning: | semantic versioning - `2.0.1` for fixes, `2.1.0` for new features. The version is the same on every client. |
+| Versioning | semantic versioning - `3.0.1` for fixes, `3.1.0` for new features. The version is the same on every client. |
 
 ---
 
 ## Features
 
-- **Blacklist** with reason presets, free-form notes, per-entry mute, pin,
-  class detection and a sortable, searchable list window.
-- **Group warning** - chat message, popup and/or sound when a blacklisted
-  player joins your group.
-- **Tooltip integration** - blacklist / remember-me info right in the unit tooltip.
-- **Ignore list** - an "Ignore list" tab for the game's own /ignore list:
-  multi-select removal (optionally from the blacklist too), one-click import
-  to NBK, blacklist date/reason/note per player, an "ignored since" date, and
-  a notice when the game drops a character that no longer exists. Muted
-  players can optionally be added to /ignore as well.
-- **Chat filter** - optionally hide messages from blacklisted players, plus a
-  configurable blocked-words / whitelist filter and a message history for
-  muted players.
-- **Group Finder (LFG)** - warns when a blacklisted player appears in a
-  Premade Group Finder listing or applies to your group.
-- **Recents** - tracks the last unique party-mates you grouped with.
-- **Remember Me** - a positive list with star ratings, notes and an optional
-  post-Mythic+ "rate your group" prompt.
-- **Sharing / Sync** - peer-to-peer blacklist + remember-me sharing over the
-  addon comm channel (whisper / guild), including per-entry **Auto-Sync**.
-- **Multi-list Export / Import** - export the blacklist or the remember-me
-  list to a string; import auto-detects which list it is.
-- **Statistics** - a dashboard with charts over your blacklist: growth, top
-  reasons, zones and realms, class spread, most-encountered players, chat impact.
-- **Themes** - three built-in looks (Nerzors, Midnight, Forever), switchable
-  live.
-- **"What's new?" window** - opens once after every update.
+- **Blacklist** with your own reasons, notes, mute and class. Put whole **guilds** on it
+  too. Add a player with a right-click on them in game, from the window or by command.
+- **Player card** - reason, notes and every list a player is on, in one place. Players who
+  rename keep their entry.
+- **Start page** - your group (or the last one), your newest entries and whom you met again.
+- **One search for all lists**, at the top of the main window.
+- **Group warning** - one window for every listed player in your group, plus chat line and
+  sound if you like.
+- **Tooltip** - reason, note and stars right in the player's tooltip.
+- **Muting** - hide the chat of muted players and decline their trades, invites and duels.
+- **Ignore list** - the game's /ignore list in NBK, with date and reason from your
+  blacklist, and the ignore lists of all your characters on one page.
+- **Remember & groups** - remember good players with 1 to 5 stars, rate your group right in
+  its row, and an optional question after a Mythic+ run (Retail). Your recent groups are
+  kept, too.
+- **Chat filter & messages** - a word filter, and a page that keeps what NBK hid from muted
+  players.
+- **Group finder** - warnings for listed players in the Premade Group Finder and in
+  applications to your group (Retail).
+- **Sharing** - send your blacklist and Remember list to your guild, group, friends or one
+  player, over Battle.net too. Nothing changes without your click.
+- **Statistics you can click** - a bar opens the blacklist with exactly these players.
+- **Settings ordered by task**, with their own search. Rarely needed switches wait under
+  "Expert options". **Undo** instead of "Are you sure?".
+- **Introduction and tour** for new players, **streamer mode**, ready-made **macros**, a
+  minimap icon and a data broker icon.
+- **Five themes** - Aegis, Nerzors, Midnight, Forever∞ and ModernBlizz - and a window size
+  from 80 to 130 %.
+
+The whole guide with live demos: [blacklistkeeper.com/en/docs](https://blacklistkeeper.com/en/docs/getting-started).
 
 ---
 
 ## Installation
 
 1. Install from one of the **official sources** listed in
-   [`LICENSE.md`](LICENSE.md): GitHub Releases, CurseForge or Wago.io.
-2. Extract so each folder lands directly in your AddOns directory
-   (`_retail_`, `_classic_era_`, `_classic_` or `_forever_` -
-   the same files work in all):
+   [`LICENSE.md`](LICENSE.md): GitHub Releases, CurseForge or Wago.io. The CurseForge app or
+   WoWUp is the easiest way and keeps NBK up to date.
+2. By hand: unpack so that each folder lands directly in your AddOns directory
+   (`_retail_`, `_classic_era_`, `_classic_` or `_forever_` - the same files work in all):
 
    ```
    World of Warcraft/_retail_/Interface/AddOns/
-   ├── NerzorsBlacklistKeeper_Data        (required - shared assets + libraries)
-   ├── NerzorsBlacklistKeeper             (core - includes tooltip enrichment)
-   ├── NerzorsBlacklistKeeper_ChatFilters
-   ├── NerzorsBlacklistKeeper_GroupFinder (Retail only)
-   ├── NerzorsBlacklistKeeper_Sync
-   ├── NerzorsBlacklistKeeper_Recents
-   ├── NerzorsBlacklistKeeper_RememberMe
-   ├── NerzorsBlacklistKeeper_Statistics
-   └── NerzorsBlacklistKeeper_IgnoreManager
+   ├── NerzorsBlacklistKeeper                (core)
+   ├── NerzorsBlacklistKeeper_Store          (required - keeps your data)
+   ├── NerzorsBlacklistKeeper_People         (Remember & groups)
+   ├── NerzorsBlacklistKeeper_Chat           (chat filter & messages)
+   ├── NerzorsBlacklistKeeper_IgnoreManager  (ignore lists of all characters)
+   ├── NerzorsBlacklistKeeper_GroupFinder    (group finder, Retail only)
+   ├── NerzorsBlacklistKeeper_Sync           (sharing)
+   ├── NerzorsBlacklistKeeper_ChatFilters    ┐
+   ├── NerzorsBlacklistKeeper_Recents        ├ data from NBK 2 - no code, for the takeover
+   └── NerzorsBlacklistKeeper_RememberMe     ┘
    ```
 
-3. `NerzorsBlacklistKeeper_Data` is a **hard dependency** for everything else -
-   keep it enabled. The other sub-addons are optional: install only the
-   features you want. On Classic and WoW: Forever, the two Retail-only modules simply don't
-   show up in the AddOns list.
-   
-> **Only want the essentials?** There's a slimmed-down
-> **[Core-Only edition](https://github.com/Nerzors/NerzorsBlacklistKeeperCore)**
-> with just the main addon and its shared assets, no optional modules. Same core features, smaller install.
+   Updating by hand from NBK 2: delete every `NerzorsBlacklistKeeper*` folder first. Your
+   data is not in there but in the game's `WTF` folder, and it stays.
+3. Switch modules on and off **in NBK itself**: Settings > "Modules". That counts for every
+   character, after one reload. `NerzorsBlacklistKeeper_Store` must always stay on.
 
 ---
 
@@ -126,15 +124,29 @@ NBK also includes a positive **Remember Me** list for trusted players, recent pa
 
 | Folder | What it adds | Required? |
 | --- | --- | --- |
-| `_Data` | Shared libraries, textures, fonts, sounds. | **Yes** |
-| `NerzorsBlacklistKeeper` | Core: blacklist, list window, settings, slash commands, **tooltip enrichment**. | **Yes** |
-| `_ChatFilters` | Hide blacklisted players' chat + blocked-words filter + message history. | Optional |
-| `_GroupFinder` | LFG / Premade Group Finder warnings. *(Retail only)* | Optional |
-| `_Sync` | Peer-to-peer sharing + Auto-Sync. | Optional |
-| `_Recents` | Recent party-mate tracking. | Optional |
-| `_RememberMe` | Positive list, star ratings, Group-Rating & Mythic+ prompt*(Retail only)*. | Optional |
-| `_Statistics` | Charts dashboard over your blacklist. | Optional |
-| `_IgnoreManager` | The "All characters" view in the "Ignore list" tab shows the ignore lists of all your characters | Optional |
+| `NerzorsBlacklistKeeper` | Core: blacklist and guilds, player card, warnings, tooltip, muting, ignore list, statistics, settings, slash commands. | **Yes** |
+| `_Store` | Keeps your data. | **Yes** |
+| `_People` | Remember & groups: star ratings, group rating, Mythic+ question *(Retail)*, recent groups. | Optional |
+| `_Chat` | Chat filter & messages: word filter and message history of muted players. | Optional |
+| `_IgnoreManager` | The ignore lists of all your characters, and tools for them. | Optional |
+| `_GroupFinder` | Warnings in the Premade Group Finder. *(Retail only)* | Optional |
+| `_Sync` | Sharing with guild, group, friends and Battle.net friends. | Optional |
+| `_ChatFilters`, `_Recents`, `_RememberMe` | Data from NBK 2: no code, they only keep the old data for the takeover. They can stay on. | - |
+
+> **NBK Core-Only** gets no more updates. Install this addon instead: your list comes along,
+> and you switch off the modules you don't need under Settings > "Modules".
+
+---
+
+## Coming from NBK 2?
+
+At its first start NBK 3.0 takes over your blacklist, remembered players, recent groups,
+messages and settings by itself, after a backup. The window "Your data from NBK 2" shows what
+came. What lived in a module that was switched off in NBK 2 is named there, and "Switch on
+and reload" fetches it. Later: Settings > "Data" > "Take over from NBK 2" or `/nbk takeover`.
+
+The takeover only reads NBK 2's data, it never changes it. Where every setting of 2.5 is now:
+[patch notes](https://blacklistkeeper.com/en/patch-notes/v3-0-0).
 
 ---
 
@@ -146,27 +158,38 @@ Addons by others:
 |--------|--------|---------|
 | [tRP3_NBK](https://github.com/Nerzors/tRP3_NBK) | Veplo | Total RP 3 integration - surfaces blacklist status inside TRP3 profiles |
 
+**For addon developers:** NBK comes with `LibNBKApi-1.0` for Plater scripts, WeakAuras or
+your own UI. It reads the lists and reports changes; it can't write anything. The interface
+is unchanged in 3.0. Own pages in NBK's settings come back with 3.1.0.
+
+```lua
+local NBKApi = LibStub and LibStub("LibNBKApi-1.0", true)
+if NBKApi and NBKApi:IsUnitBlacklisted("mouseover") then
+    -- ...
+end
+```
+
 ---
 
 ## Languages
 
-The language follows your game client automatically.
+The language follows your game client, or pick one under Settings > "Look" > "Language".
 
 | Locale | Status |
 |--------|--------|
 | English (`enUS`) | Full |
 | Deutsch (`deDE`) | Full |
 | Italian (`itIT`) | Community review |
-| French (`frFR`) | Community review |
+| French (`frFR`) | Full |
 | Portuguese (`ptBR`) | Community review |
-| Spanish (Latin America) (`esMX`) | Community review |
-| Spanish (Spain) (`esES`) | Community review |
+| Spanish (Latin America) (`esMX`) | Full |
+| Spanish (Spain) (`esES`) | Full |
 | Russian (`ruRU`) | Community review |
 | Other locales | Fall back to English |
 
-*Community review* means the translation is complete but hasn't been
-proofread by a native speaker yet - corrections are very welcome. The
-"What's new?" release notes stay in English and German.
+*Community review* means the translation is complete but hasn't been proofread by a native
+speaker yet - corrections are very welcome. The "What's new?" release notes stay in English
+and German.
 
 ---
 
@@ -174,41 +197,52 @@ proofread by a native speaker yet - corrections are very welcome. The
 
 | Command | Action |
 | --- | --- |
-| `/nbk` | Open the main window |
-| `/nbk config` | Open settings |
+| `/nbk` | Open and close the main window |
+| `/nbk settings` | Open the settings (also `/nbk config`) |
 | `/nbk add <name[-realm]> [reason]` | Add a player |
 | `/nbk remove <name[-realm]>` | Remove a player |
+| `/nbk undo` | Bring back the player you removed last |
 | `/nbk check <name[-realm]>` | Check whether a player is listed |
-| `/nbk list` | Print the blacklist to chat |
-| `/nbk share <name[-realm]>` | Share via whisper *(requires `_Sync`)* |
-| `/nbk share guild` | Broadcast to guild *(requires `_Sync`)* |
+| `/nbk target add [reason]` | Add your target (opens its card if it is listed already) |
+| `/nbk target remember [1-5]` | Remember your target *(requires `_People`)* |
+| `/nbk guild add <guild[-realm]> [reason]` | Put a guild on the blacklist |
+| `/nbk rate` | Rate your group *(requires `_People`)* |
+| `/nbk share guild` | Send your list to your guild, likewise `party`, `raid` or a name *(requires `_Sync`)* |
+| `/nbk streamer` | Streamer mode on and off |
 | `/nbk news` | Reopen the "What's new?" window |
+| `/nbk takeover` | Take NBK 2's data over again (only what is missing) |
+| `/nbk report` | A bug report to copy, without names of players |
 
-`/blacklistkeeper` works as a long-form alias for `/nbk`.
+`/blacklistkeeper` works as a long-form alias for `/nbk`. All commands and the macros:
+[commands and macros](https://blacklistkeeper.com/en/docs/commands).
 
 ---
 
-## Sharing & Auto-Sync
+## Sharing
 
-NBK supports peer-to-peer sharing through WoW's addon communication.
-You control who you accept shares from (anyone / guild / friends / nobody) in the **Sharing** tab.
+With the `_Sync` module NBK sends entries straight to other NBK users over the game's addon
+channel - no server in between. NBK 2 and NBK 3 understand each other.
 
-**Auto-Sync** (opt-in) pushes each newly blacklisted entry to your chosen
-recipients - your guild, online friends on your realm, or a custom name list -
-the moment you add it, as long as that entry is marked shareable.
+- Only entries marked "May be shared" leave your game. Private entries stay with you.
+- A whole list opens a preview first; you see what is new and decide. Under "Receive from"
+  you choose from whom NBK takes anything at all.
+- **Share automatically** (opt-in) sends every new entry right away to your guild, friends
+  online or certain characters.
+- **Battle.net**: with Battle.net friends who play the same game right now, sharing reaches
+  other realms and the other faction too.
 
-> Note: Blizzard's anti-spam means addon whispers only reach recipients who
-> are online and in a recent contact relationship (friend / guildmate /
-> group / recently whispered). Guild channel is the most reliable.
+> Note: the game only delivers addon whispers when you are in touch: friends, guild, group or
+> after a normal whisper. Your guild is the most reliable way.
 
 ---
 
 ## Embedded Libraries
 
--   [libstub](https://www.wowace.com/projects/libstub)
--   [callbackhandler](https://www.wowace.com/projects/callbackhandler)
--   [libdeflate](https://github.com/SafeteeWoW/LibDeflate)
--   [libsharedmedia-3.0](https://www.wowace.com/projects/libsharedmedia-3-0)
+-   [LibStub](https://www.wowace.com/projects/libstub)
+-   [CallbackHandler-1.0](https://www.wowace.com/projects/callbackhandler)
+-   [LibDeflate](https://github.com/SafeteeWoW/LibDeflate)
+-   [LibDataBroker-1.1](https://github.com/tekkub/libdatabroker-1-1)
+-   NerzorsUILib-2.0 (NBK's own interface library)
 
 Libraries retain their original licenses.
 
@@ -219,6 +253,7 @@ Libraries retain their original licenses.
 | Platform | Link |
 |----------|------|
 | 🧭 Addon Website | [blacklistkeeper.com](https://blacklistkeeper.com/en/) |
+| 📖 Guide | [blacklistkeeper.com/en/docs](https://blacklistkeeper.com/en/docs/getting-started) |
 | 💬 Feedback | [blacklistkeeper.com/en/feedback](https://blacklistkeeper.com/en/feedback) |
 | 🐞 Bug Tracker | [Known bugs](https://blacklistkeeper.com/en/bugs) · [Report a bug](https://blacklistkeeper.com/en/bugs/report) |
 | 🌐 Website | [www.nerzors.de](https://www.nerzors.de/en/) |

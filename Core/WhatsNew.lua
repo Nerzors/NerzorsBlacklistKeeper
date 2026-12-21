@@ -117,106 +117,7 @@ end
 News.ENTRIES = {
     {
 
-        version = "3.0.0-beta.3", date = "2026-12-15",
-        sections = {
-            {
-                kind = "new",
-                items = {
-                    {
-                        en = "Guilds on your blacklist: on the page \"Blacklist\", switch to \"Guilds\", or right-click a player. Their members get a line in the tooltip, a warning in your group, red rows in /who, and their invites are declined.",
-                        de = "Gilden auf deiner Blacklist: auf der Seite „Blacklist“ zu „Gilden“ wechseln oder einen Spieler rechts anklicken. Ihre Mitglieder bekommen eine Zeile im Tooltip, eine Warnung in deiner Gruppe, rote Zeilen in /who, und ihre Einladungen werden abgelehnt.",
-                        go = "main:blacklist",
-                    },
-                    {
-                        en = "Renamed players: NBK knows a character by its ID and asks when one turns up with a new name. The old names stay on the card and can be searched.",
-                        de = "Umbenannte Spieler: NBK erkennt einen Charakter an seiner ID und fragt, wenn er mit neuem Namen auftaucht. Die alten Namen bleiben auf der Karte und lassen sich suchen.",
-                        go = "settings:warn",
-                    },
-                    {
-                        en = "\"Still there?\" on the player card: the game tells whether the character still exists.",
-                        de = "„Existiert noch?“ auf der Spieler-Karte: Das Spiel sagt, ob es den Charakter noch gibt.",
-                        go = "main:blacklist",
-                    },
-                    {
-                        en = "[BL] in the chat before players on your blacklist, a star before remembered ones. Clicking the name still works.",
-                        de = "[BL] im Chat vor Spielern deiner Blacklist, ein Stern vor gemerkten. Der Name lässt sich weiter anklicken.",
-                        go = "settings:chat",
-                    },
-                    {
-                        en = "Streamer mode: names show their first letter only, notes are hidden. Settings > \"Look\" or /nbk streamer.",
-                        de = "Streamer-Modus: Namen zeigen nur ihren ersten Buchstaben, Notizen sind verdeckt. Einstellungen > „Aussehen“ oder /nbk streamer.",
-                        go = "settings:look",
-                    },
-                    {
-                        en = "Sharing over Battle.net: your Battle.net friends in this game get your lists, also on other realms and in the other faction. New: \"To your friends\" and the guild list.",
-                        de = "Teilen über Battle.net: Deine Battle.net-Freunde in diesem Spiel bekommen deine Listen, auch auf anderen Realms und in der anderen Fraktion. Neu: „An Freunde“ und die Gilden-Liste.",
-                        module = "sync", go = "settings:sync",
-                    },
-                    {
-                        en = "\"Who has NBK?\" asks your guild, your group and your Battle.net friends. Only those who switched on \"Show others that I have NBK\" answer; it is off unless you turn it on.",
-                        de = "„Wer hat NBK?“ fragt deine Gilde, deine Gruppe und deine Battle.net-Freunde. Antworten tun nur die, die „Anderen zeigen, dass ich NBK habe“ eingeschaltet haben; ab Werk ist es aus.",
-                        module = "sync", go = "settings:sync",
-                    },
-                },
-            },
-            {
-                kind = "changed",
-                items = {
-                    {
-                        en = "Your data gets a new format for the IDs and the guilds. NBK makes a backup first.",
-                        de = "Deine Daten bekommen ein neues Format für die IDs und die Gilden. NBK legt vorher eine Sicherung an.",
-                    },
-                },
-            },
-        },
-    },
-    {
-
-        version = "3.0.0-beta.2", date = "2026-12-12",
-        sections = {
-            {
-                kind = "new",
-                items = {
-                    {
-                        en = "Macros with one click: settings > \"Data\" > \"Macros\". A button puts the macro on your mouse, you drop it on an action bar. It adds your target to the blacklist, takes it off, remembers it, or opens NBK.",
-                        de = "Makros mit einem Klick: Einstellungen > „Daten“ > „Makros“. Ein Knopf hängt das Makro an deinen Mauszeiger, du legst es auf eine Aktionsleiste. Es setzt dein Ziel auf die Blacklist, nimmt es herunter, merkt es oder öffnet NBK.",
-                        go = "settings:data",
-                    },
-                    {
-                        en = "For your own macros: /nbk target add [reason], /nbk target remove and /nbk target remember [1-5] act on your target.",
-                        de = "Für eigene Makros: /nbk target add [Grund], /nbk target remove und /nbk target remember [1-5] wirken auf dein Ziel.",
-                    },
-                    {
-                        en = "Planned changes for other characters that run by themselves can now put the players they ignore on your blacklist too: \"Put ignored players on the blacklist too\".",
-                        de = "Geplante Änderungen für andere Charaktere, die von selbst laufen, können die Spieler, die sie ignorieren, jetzt auch auf deine Blacklist setzen: „Ignorierte auch auf die Blacklist setzen“.",
-                        module = "ignoreManager", go = "settings:ignore",
-                    },
-                },
-            },
-            {
-                kind = "fixed",
-                items = {
-                    {
-                        en = "A list code with a word after it (\"... thanks!\") is read again instead of counting as damaged.",
-                        de = "Ein Listen-Code mit einem Wort dahinter („… danke!“) wird wieder gelesen, statt als beschädigt zu gelten.",
-                    },
-                },
-            },
-            {
-                kind = "changed",
-                items = {
-                    {
-                        en = "The design \"Midnight\": its purple is a little lighter, so highlighted text stays easy to read.",
-                        de = "Das Design „Midnight“: Sein Lila ist etwas heller, damit hervorgehobener Text gut lesbar bleibt.",
-                        go = "settings:look",
-                    },
-                },
-            },
-        },
-    },
-    {
-
-        version = "3.0.0-beta.1", date = "2026-12-10",
+        version = "3.0.0", date = "2026-12-21",
         sections = {
             {
                 kind = "new",
@@ -227,13 +128,23 @@ News.ENTRIES = {
                         go = "main:home",
                     },
                     {
-                        en = "The player card: reason, notes and every list a player is on, in one place. A click on a name in any list opens it.",
-                        de = "Die Spieler-Karte: Grund, Notizen und jede Liste, auf der ein Spieler steht, an einer Stelle. Ein Klick auf einen Namen in einer beliebigen Liste öffnet sie.",
+                        en = "The player card: reason, notes and every list a player is on, in one place. A click on a name in any list opens it. \"Still there?\" asks the game whether the character still exists.",
+                        de = "Die Spieler-Karte: Grund, Notizen und jede Liste, auf der ein Spieler steht, an einer Stelle. Ein Klick auf einen Namen in einer beliebigen Liste öffnet sie. „Existiert noch?“ fragt das Spiel, ob es den Charakter noch gibt.",
                         go = "main:blacklist",
                     },
                     {
                         en = "One search for all your lists, at the top of the main window. Words count in any order.",
                         de = "Eine Suche über alle deine Listen, oben im Hauptfenster. Die Wörter zählen in jeder Reihenfolge.",
+                    },
+                    {
+                        en = "Guilds on your blacklist: on the page \"Blacklist\", switch to \"Guilds\", or right-click a player. Their members get a line in the tooltip, a warning in your group, red rows in /who, and their invites are declined.",
+                        de = "Gilden auf deiner Blacklist: auf der Seite „Blacklist“ zu „Gilden“ wechseln oder einen Spieler rechts anklicken. Ihre Mitglieder bekommen eine Zeile im Tooltip, eine Warnung in deiner Gruppe, rote Zeilen in /who, und ihre Einladungen werden abgelehnt.",
+                        go = "main:blacklist",
+                    },
+                    {
+                        en = "Renamed players: NBK knows a character by its ID and asks when one turns up with a new name. The old names stay on the card and can be searched.",
+                        de = "Umbenannte Spieler: NBK erkennt einen Charakter an seiner ID und fragt, wenn er mit neuem Namen auftaucht. Die alten Namen bleiben auf der Karte und lassen sich suchen.",
+                        go = "settings:warn",
                     },
                     {
                         en = "Settings ordered by task, with a search. Rarely needed options wait under \"Expert options\".",
@@ -256,8 +167,8 @@ News.ENTRIES = {
                         module = "people", go = "main:remember",
                     },
                     {
-                        en = "The ignore lists of all your characters on one page, with changes planned for their next login.",
-                        de = "Die Ignorieren-Listen all deiner Charaktere auf einer Seite, mit Änderungen, die beim nächsten Login kommen.",
+                        en = "The ignore lists of all your characters on one page, with changes planned for their next login. When these run by themselves, they can put the players they ignore on your blacklist too.",
+                        de = "Die Ignorieren-Listen all deiner Charaktere auf einer Seite, mit Änderungen, die beim nächsten Login kommen. Laufen sie von selbst, können sie die Spieler, die sie ignorieren, auch auf deine Blacklist setzen.",
                         module = "ignoreManager", go = "main:ignore",
                     },
                     {
@@ -269,6 +180,31 @@ News.ENTRIES = {
                         en = "Statistics you can click: a bar opens the blacklist with just these players.",
                         de = "Statistik zum Anklicken: Ein Balken öffnet die Blacklist mit genau diesen Spielern.",
                         go = "main:stats",
+                    },
+                    {
+                        en = "[BL] in the chat before players on your blacklist, a star before remembered ones. Clicking the name still works.",
+                        de = "[BL] im Chat vor Spielern deiner Blacklist, ein Stern vor gemerkten. Der Name lässt sich weiter anklicken.",
+                        go = "settings:chat",
+                    },
+                    {
+                        en = "Streamer mode: names show their first letter only, notes are hidden. Settings > \"Look\" or /nbk streamer.",
+                        de = "Streamer-Modus: Namen zeigen nur ihren ersten Buchstaben, Notizen sind verdeckt. Einstellungen > „Aussehen“ oder /nbk streamer.",
+                        go = "settings:look",
+                    },
+                    {
+                        en = "Sharing over Battle.net: your Battle.net friends in this game get your lists, also on other realms and in the other faction. The window \"Share\" sends to your guild, your group, your friends or one player.",
+                        de = "Teilen über Battle.net: Deine Battle.net-Freunde in diesem Spiel bekommen deine Listen, auch auf anderen Realms und in der anderen Fraktion. Das Fenster „Teilen“ schickt an deine Gilde, deine Gruppe, deine Freunde oder einen Spieler.",
+                        module = "sync", go = "settings:sync",
+                    },
+                    {
+                        en = "\"Who has NBK?\" asks your guild, your group and your Battle.net friends. Only those who switched on \"Show others that I have NBK\" answer; it is off unless you turn it on.",
+                        de = "„Wer hat NBK?“ fragt deine Gilde, deine Gruppe und deine Battle.net-Freunde. Antworten tun nur die, die „Anderen zeigen, dass ich NBK habe“ eingeschaltet haben; ab Werk ist es aus.",
+                        module = "sync", go = "settings:sync",
+                    },
+                    {
+                        en = "Macros with one click: settings > \"Data\" > \"Macros\". They add your target to the blacklist, take it off, remember it, or open NBK. For your own macros: /nbk target add [reason], /nbk target remove and /nbk target remember [1-5].",
+                        de = "Makros mit einem Klick: Einstellungen > „Daten“ > „Makros“. Sie setzen dein Ziel auf die Blacklist, nehmen es herunter, merken es oder öffnen NBK. Für eigene Makros: /nbk target add [Grund], /nbk target remove und /nbk target remember [1-5].",
+                        go = "settings:data",
                     },
                 },
             },
@@ -314,12 +250,17 @@ News.ENTRIES = {
                 kind = "note",
                 items = {
                     {
-                        en = "This is a beta. Your data from NBK 2 stays as it was: switch back to release versions in your addon app and NBK 2.5 is there as before. Please report bugs on blacklistkeeper.com or on Discord.",
-                        de = "Das ist eine Beta. Deine Daten aus NBK 2 bleiben, wie sie waren: Stellst du deine Addon-App wieder auf Release-Versionen, ist NBK 2.5 da wie vorher. Fehler meldest du bitte auf blacklistkeeper.com oder im Discord.",
+                        en = "Coming from NBK 2: your lists and settings came along, and NBK 2's own data stays as it was. Settings > \"Data\" > \"Take over from NBK 2\" fetches what is still missing.",
+                        de = "Von NBK 2 gekommen: Deine Listen und Einstellungen sind mitgekommen, die Daten von NBK 2 selbst bleiben, wie sie waren. Einstellungen > „Daten“ > „Aus NBK 2 übernehmen“ holt, was noch fehlt.",
+                        go = "settings:data",
                     },
                     {
-                        en = "The new languages are machine-translated. Corrections are very welcome.",
-                        de = "Die neuen Sprachen sind maschinell übersetzt. Korrekturen sind sehr willkommen.",
+                        en = "Thank you to the more than 130 players who tested the betas, and to the 9 of the pre-alpha before them!",
+                        de = "Danke an die über 130 Spieler, die die Betas getestet haben, und an die 9 aus der Pre-Alpha davor!",
+                    },
+                    {
+                        en = "French and Spanish were proofread by native speakers. Italian, Portuguese and Russian are still machine-translated; corrections are very welcome.",
+                        de = "Französisch und Spanisch haben Muttersprachler gegengelesen. Italienisch, Portugiesisch und Russisch sind noch maschinell übersetzt; Korrekturen sind sehr willkommen.",
                     },
                 },
             },
