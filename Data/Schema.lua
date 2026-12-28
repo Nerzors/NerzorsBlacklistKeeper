@@ -16,6 +16,7 @@ local BLACKLIST = {
     addedAt = "number", addedBy = "string", lastSeen = "number", encounterCount = "number",
     mute = "boolean", shareable = "boolean", pinned = "boolean", ignoredByNBK = "boolean",
     guid = "string", formerNames = "string",
+    source = "string",
 }
 Schema.BLACKLIST = BLACKLIST
 local REMEMBER = {
@@ -60,6 +61,7 @@ Schema.SECTIONS = {
     guilds    = { map = GUILD },
     recents   = { account = { list = RECENT }, chars = { map = { list = RECENT } } },
     chat      = { counters = { map = "number" } },
+    external  = { map = { may = "boolean", last = { at = "number", keys = { list = "string" } } } },
     takeover  = { map = "any" },
 }
 

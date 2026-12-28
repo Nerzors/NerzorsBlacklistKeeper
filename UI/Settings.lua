@@ -19,6 +19,7 @@ local function color(key)
 end
 
 local function mark(text)
+    if text:find("|", 1, true) then return text end
     local hex = color("accent")
     for word in Win.query:gmatch("[^%s\"]+") do
         local a, b = text:lower():find(word:lower(), 1, true)
@@ -28,12 +29,13 @@ local function mark(text)
 end
 
 local function percent(x, v)
+    if x.format then return x.format(v) end
     if x.unit == "%" then return ("%d %%"):format(math.floor(v * 100 + 0.5)) end
     return ("%g"):format(v)
 end
 
 local function buildRow(x)
-    local L = V3.L
+    local L, from = V3.L, Options.Source(x)
     local r = CreateFrame("Frame", nil, child)
     r.bg = ui:Fill(r, "BACKGROUND", "panel"); r.bg:SetAllPoints()
     r.dot = ui:Fill(r, "ARTWORK", "accent"); r.dot:SetSize(6, 6)
@@ -41,53 +43,54 @@ local function buildRow(x)
     r.text = ui:Text(r, "", 12, "muted")
     local function set(v)
         if x.onChange then x.onChange(v) end
-        S.Set(x.set, v)
+        from.Set(x.set, v)
     end
     if x.type == "switch" then
         r.control = ui:Switch(r, { onToggle = set })
-        function r.update() r.control:Set(S.Get(x.set)) end
+        function r.update() r.control:Set(from.Get(x.set)) end
     elseif x.type == "select" then
         r.control = ui:Dropdown(r, { width = 180, options = function() return Options.Choices(x) end, onSelect = set })
-        function r.update() r.control:Set(S.Get(x.set)) end
+        function r.update() r.control:Set(from.Get(x.set)) end
     elseif x.type == "range" then
         r.control = ui:Slider(r, { min = x.min, max = x.max, step = x.step, width = 130, format = function(v) return percent(x, v) end, onDone = set })
         r.right = 58
-        function r.update() r.control:Set(S.Get(x.set)) end
+        if x.format then r.control.text:SetWidth(54); r.control.text:SetWordWrap(false) end
+        function r.update() r.control:Set(from.Get(x.set)) end
     elseif x.type == "module" then
         r.control = ui:Switch(r, { onToggle = function(on) V3.Modules.Set(x.module, on) end })
         function r.update() r.control:Set(V3.Modules.On(x.module)) end
     elseif x.type == "button" then
-        r.control = ui:Button(r, { text = L[x.label], style = x.danger and "danger" or nil, onClick = function() x.run() end })
+        r.control = ui:Button(r, { text = from.Text(x.label), style = x.danger and "danger" or nil, onClick = function() x.run() end })
     elseif x.type == "flags" then
         r.chips = {}
         for i, fl in ipairs(x.flags) do
-            r.chips[i] = ui:Button(r, { text = L[fl[2]], style = "chip", height = 24, onClick = function() S.Set(fl[1], not S.Get(fl[1])) end })
+            r.chips[i] = ui:Button(r, { text = from.Text(fl[2]), style = "chip", height = 24, onClick = function() from.Set(fl[1], not from.Get(fl[1])) end })
             r.chips[i].flag = fl
         end
-        function r.update() for _, c in ipairs(r.chips) do c:Select(S.Get(c.flag[1])) end end
+        function r.update() for _, c in ipairs(r.chips) do c:Select(from.Get(c.flag[1])) end end
     elseif x.type == "list" then
         r.items = {}
         local function add()
             local t = r.input:Get():match("^%s*(.-)%s*$")
-            local list = S.Get(x.set)
+            local list = from.Get(x.set)
             for _, v in ipairs(list) do if v == V3.Reasons.Key(t) or V3.Reasons.Text(v) == t then t = "" end end
             r.input:Set("")
             if t == "" then return end
             list[#list + 1] = V3.Reasons.Key(t)
-            S.Set(x.set, list)
+            from.Set(x.set, list)
         end
-        r.input = ui:Input(r, { hint = L[x.hint], onEnter = add, max = 100 })
+        r.input = ui:Input(r, { hint = from.Text(x.hint), onEnter = add, max = 100 })
         r.input:SetWidth(220)
         r.add = ui:Button(r, { text = L["Add"], onClick = add })
         function r.update()
-            local list = S.Get(x.set)
+            local list = from.Get(x.set)
             for i, v in ipairs(list) do
                 local b = r.items[i]
                 if not b then
                     b = ui:Button(r, { text = "", style = "chip", height = 24, tip = L["Click to remove"], onClick = function(s)
-                        local now = S.Get(x.set)
+                        local now = from.Get(x.set)
                         table.remove(now, s.index)
-                        S.Set(x.set, now)
+                        from.Set(x.set, now)
                     end })
                     r.items[i] = b
                 end
@@ -108,7 +111,7 @@ local function buildRow(x)
 end
 
 local function drawRow(x, y, indent)
-    local L = V3.L
+    local from = Options.Source(x)
     local r = rows[x]
     if not r then r = buildRow(x); rows[x] = r end
     local left = indent and 20 or 0
@@ -124,17 +127,19 @@ local function drawRow(x, y, indent)
     if r.control then used = used + r.control:GetWidth() + (r.right or 0) end
     local tw = width - tx - used
     local tag = x.tag and x.tag()
-    r.name:SetWidth(tw); r.name:SetText(mark(L[x.name]) .. (tag and "  " .. color("muted") .. L[tag] .. "|r" or ""))
+    r.name:SetWidth(tw); r.name:SetText(mark(from.Text(x.name)) .. (tag and "  " .. color("muted") .. from.Text(tag) .. "|r" or ""))
     r.name:ClearAllPoints(); r.name:SetPoint("TOPLEFT", tx, -10)
     r.dot:ClearAllPoints(); r.dot:SetPoint("TOPLEFT", 12, -15)
-    local nameH = math.ceil(ui:TextHeight(r.name))
+    local nameH = x.name and math.ceil(ui:TextHeight(r.name)) or 0
+    r.name:SetShown(x.name ~= nil)
     local h = 10 + nameH
     local has = x.text ~= nil and x.text ~= ""
     r.text:SetShown(has)
     if has then
-        r.text:SetWidth(tw); r.text:SetText(mark(L[x.text]))
-        r.text:ClearAllPoints(); r.text:SetPoint("TOPLEFT", tx, -h - 4)
-        h = h + 4 + math.ceil(ui:TextHeight(r.text))
+        r.text:SetWidth(tw); r.text:SetText(mark(from.Text(x.text)))
+        local gap = x.name and 4 or 0
+        r.text:ClearAllPoints(); r.text:SetPoint("TOPLEFT", tx, -h - gap)
+        h = h + gap + math.ceil(ui:TextHeight(r.text))
     end
     h = h + 10
     if r.control then
@@ -154,7 +159,7 @@ local function drawRow(x, y, indent)
         h = h + ui:Flow(shown, width - 24, 12, h) + 10
     elseif r.items then
         local shown = {}
-        for i = 1, #S.Get(x.set) do shown[i] = r.items[i]; shown[i]:Show() end
+        for i = 1, #from.Get(x.set) do shown[i] = r.items[i]; shown[i]:Show() end
         if #shown > 0 then h = h + ui:Flow(shown, width - 24, 12, h) + 8 end
         r.input:ClearAllPoints(); r.input:SetPoint("TOPLEFT", 12, -h)
         r.add:ClearAllPoints(); r.add:SetPoint("LEFT", r.input, "RIGHT", 6, 0)
@@ -174,13 +179,25 @@ local function piece(pool, make)
     return p
 end
 
-local function navButton(page)
-    local b = CreateFrame("Button", nil, f)
+local function navButton()
+    local side = f.side.child
+    local b = CreateFrame("Button", nil, side)
     b:SetSize(NAV - 2 * PAD - 12, 31)
     b.bg = ui:Fill(b, "BACKGROUND", "hover", 0); b.bg:SetAllPoints()
     local _, edges = ui:Border(b, "accent")
-    b.image = ui:Image(b, page.icon, 20, "accent"); b.image:SetPoint("LEFT", 8, 0)
-    b.text = ui:Text(b, V3.L[page.name], 13, "muted"); b.text:SetPoint("LEFT", 36, 0)
+    b.image = ui:Image(b, "nav-modules", 20, "accent"); b.image:SetPoint("LEFT", 8, 0)
+    b.own = b:CreateTexture(nil, "ARTWORK"); b.own:SetSize(20, 20); b.own:SetPoint("LEFT", 8, 0)
+    b.text = ui:Text(b, "", 13, "muted"); b.text:SetPoint("LEFT", 36, 0)
+
+    function b:Page(page)
+        if self.page == page then return end
+        self.page = page
+        self.image:SetShown(not page.texture); self.own:SetShown(page.texture ~= nil)
+        if page.texture then self.own:SetTexture(page.texture) else self.image:SetTexture(ui:File(page.icon)) end
+        self.text:SetText(Options.Text(page, page.name))
+        self.text:SetWordWrap(not page.addon)
+        self.text:SetWidth(page.addon and self:GetWidth() - 36 - 6 or 0)
+    end
     function b:Look()
         local on = self.on or self.over
         ui:Paint(self.bg, "fill", "hover", on and 1 or 0)
@@ -189,8 +206,8 @@ local function navButton(page)
     end
     b:SetScript("OnEnter", function(s) s.over = true; s:Look() end)
     b:SetScript("OnLeave", function(s) s.over = false; s:Look() end)
-    b:SetScript("OnClick", function() ui:CloseMenu(); Win:Open(page.key) end)
-    b.line = ui:Line(f)
+    b:SetScript("OnClick", function() ui:CloseMenu(); Win:Open(b.page.key) end)
+    b.line = ui:Line(side)
     return b
 end
 
@@ -212,6 +229,11 @@ local function build()
         end })
     f.search:SetPoint("TOPLEFT", PAD, -64); f.search:SetWidth(NAV - 2 * PAD - 12)
     f.nav = {}
+
+    f.side = ui:Scroll(f)
+    f.side:SetPoint("TOPLEFT", PAD, -102); f.side:SetPoint("BOTTOMRIGHT", f, "BOTTOMLEFT", NAV - PAD - 12, FOOT + 6)
+    f.external = ui:Text(f.side.child, L["External modules"], 12, "muted"); f.external:Hide()
+    f.externalLine = ui:Line(f.side.child); f.externalLine:Hide()
 
     f.scroll = ui:Scroll(f)
     f.scroll:SetPoint("TOPLEFT", NAV + PAD, -62); f.scroll:SetPoint("BOTTOMRIGHT", -36, FOOT + 8)
@@ -235,6 +257,13 @@ local function build()
     f.pending.reload = ui:Button(f.pending, { text = L["Reload now..."], style = "pri", height = 26, onClick = function() V3.AskReload() end })
     f.pending.reload:SetPoint("RIGHT", f.pending.discard, "LEFT", -6, 0)
 
+    f.notice = CreateFrame("Frame", nil, child)
+    ui:Fill(f.notice, "BACKGROUND", "panel"):SetAllPoints()
+    local mark3 = ui:Line(f.notice, nil, "accent", 3, true); mark3:SetPoint("TOPLEFT"); mark3:SetPoint("BOTTOMLEFT")
+    f.notice.text = ui:Text(f.notice, "", 13, "text"); f.notice.text:SetPoint("TOPLEFT", 14, -10); f.notice.text:SetWidth(CW - 28)
+    f.notice.from = ui:Text(f.notice, "", 12, "muted"); f.notice.from:SetWidth(CW - 28)
+    f.notice:Hide()
+
     f.expert = ui:Switch(f, { onToggle = function(on) S.Set("look.expert", on) end })
     f.expert:SetPoint("BOTTOMLEFT", 26, 16)
     f.expertText = ui:Text(f, L["Expert options"], 13, "muted"); f.expertText:SetPoint("LEFT", f.expert, "RIGHT", 8, 0)
@@ -245,7 +274,7 @@ end
 function Win:Open(key)
     if not f then build() end
     if key then
-        self.page, self.query, self.ask = key, "", false
+        self.page, self.query, self.ask, self.reveal = key, "", false, true
         f.search:Set("")
         f.scroll:Top()
     end
@@ -296,7 +325,7 @@ end
 local function drawGroup(y, group)
     local list, hidden = shownIn(group)
     if #list + hidden == 0 then return y end
-    y = y + head(y, V3.L[group.name])
+    y = y + head(y, Options.Text(group, group.name))
     for _, x in ipairs(list) do
         local d = type(x.dep) == "string" and x.dep:sub(1, 1) ~= "!"
         y = y + drawRow(x, y, d)
@@ -415,7 +444,7 @@ local function drawSearch(y)
             if last then y = y + 12 end
             last = x.group
             local p = x.page
-            y = y + head(y, L[p.name] .. " › " .. L[x.group.name], L["Go to the page"], function() Win:Open(p.key) end)
+            y = y + head(y, Options.Text(p, p.name) .. " › " .. Options.Text(p, x.group.name), L["Go to the page"], function() Win:Open(p.key) end)
         end
         y = y + drawRow(x, y)
     end
@@ -431,6 +460,64 @@ local function has(p)
     return false
 end
 
+local function drawNotice(y, page)
+    local L, n = V3.L, f.notice
+    n.text:SetText(L["%s is an external module. It was not made by the NBK team, so we can't give support for it."]:format(Options.Text(page, page.name)))
+    local from, author, version = {}, V3.External.Meta(page.addon, "Author"), V3.External.Meta(page.addon, "Version")
+    if author then from[1] = L["Author: %s"]:format(author) end
+    if version then from[#from + 1] = L["Version %s"]:format(version) end
+    n.from:SetText(table.concat(from, "  ·  ")); n.from:SetShown(#from > 0)
+    local h = 10 + math.ceil(ui:TextHeight(n.text))
+    if #from > 0 then
+        n.from:ClearAllPoints(); n.from:SetPoint("TOPLEFT", 14, -h - 4)
+        h = h + 4 + math.ceil(ui:TextHeight(n.from))
+    end
+    n:SetSize(CW, h + 10)
+    n:ClearAllPoints(); n:SetPoint("TOPLEFT", 0, -y); n:Show()
+    return y + h + 10 + 14
+end
+
+local function drawSide(current)
+    local y, heading = 2, false
+    for i, p in ipairs(Options.pages) do
+        local b = f.nav[i] or navButton()
+        f.nav[i] = b
+        b:Page(p)
+        local on = has(p)
+        b:SetShown(on)
+        b.line:Hide()
+        if on then
+            if p.addon and not heading then
+                heading = true
+                f.externalLine:ClearAllPoints(); f.externalLine:SetPoint("TOPLEFT", 0, -y - 3); f.externalLine:SetWidth(NAV - 2 * PAD - 12)
+                f.external:ClearAllPoints(); f.external:SetPoint("TOPLEFT", 8, -y - 12)
+                y = y + 32
+            end
+            b.on = p == current
+            b:Look()
+            b:ClearAllPoints(); b:SetPoint("TOPLEFT", 0, -y)
+            if b.on then b.at = y end
+            y = y + 34
+            if p.line then
+                b.line:ClearAllPoints(); b.line:SetPoint("TOPLEFT", 0, -y - 3); b.line:SetWidth(NAV - 2 * PAD - 12); b.line:Show()
+                y = y + 9
+            end
+        end
+    end
+    f.external:SetShown(heading); f.externalLine:SetShown(heading)
+    f.side:Fit(y)
+
+    if Win.reveal and current then
+        for _, b in ipairs(f.nav) do
+            if b.on then
+                local top, view = f.side.bar:GetValue() or 0, f.side:GetHeight() or 0
+                if b.at < top then f.side.bar:SetValue(b.at - 2) elseif b.at + 34 > top + view then f.side.bar:SetValue(b.at + 34 - view) end
+            end
+        end
+    end
+    Win.reveal = nil
+end
+
 function Win:Draw()
     if not f or not f:IsShown() then return end
     local L = V3.L
@@ -438,32 +525,16 @@ function Win:Draw()
     if not current or not has(current) then current = Options.pages[1]; self.page = current.key end
     local searching = self.query ~= ""
 
-    local y = 104
-    for i, p in ipairs(Options.pages) do
-        local b = f.nav[i] or navButton(p)
-        f.nav[i] = b
-        local on = has(p)
-        b:SetShown(on)
-        b.line:Hide()
-        if on then
-            b.on = not searching and p == current
-            b:Look()
-            b:ClearAllPoints(); b:SetPoint("TOPLEFT", PAD, -y)
-            y = y + 34
-            if p.line then
-                b.line:ClearAllPoints(); b.line:SetPoint("TOPLEFT", PAD, -y - 3); b.line:SetWidth(NAV - 2 * PAD - 12); b.line:Show()
-                y = y + 9
-            end
-        end
-    end
+    local y
+    drawSide(not searching and current or nil)
 
     for _, r in pairs(rows) do r:Hide() end
     for _, pool in ipairs({ f.heads, f.mores, f.starts, f.tiles }) do pool.n = 0 end
-    f.reset:Hide(); f.askText:Hide(); f.yes:Hide(); f.no:Hide(); f.pending:Hide()
+    f.reset:Hide(); f.askText:Hide(); f.yes:Hide(); f.no:Hide(); f.pending:Hide(); f.notice:Hide()
     if searching then
         y = drawSearch(60)
     else
-        f.title:SetText(L[current.name]); f.sub:SetText(L[current.text])
+        f.title:SetText(Options.Text(current, current.name)); f.sub:SetText(Options.Text(current, current.text))
         local n = 0
         for _, x in ipairs(Options.All()) do
             if x.page == current and Options.Exists(x) and Options.Changed(x) then n = n + 1 end
@@ -480,6 +551,7 @@ function Win:Draw()
         end
         y = 28 + math.ceil(ui:TextHeight(f.sub)) + 18
         if current.key == "start" then y = drawStart(y) end
+        if current.addon then y = drawNotice(y, current) end
         local n2 = current.key == "modules" and V3.Modules.Pending() or 0
         f.pending:SetShown(n2 > 0)
         if n2 > 0 then
@@ -501,6 +573,6 @@ function Win:Draw()
     f.expert:Set(expert())
 end
 
-for _, event in ipairs({ "SETTING_CHANGED", "MODULES_CHANGED" }) do
+for _, event in ipairs({ "SETTING_CHANGED", "MODULES_CHANGED", "EXTERNAL_CHANGED" }) do
     V3.On(event, function() if f and f:IsShown() then Win:Draw() end end)
 end

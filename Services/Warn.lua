@@ -78,7 +78,7 @@ end)
 
 V3.On("BLACKLIST_ADDED", function(key, entry, why)
     if not Group.Find(key) then return end
-    if why == "import" or why == "sync" then
+    if why == "import" or why == "sync" or why == "addon" or why == "addons" then
         hit(key, entry)
         V3.Changed("GROUP_CHANGED")
     else

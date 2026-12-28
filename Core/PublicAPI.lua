@@ -21,6 +21,7 @@
 --   changes.
 --     1  name queries, iterators, events
 --     2  unit queries (Is/GetUnit...), FromUnitName, names from a unit on WoW: Forever
+--     3  a page in NBK's settings, players onto the blacklist (NBK 3.1)
 --
 -- ─── Reading ────────────────────────────────────────────────────────────
 --
@@ -55,11 +56,14 @@
 --
 --   Names:
 --     NBKApi:FromUnitName(name, realm)       -> name, realm
+--     NBKApi:GetPlayerKey(name, realm)       -> key, name, realm | nil      (VERSION 3)
+--         The same key means the same player, however the name is written; the iterators
+--         give it, too. Compare it, don't take it apart or save it. nil: no name.
 --
 --   A blacklist entry:
 --     { name, realm, class, classColor, addedAt, zone, reason, notes, mute, shareable,
---       addedBy, lastSeen, encounterCount, pinned }
---     classColor is "rrggbb". A reason NBK brings along is its English text.
+--       addedBy, lastSeen, encounterCount, pinned, source }
+--     classColor is "rrggbb". source: the title of the addon that added it, or nil. A reason NBK brings along is its English text.
 --
 -- ─── WoW: Forever ───────────────────────────────────────────────────────
 --
@@ -88,18 +92,80 @@
 --     "BLACKLIST_ENTRY_CHANGED"  event, name, realm, entry
 --     "BLACKLIST_CHANGED"        event
 --         After any of the three, once for everything that happened together, and alone
---         after an import, a sync or a clear. Enough to "read it all again". Meeting a
+--         after an import, a sync, a clear or many from an addon. Enough to "read it all again". Meeting a
 --         player again (lastSeen, encounterCount) is no change.
 --
 --   Example:
 --     NBKApi.RegisterCallback("MyAddon", "BLACKLIST_ENTRY_ADDED", function(_, name, realm, entry)
 --         print(name, "blacklisted:", entry.reason)
 --     end)
+--
+-- ─── A page of yours in NBK's settings (VERSION 3) ──────────────────────
+--
+--   NBKApi:RegisterSettingsPage(addon, page)   -> true | nil, reason
+--
+--   addon   the name of your folder: local addon = ...
+--   page    { title, text, icon, groups = { { title, options = { option, ... } }, ... } }
+--           text and icon (path or file ID) may be missing
+--
+--   You describe the options, NBK draws them; one page per addon, once. The reason
+--   names the field: "groups[1].options[2].min: number expected, got nil". Fields NBK
+--   does not know are ignored. For lists and larger things open a window of your own.
+--
+--   Every option: type, title, text (may be missing), enabled() -> false: dimmed
+--     "switch"   get() -> boolean, set(on)
+--     "select"   get() -> value, set(value), choices = { { value, text }, ... } or a
+--                function that returns such a list
+--     "range"    get() -> number, set(number), min, max, step, format(number) -> text
+--     "button"   label, run()
+--     "note"     only text, here also a function; title may be missing
+--   With default (not for button and note) "Reset page" works and changes are marked.
+--
+--   NBK stores nothing of it: get() and set() are asked, at every draw. All texts come
+--   from you, in the user's language. Errors in your functions are shown by the game;
+--   the option then says "Error in this module".
+--
+--   NBK puts the page under "External modules" and says above it that it is not NBK's,
+--   with Author and Version of your TOC.
+--
+--   NBKApi:RefreshSettingsPage(addon)   -> true | nil, reason
+--       Your values changed somewhere else: NBK draws them again. After set() and run()
+--       it does so by itself.
+--   NBKApi:OpenSettingsPage(addon)      -> true | nil, reason
+--       reason: "no page", or "not ready" before NBK's saved data is there
+--
+-- ─── Players onto the blacklist (VERSION 3) ─────────────────────────────
+--
+--   NBKApi:AddToBlacklist(addon, players, done)   -> true | nil, reason
+--
+--   addon    the name of your folder
+--   players  a list, also for one: { { name, realm, reason, notes, class, mute, addedAt }, ... }
+--            name = "Jaina", realm = "Stormrage" (or "Jaina-Stormrage"; no realm: the
+--            player's own), class = "MAGE"; only the name is needed.
+--            mute = true or false (without it the user's setting for new entries counts)
+--            and addedAt (as time() gives it; not in the future) are for lists from elsewhere
+--   done     function(result), may be missing. Called exactly once, unless the game ends
+--            or reloads before the user answered:
+--              result.status    "done"
+--                               "denied"      the user does not want that
+--                               "unanswered"  the question was closed; it comes again
+--                                             after the next login
+--              result.added, result.listed, result.invalid    how many; listed: on the
+--                               blacklist or remembered already, they stay as they are
+--
+--   The first time NBK asks the user whether your addon may do that, never in combat;
+--   your players wait. The user can change it on your page in NBK's settings.
+--   nil, reason: a mistake in the call ("players[2].reason: string expected, got number"),
+--   or "not ready" before NBK's saved data is there. Then done is not called.
+--
+--   You only add. New entries start private (never shared by themselves), show the title
+--   of your addon, and the user can take your last batch back. NBK says in the chat what
+--   you added; you need not.
 
 local _, V3 = ...
 local Names, Classes, Blacklist = V3.Names, V3.Classes, V3.Blacklist
 
-local MAJOR, MINOR = "LibNBKApi-1.0", 2
+local MAJOR, MINOR = "LibNBKApi-1.0", 3
 local Api = LibStub:NewLibrary(MAJOR, MINOR)
 if not Api then return end
 Api.VERSION = MINOR
@@ -133,6 +199,7 @@ local function keyOfUnit(unit)
 end
 
 function Api:FromUnitName(name, realm) return Names.FromUnitName(name, realm) end
+function Api:GetPlayerKey(name, realm) return Names.Key(Names.FromUnitName(name, realm)) end
 
 -- ─── Blacklist ──────────────────────────────────────────────────────────
 
@@ -174,10 +241,20 @@ function Api:GetRecents()
     return out
 end
 
+-- ─── Settings ───────────────────────────────────────────────────────────
+
+function Api:RegisterSettingsPage(addon, page) return V3.External.Register(addon, page) end
+function Api:RefreshSettingsPage(addon) return V3.External.Refresh(addon) end
+function Api:OpenSettingsPage(addon) return V3.External.Open(addon) end
+
+-- ─── Adding ─────────────────────────────────────────────────────────────
+
+function Api:AddToBlacklist(addon, players, done) return V3.Foreign.Add(addon, players, done) end
+
 -- ─── Events ─────────────────────────────────────────────────────────────
 
 -- Many at once: only BLACKLIST_CHANGED
-local BULK = { import = true, sync = true, clear = true }
+local BULK = { import = true, sync = true, clear = true, addons = true }
 local SEEN = { lastSeen = true, encounterCount = true }
 local changed = false
 

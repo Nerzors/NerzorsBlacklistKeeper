@@ -47,7 +47,7 @@ function Search.Text(entry)
     return Search.Fold(table.concat({
         entry.name .. Names.RealmSuffix(entry.realm),
         Search.ClassName(entry.class), entry.class or "",
-        Reasons.Text(entry.reason) or "", entry.notes or "", entry.zone or "", addedBy(entry),
+        Reasons.Text(entry.reason) or "", entry.notes or "", entry.zone or "", addedBy(entry), entry.source or "",
 
         table.concat(Names.Former(entry.formerNames), "\n"),
     }, "\n"))

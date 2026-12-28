@@ -29,6 +29,15 @@ local function sw(set, name, text, x) x = x or {}; x.type, x.set, x.name, x.text
 local function sel(set, name, text, choices, x) x = x or {}; x.type, x.set, x.name, x.text, x.choices = "select", set, name, text, choices; return x end
 local function btn(name, text, label, run, x) x = x or {}; x.type, x.name, x.text, x.label, x.run = "button", name, text, label, run; return x end
 
+local OWN = setmetatable({ Text = function(text) return V3.L[text] end }, { __index = S })
+
+function Options.Source(o)
+    if o.source then return o.source end
+    if o.group and o.group.source then return o.group.source end
+    return o.page and o.page.source or OWN
+end
+function Options.Text(o, text) return Options.Source(o).Text(text) end
+
 page("start", "Start", "nav-home", "How NBK is set up, at a glance.")
 page("modules", "Modules", "nav-modules", "What you don't need you switch off. It counts after reloading; your data stays.", true)
 page("warn", "Warnings", "nav-warn", "When and how NBK speaks up.")
@@ -204,7 +213,7 @@ end
 function Options.Choices(x)
     local list = type(x.choices) == "function" and x.choices() or x.choices
     local t = {}
-    for i, c in ipairs(list) do t[i] = { c[1], V3.L[c[2]] } end
+    for i, c in ipairs(list) do t[i] = { c[1], Options.Text(x, c[2]) } end
     return t
 end
 
@@ -220,16 +229,18 @@ function Options.Exists(x)
 end
 
 function Options.Changed(x)
+    local from = Options.Source(x)
     if not x.set and not x.flags then return false end
     if x.type == "flags" then
-        for _, f in ipairs(flags(x)) do if S.IsChanged(f[1]) then return true end end
+        for _, f in ipairs(flags(x)) do if from.IsChanged(f[1]) then return true end end
         return false
     end
-    return S.IsChanged(x.set)
+    return from.IsChanged(x.set)
 end
 function Options.Reset(x)
-    if x.type == "flags" then for _, f in ipairs(flags(x)) do S.Reset(f[1]) end
-    elseif x.set then S.Reset(x.set) end
+    local from = Options.Source(x)
+    if x.type == "flags" then for _, f in ipairs(flags(x)) do from.Reset(f[1]) end
+    elseif x.set then from.Reset(x.set) end
 end
 
 local function byId(id)
@@ -242,21 +253,22 @@ function Options.Enabled(x)
     if type(d) == "function" then return d() and true or false end
     local off = d:sub(1, 1) == "!"
     local id = off and d:sub(2) or d
-    local on = S.Get(id)
+    local on = Options.Source(x).Get(id)
     if off then return not on end
     local p = byId(id)
     return on and (not p or Options.Enabled(p)) and true or false
 end
 
 function Options.Search(query)
-    local L, Search = V3.L, V3.Search
+    local Search = V3.Search
     local matches = Search.Compile(query)
     if not matches then return {} end
     local hits = {}
     for _, x in ipairs(Options.All()) do
-        local t = { L[x.name], x.text ~= "" and L[x.text] or "", x.words and L[x.words] or "", x.words or "", L[x.group.name], L[x.page.name] }
+        local L = Options.Source(x).Text
+        local t = { L(x.name), x.text ~= "" and L(x.text) or "", x.words and L(x.words) or "", x.words or "", L(x.group.name), L(x.page.name) }
         if x.choices then for _, c in ipairs(Options.Choices(x)) do t[#t + 1] = c[2] end end
-        if x.flags then for _, f in ipairs(flags(x)) do t[#t + 1] = L[f[2]] end end
+        if x.flags then for _, f in ipairs(flags(x)) do t[#t + 1] = L(f[2]) end end
         if Options.Exists(x) and matches(Search.Fold(table.concat(t, "\n"))) then hits[#hits + 1] = x end
     end
     return hits

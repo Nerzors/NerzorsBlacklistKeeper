@@ -71,12 +71,13 @@ function Blacklist.Add(o)
         reason = Reasons.Key(o.reason),
         notes = o.notes or "",
         zone = o.zone or Names.Zone(),
-        addedAt = time(),
+        addedAt = o.addedAt or time(),
         addedBy = Names.PlayerFull(),
         mute = pick(o.mute, V3.Settings.Get("mute.new")),
         shareable = pick(o.shareable, V3.Settings.Get("sync.shareNew")),
         pinned = pick(o.pinned, false),
         encounterCount = 0,
+        source = o.source,
     }
     entries()[key] = entry
     ask(ignore.added, entry, o.why or "user")

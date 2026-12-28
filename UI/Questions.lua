@@ -128,3 +128,15 @@ V3.On("IGNORE_DELETED", function(_, keys)
         onYes = function() V3.Ignore.ForgetDeleted(keys) end,
     })
 end)
+
+V3.On("FOREIGN_ASK", function(title, count, answer)
+    local L = V3.L
+    ui:Confirm({
+        id = "foreign", title = L["Another addon"], yes = L["Allow"], no = L["Later"], extra = L["Don't allow"],
+        text = L["%s wants to put players on your blacklist (now: %d). Allow that? You can change it on the addon's page in the settings."]:format(title, count),
+        enter = false,
+        onYes = function() answer(true) end,
+        onExtra = function() answer(false) end,
+        onNo = function() answer(nil) end,
+    })
+end)

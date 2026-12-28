@@ -91,6 +91,7 @@ local function info(e)
     if e.addedAt then
         t[1] = e.zone and e.zone ~= "" and L["Added on %s in %s."]:format(V3.FormatDate(e.addedAt), e.zone) or L["Added on %s."]:format(V3.FormatDate(e.addedAt))
     end
+    if e.source then t[#t + 1] = L["By the addon %s."]:format(e.source) end
     if e.lastSeen then t[#t + 1] = L["Seen again: %d, last on %s."]:format(e.encounterCount or 0, V3.FormatDate(e.lastSeen)) else t[#t + 1] = L["Not seen since."] end
     local former = Names.FormerShown(e.formerNames)
     if former ~= "" then t[#t + 1] = L["Formerly: %s."]:format(former) end

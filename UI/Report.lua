@@ -8,6 +8,12 @@ V3.On("BLACKLIST_ADDED", function(_, entry, why)
     if why == "user" then V3.Print(L["added %s"]:format(shown(entry))) end
 end)
 
+V3.On("FOREIGN_ADDED", function(title, count, entry)
+    local L = V3.L
+    if count == 1 then V3.Print(L["%s put %s on your blacklist."]:format(title, shown(entry)))
+    else V3.Print(L["%s put %d players on your blacklist."]:format(title, count)) end
+end)
+
 V3.On("BLACKLIST_REMOVED", function(_, entry, info)
     if info.why == "user" and not info.run then V3.Print(V3.L["removed %s"]:format(shown(entry))) end
 end)

@@ -30,6 +30,8 @@ local function exists(name)
     return ok and title ~= nil and reason ~= "MISSING"
 end
 
+Modules.Exists = exists
+
 function Modules.Installed(m) return (not m.retail or V3.flavor == "retail") and exists(m.folder) end
 function Modules.Loaded(m) return V3.IsAddOnLoaded(m.folder) end
 

@@ -117,6 +117,29 @@ end
 News.ENTRIES = {
     {
 
+        version = "3.1.0-beta.1", date = "2026-12-26",
+        sections = {
+            {
+                kind = "new",
+                items = {
+                    {
+                        en = "Other addons can show their settings in NBK: at the bottom of the settings under \"External modules\", in NBK's look and found by the search. Above each page NBK says who made it, and that it is not from the NBK team.",
+                        de = "Andere Addons können ihre Einstellungen in NBK zeigen: unten in den Einstellungen unter „Externe Module“, im Aussehen von NBK und mit der Suche zu finden. Über jeder Seite steht, von wem sie ist und dass sie nicht vom NBK-Team kommt.",
+                    },
+                    {
+                        en = "Other addons may put players on your blacklist, but only when you allow it: NBK asks once per addon, and you can change your mind on the addon's page. They can only add; who is on one of your lists stays as they are.",
+                        de = "Andere Addons dürfen Spieler auf deine Blacklist setzen, aber nur mit deiner Erlaubnis: NBK fragt einmal je Addon, und auf der Seite des Addons kannst du es dir anders überlegen. Sie können nur hinzufügen; wer schon auf einer deiner Listen steht, bleibt, wie er ist.",
+                    },
+                    {
+                        en = "What another addon added starts private, names the addon on the player card, and can be found by its name. \"Take back...\" on the addon's page removes the last batch again; what you changed yourself stays.",
+                        de = "Was ein anderes Addon eingetragen hat, ist zuerst privat, nennt das Addon auf der Spieler-Karte und lässt sich über dessen Namen finden. „Zurücknehmen...“ auf der Seite des Addons entfernt den letzten Schub wieder; was du selbst geändert hast, bleibt.",
+                    },
+                },
+            },
+        },
+    },
+    {
+
         version = "3.0.0", date = "2026-12-21",
         sections = {
             {
