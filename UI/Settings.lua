@@ -415,7 +415,7 @@ local function drawModules(y)
         t.border(on and "accent" or "line")
         t:SetAlpha(there and 1 or 0.45)
 
-        local why = not there and (m.retail and V3.flavor ~= "retail" and L["Only on Retail"] or L["Not installed"])
+        local why = not there and (M.Here(m) and L["Not installed"] or L["Only on Retail and WoW: Forever"])
         t.note:SetShown(why ~= false); t.note:SetText(why or "")
         t.link:SetShown(M.Loaded(m))
         t.h = 10 + math.ceil(ui:TextHeight(t.name)) + 4 + math.ceil(ui:TextHeight(t.what)) + 8 + 18 + 8

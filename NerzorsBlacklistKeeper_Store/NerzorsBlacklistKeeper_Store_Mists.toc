@@ -8,8 +8,11 @@
 ## Notes-itIT: Conserva i dati di Nerzors Blacklist Keeper. Necessario, lascialo attivo.
 ## Notes-ptBR: Guarda os dados do Nerzors Blacklist Keeper. Necessário, deixe ligado.
 ## Notes-ruRU: Хранит данные Nerzors Blacklist Keeper. Нужен, не выключайте его.
+## Notes-koKR: Nerzors Blacklist Keeper의 데이터를 보관합니다. 필요하므로 켜 두세요.
+## Notes-zhCN: 保存 Nerzors Blacklist Keeper 的数据。必需，请保持开启。
+## Notes-zhTW: 儲存 Nerzors Blacklist Keeper 的資料。必需，請保持開啟。
 ## Author: Nerzors
-## Version: 3.1.0-beta.1
+## Version: 3.1.0
 ## SavedVariables: NBKStoreDB, NBKBackupDB
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Classic
 ## Category: Social

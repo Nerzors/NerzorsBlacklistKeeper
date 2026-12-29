@@ -27,6 +27,9 @@ Locale.LANGUAGES = {
     { "itIT", "Italiano" },
     { "ptBR", "Português (Brasil)" },
     { "ruRU", "Русский" },
+    { "koKR", "한국어" },
+    { "zhCN", "简体中文" },
+    { "zhTW", "繁體中文" },
 }
 
 local FALLBACK = { esES = "esMX" }
@@ -51,6 +54,16 @@ function Locale.Name(code)
         if l[1] == code then return l[2] end
     end
     return code
+end
+
+local FONTS = { koKR = "Fonts\\2002.TTF", zhCN = "Fonts\\ARKai_T.ttf", zhTW = "Fonts\\ARHei.ttf" }
+Locale.FONTS = FONTS
+
+function Locale.Font(code) return FONTS[code] end
+
+function Locale.WindowFont()
+    local code = FONTS[current] and current or client
+    return FONTS[code], code == "zhCN" or code == "zhTW"
 end
 
 function Locale.Resolve(code)

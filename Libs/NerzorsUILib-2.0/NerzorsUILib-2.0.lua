@@ -21,7 +21,7 @@
 -- Nothing in here knows NBK. Texts come from the addon.
 
 local _, ns = ...
-local MAJOR, MINOR = "NerzorsUILib-2.0", 3
+local MAJOR, MINOR = "NerzorsUILib-2.0", 4
 local Lib = LibStub:NewLibrary(MAJOR, MINOR)
 -- nil when a newer copy is loaded: the other files of this one then do nothing
 ns.NerzorsUILib2 = Lib
@@ -53,10 +53,10 @@ function Lib:New(o)
         buttons = setmetatable({}, { __mode = "k" }),
     }, Lib.mt)
     -- Load the font file now, so the first text can be measured
-    local preload = UIParent:CreateFontString(nil, "BACKGROUND")
-    preload:SetFont(ui.font, 13, "")
-    preload:SetText(o.name)
-    preload:Hide()
+    ui.preload = UIParent:CreateFontString(nil, "BACKGROUND")
+    ui.preload:SetFont(ui.font, 13, "")
+    ui.preload:SetText(o.name)
+    ui.preload:Hide()
     -- The new scale counts from the next frame on
     local watch = CreateFrame("Frame")
     watch:RegisterEvent("UI_SCALE_CHANGED")
@@ -87,6 +87,31 @@ function M:SetScale(scale)
     self:Sharpen()
     self:Redraw()
     return true
+end
+
+-- Another font for every text made from now on: call it before the first window. A file the
+-- client does not have changes nothing. anywhere: lines may break inside a word, for
+-- languages without spaces. Returns whether it is the font now.
+function M:SetFont(file, anywhere)
+    local ok, done = pcall(self.preload.SetFont, self.preload, file, 13, "")
+    if not ok or done == false then
+        self.preload:SetFont(self.font, 13, "")
+        return false
+    end
+    self.font, self.anywhere = file, anywhere and true or false
+    return true
+end
+
+-- One text in another font (a language's own name, say); nil: back to the usual one
+function M:TextFont(fs, file)
+    file = file or self.font
+    if fs.fontFile == file then return end
+    local ok, done = pcall(fs.SetFont, fs, file, fs.fontSize or 13, "")
+    if not ok or done == false then
+        fs:SetFont(self.font, fs.fontSize or 13, "")
+        file = self.font
+    end
+    fs.fontFile = file
 end
 
 -- ─── Drawing again ──────────────────────────────────────────────────────

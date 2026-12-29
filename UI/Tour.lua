@@ -29,8 +29,9 @@ local function menuPlayer() return { key = Blacklist.SAMPLE .. "-menu", name = N
 
 local function gameText(parent, size)
     local fs = parent:CreateFontString(nil, "OVERLAY")
-    local cyrillic = V3.Locale.Current() == "ruRU" and V3.Locale.Client() ~= "ruRU"
-    fs:SetFont(not cyrillic and STANDARD_TEXT_FONT or ui.font, size, "")
+    local now = V3.Locale.Current()
+    local other = now ~= V3.Locale.Client() and (now == "ruRU" or V3.Locale.Font(now) ~= nil)
+    fs:SetFont(not other and STANDARD_TEXT_FONT or ui.font, size, "")
     fs:SetJustifyH("LEFT")
     fs:SetWordWrap(false)
     fs.fontSize = size

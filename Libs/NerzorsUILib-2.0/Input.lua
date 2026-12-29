@@ -86,7 +86,7 @@ function M:TabOrder(list)
     end
 end
 
--- { options = list of { key, label } or a function, onSelect(key), width, tip }
+-- { options = list of { key, label, font } (font: only for this label) or a function, onSelect(key), width, tip }
 -- b:Set(key) does not call back
 function M:Dropdown(parent, o)
     local ui = self
@@ -104,8 +104,9 @@ function M:Dropdown(parent, o)
     function b:Look() self.border(self.over and "accent" or "line") end
     function b:Set(key)
         self.key = key
-        local label = ""
-        for _, x in ipairs(list()) do if x[1] == key then label = x[2] end end
+        local label, font = "", nil
+        for _, x in ipairs(list()) do if x[1] == key then label, font = x[2], x[3] end end
+        ui:TextFont(self.text, font)
         self.text:SetText(label)
     end
     function b:Usable(on)
@@ -122,7 +123,7 @@ function M:Dropdown(parent, o)
     b:SetScript("OnClick", function(s)
         local items = {}
         for i, x in ipairs(list()) do
-            items[i] = { text = x[2], checked = x[1] == s.key, onClick = function()
+            items[i] = { text = x[2], font = x[3], checked = x[1] == s.key, onClick = function()
                 s:Set(x[1])
                 if o.onSelect then o.onSelect(x[1]) end
             end }

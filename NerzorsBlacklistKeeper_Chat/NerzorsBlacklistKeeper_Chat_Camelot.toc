@@ -8,8 +8,11 @@
 ## Notes-itIT: Modulo di Nerzors Blacklist Keeper: filtro parole e messaggi dei giocatori silenziati. Si attiva nelle impostazioni di NBK, in Moduli.
 ## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: filtro de palavras e as mensagens de jogadores silenciados. Ligue ou desligue nas configurações do NBK, em Módulos.
 ## Notes-ruRU: Модуль Nerzors Blacklist Keeper: фильтр слов и сообщения заглушённых игроков. Включается в параметрах NBK, в разделе «Модули».
+## Notes-koKR: Nerzors Blacklist Keeper 모듈: 단어 필터와 음소거한 플레이어의 메시지. NBK 설정의 모듈에서 켜고 끕니다.
+## Notes-zhCN: Nerzors Blacklist Keeper 的模块：词语过滤与已静音玩家的消息。可在 NBK 设置的“模块”中开关。
+## Notes-zhTW: Nerzors Blacklist Keeper 的模組：詞語過濾與已靜音玩家的訊息。可在 NBK 設定的「模組」中開關。
 ## Author: Nerzors
-## Version: 3.1.0-beta.1
+## Version: 3.1.0
 ## Dependencies: NerzorsBlacklistKeeper
 ## SavedVariables: NBKChatDB
 ## Group: NerzorsBlacklistKeeper
@@ -23,6 +26,9 @@ Locales\frFR.lua
 Locales\itIT.lua
 Locales\ptBR.lua
 Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
 Words.lua
 Messages.lua
 MessagesPage.lua

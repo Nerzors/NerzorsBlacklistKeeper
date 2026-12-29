@@ -115,6 +115,7 @@ local function build(ui)
             local r, item = row(i), self.items[i + self.offset]
             local h = item.separator and SEP or ROW
             r.item = item
+            ui:TextFont(r.text, item.font)
             r.text:SetText(item.separator and "" or item.text)
             r.text:ClearAllPoints()
             r.text:SetPoint("LEFT", item.title and 10 or 26, 0)
@@ -147,7 +148,7 @@ local function build(ui)
     return m
 end
 
--- items: { text, onClick, checked, disabled, danger, tip } | { text, title = true }
+-- items: { text, onClick, checked, disabled, danger, tip, font } | { text, title = true }
 -- | { separator = true }. anchor: below it; nil: at the mouse. It closes with
 -- its anchor, on a click elsewhere, with Esc.
 function M:Menu(anchor, items, minWidth)

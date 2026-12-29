@@ -57,7 +57,7 @@ local function yes(v) return v and "yes" or "no" end
 Diagnose.Add(10, "NBK", function(line, q)
     local version, build, _, toc = GetBuildInfo()
     line("version", V3.version, " client", V3.flavor, " build", version, build, " interface", toc, " project", WOW_PROJECT_ID)
-    line("language of the client", q(GetLocale()), " of NBK", q(V3.Locale.Current()), " ", date("%Y-%m-%d %H:%M"))
+    line("language of the client", q(GetLocale()), " of NBK", q(V3.Locale.Current()), " font", (V3.UI.font:match("[^\\]+$")), " ", date("%Y-%m-%d %H:%M"))
     line("state:", V3.asleep and "asleep: " .. V3.asleep or V3.ready and "awake" or "not logged in yet", " data:", V3.dbState, V3.Database.err or "")
     local w, h = GetPhysicalScreenSize()
     line(("screen %.0f x %.0f, UI scale %.4f, window scale %.2f, theme"):format(w, h, UIParent:GetEffectiveScale(), V3.UI.scale), q(V3.UI.theme))
@@ -127,6 +127,10 @@ Diagnose.Add(70, "what this client has", function(line)
     line(table.concat(has, ", "))
     line("public API:", yes(LibStub("LibNBKApi-1.0", true)))
 end)
+
+if V3.flavor == "forever" then
+    Diagnose.Add(76, "who list on Forever", function(line) V3.Who.Describe(line) end)
+end
 
 local KNOWN = { "!BugGrabber", "BugSack", "ElvUI", "EllesmereUI", "EllesmereUIGroupFinder", "totalRP3", "Plater", "Prat-3.0", "Chattynator", "Glass", "WIM", "ls_Glass", "PremadeGroupsFilter", "GlobalIgnoreList" }
 Diagnose.Add(80, "addons", function(line, q)

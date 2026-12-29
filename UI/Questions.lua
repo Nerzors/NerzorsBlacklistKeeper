@@ -76,6 +76,7 @@ local function ask()
     local keep = why
     local f = ui:Confirm({
         id = "reload", title = L["Reload the interface"], yes = L["Reload now"], no = L["Later"], text = table.concat(t, " "),
+        font = why.language and V3.Locale.Font(why.language),
         onYes = function() why = {}; V3.Print(L["Type /reload to finish."]) end,
         onNo = function() why = {} end,
     })

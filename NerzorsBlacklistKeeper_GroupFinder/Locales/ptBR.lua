@@ -15,4 +15,7 @@ V3.AddTexts("ptBR", {
     ["When a listed player wants to join your group: a line in the chat, red in the list."] = "Quando um jogador listado quer entrar no seu grupo: uma linha no bate-papo, em vermelho na lista.",
     ["Highlight remembered players"] = "Destacar jogadores favoritos",
     ["Green, with your rating."] = "Em verde, com sua avaliação.",
+
+    ["Mark listed players"] = "Marcar jogadores listados",
+    ["Red: the leader is on your blacklist. Only a red edge: another member is."] = "Em vermelho: o líder está na sua lista negra. Só uma borda vermelha: outro membro está.",
 })

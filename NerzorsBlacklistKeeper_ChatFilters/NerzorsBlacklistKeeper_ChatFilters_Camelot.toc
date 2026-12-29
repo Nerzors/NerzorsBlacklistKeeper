@@ -8,8 +8,11 @@
 ## Notes-itIT: Nessun codice. Conserva i dati di NBK 2 perché NBK possa trasferirli. Può restare attivo.
 ## Notes-ptBR: Sem código. Guarda os dados do NBK 2 para o NBK poder transferi-los. Pode ficar ligado.
 ## Notes-ruRU: Без кода. Хранит данные NBK 2, чтобы NBK мог их перенести. Можно не выключать.
+## Notes-koKR: 코드 없음. NBK가 가져올 수 있도록 NBK 2의 데이터를 보관합니다. 켜 두어도 됩니다.
+## Notes-zhCN: 不含代码。保存 NBK 2 的数据，以便 NBK 接收。可以保持开启。
+## Notes-zhTW: 不含程式碼。儲存 NBK 2 的資料，以便 NBK 接收。可以保持開啟。
 ## Author: Nerzors
-## Version: 3.1.0-beta.1
+## Version: 3.1.0
 ## LoadOnDemand: 1
 ## SavedVariables: NerzorsBlacklistKeeperChatFiltersDB, NerzorsBlacklistKeeperChatHistoryDB
 ## Group: NerzorsBlacklistKeeper

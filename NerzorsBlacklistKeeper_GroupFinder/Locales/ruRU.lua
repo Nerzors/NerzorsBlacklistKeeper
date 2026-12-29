@@ -15,4 +15,7 @@ V3.AddTexts("ruRU", {
     ["When a listed player wants to join your group: a line in the chat, red in the list."] = "Когда игрок из списка хочет вступить в вашу группу: строка в чате, красным в списке.",
     ["Highlight remembered players"] = "Выделять игроков из избранного",
     ["Green, with your rating."] = "Зелёным, с вашей оценкой.",
+
+    ["Mark listed players"] = "Отмечать игроков из списка",
+    ["Red: the leader is on your blacklist. Only a red edge: another member is."] = "Красным: лидер в вашем блэклисте. Только красный край: в нём другой участник.",
 })

@@ -15,4 +15,7 @@ V3.AddTexts("enUS", {
     ["When a listed player wants to join your group: a line in the chat, red in the list."] = true,
     ["Highlight remembered players"] = true,
     ["Green, with your rating."] = true,
+
+    ["Mark listed players"] = true,
+    ["Red: the leader is on your blacklist. Only a red edge: another member is."] = true,
 })

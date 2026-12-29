@@ -1,0 +1,34 @@
+## Interface: 16001
+## Title: |cff48a8dcNerzors|r|cffbe4ae9BlacklistKeeper|r - Group finder
+## Notes: Module of Nerzors Blacklist Keeper: marks and warnings in the group finder (WoW: Forever). Switch it in NBK's settings under Modules.
+## Notes-deDE: Modul von Nerzors Blacklist Keeper: Markierungen und Warnungen in der Gruppensuche (WoW: Forever). Geschaltet wird es in NBKs Einstellungen unter Module.
+## Notes-esMX: Módulo de Nerzors Blacklist Keeper: marcas y advertencias en el buscador de grupos (WoW: Forever). Cámbialo en la configuración de NBK, en Módulos.
+## Notes-esES: Módulo de Nerzors Blacklist Keeper: marcas y advertencias en el buscador de grupos (WoW: Forever). Cámbialo en la configuración de NBK, en Módulos.
+## Notes-frFR: Module de Nerzors Blacklist Keeper : marques et avertissements dans la recherche de groupe (WoW: Forever). Se règle dans les réglages de NBK, sous Modules.
+## Notes-itIT: Modulo di Nerzors Blacklist Keeper: segni e avvisi nella ricerca gruppi (WoW: Forever). Si attiva nelle impostazioni di NBK, in Moduli.
+## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: marcas e avisos no Localizador de Grupos (WoW: Forever). Ligue ou desligue nas configurações do NBK, em Módulos.
+## Notes-ruRU: Модуль Nerzors Blacklist Keeper: метки и предупреждения в поиске группы (WoW: Forever). Включается в параметрах NBK, в разделе «Модули».
+## Notes-koKR: Nerzors Blacklist Keeper 모듈: 파티 찾기의 표시와 경고 (WoW: Forever). NBK 설정의 모듈에서 켜고 끕니다.
+## Notes-zhCN: Nerzors Blacklist Keeper 的模块：队伍查找器中的标记与警告（WoW: Forever）。可在 NBK 设置的“模块”中开关。
+## Notes-zhTW: Nerzors Blacklist Keeper 的模組：隊伍搜尋器中的標記與警告（WoW: Forever）。可在 NBK 設定的「模組」中開關。
+## Author: Nerzors
+## Version: 3.1.0
+## Dependencies: NerzorsBlacklistKeeper
+## SavedVariables: NerzorsBlacklistKeeperGroupFinderDB
+## Group: NerzorsBlacklistKeeper
+## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Forever
+## Category: Social
+
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esMX.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Marks.lua
+Forever.lua

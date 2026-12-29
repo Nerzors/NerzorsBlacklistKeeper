@@ -55,7 +55,7 @@ do
         list[#list + 1] = { type = "module", module = m, name = m.name, text = m.text,
             dep = function() return M.Installed(m) end,
             tag = function()
-                if m.retail and V3.flavor ~= "retail" then return "Only on Retail" end
+                if not M.Here(m) then return "Only on Retail and WoW: Forever" end
                 if not M.Installed(m) then return "Not installed" end
                 if M.On(m) ~= M.Loaded(m) then return M.On(m) and "On after reloading" or "Off after reloading" end
             end }
@@ -82,6 +82,9 @@ add("warn", "Guilds on your blacklist", {
     sw("guilds.warn", "Warn about members in my group", "As for players, once the game tells their guild.", { dep = "warn.group" }),
     sw("guilds.decline", "Decline invites into such a guild", "NBK declines them for you."),
     sw("guilds.who", "Mark them in the /who list", "Their rows turn red."),
+})
+add("warn", "In the /who list", {
+    sw("who.players", "Mark listed and remembered players", "Red when on your blacklist, green when remembered."),
 })
 add("warn", "New names", {
     sw("names.askRename", "Ask when a player has a new name", "NBK knows a character by its ID, also after a rename. Never in combat.", { words = "rename" }),
@@ -122,7 +125,7 @@ local function themes()
 end
 local function languages()
     local t = { { "auto", "Automatic" } }
-    for _, l in ipairs(V3.Locale.Available()) do t[#t + 1] = { l[1], l[2] } end
+    for _, l in ipairs(V3.Locale.Available()) do t[#t + 1] = { l[1], l[2], V3.Locale.Font(l[1]) } end
     return t
 end
 local function pages()
@@ -213,7 +216,7 @@ end
 function Options.Choices(x)
     local list = type(x.choices) == "function" and x.choices() or x.choices
     local t = {}
-    for i, c in ipairs(list) do t[i] = { c[1], Options.Text(x, c[2]) } end
+    for i, c in ipairs(list) do t[i] = { c[1], Options.Text(x, c[2]), c[3] } end
     return t
 end
 

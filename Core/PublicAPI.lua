@@ -21,7 +21,7 @@
 --   changes.
 --     1  name queries, iterators, events
 --     2  unit queries (Is/GetUnit...), FromUnitName, names from a unit on WoW: Forever
---     3  a page in NBK's settings, players onto the blacklist (NBK 3.1)
+--     3  a page in NBK's settings, players onto the blacklist, GetLanguage (NBK 3.1)
 --
 -- ─── Reading ────────────────────────────────────────────────────────────
 --
@@ -65,6 +65,15 @@
 --       addedBy, lastSeen, encounterCount, pinned, source }
 --     classColor is "rrggbb". source: the title of the addon that added it, or nil. A reason NBK brings along is its English text.
 --
+-- ─── Language ───────────────────────────────────────────────────────────
+--
+--   NBKApi:GetLanguage() -> "enUS", "deDE", "frFR", ...                     (VERSION 3)
+--       The language NBK speaks: the user can choose another one than the game's. Texts of
+--       yours inside NBK (settings page) fit when they follow it, not GetLocale(). It is
+--       right once NBK's saved data is there - with NBK in your OptionalDeps from your
+--       first line on - and changes only with a reload. 3.1.0-beta.1 does not have it yet:
+--       ask for the function, not only for the VERSION.
+
 -- ─── WoW: Forever ───────────────────────────────────────────────────────
 --
 --   Characters have a first and a second name there and no realm: NBK keeps
@@ -239,6 +248,15 @@ function Api:GetRecents()
     local out = {}
     for i, entry in ipairs(V3.Recents and V3.Recents.All() or NONE) do out[i] = copy(entry) end
     return out
+end
+
+-- ─── Language ───────────────────────────────────────────────────────────
+
+-- A client in a language NBK has no texts for: NBK speaks English there
+function Api:GetLanguage()
+    local current = V3.Locale.Current()
+    for _, l in ipairs(V3.Locale.Available()) do if l[1] == current then return current end end
+    return "enUS"
 end
 
 -- ─── Settings ───────────────────────────────────────────────────────────

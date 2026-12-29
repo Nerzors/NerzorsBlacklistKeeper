@@ -8,8 +8,11 @@
 ## Notes-itIT: Ricorda con chi non vuoi più giocare: avvisi nel tuo gruppo, chat silenziata, le tue note.
 ## Notes-ptBR: Lembre com quem você não quer mais jogar: avisos no seu grupo, bate-papo silenciado, suas notas.
 ## Notes-ruRU: Запоминайте, с кем больше не хотите играть: предупреждения в группе, заглушённый чат, ваши заметки.
+## Notes-koKR: 다시 함께하고 싶지 않은 사람을 기록하세요: 파티 경고, 대화 음소거, 나만의 메모.
+## Notes-zhCN: 记下你不想再一起玩的人：队伍警告、聊天静音和你的备注。
+## Notes-zhTW: 記下你不想再一起玩的人：隊伍警告、聊天靜音和你的備註。
 ## Author: Nerzors
-## Version: 3.1.0-beta.1
+## Version: 3.1.0
 ## Dependencies: NerzorsBlacklistKeeper_Store
 ## SavedVariables: NBKDB
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Classic
@@ -49,6 +52,9 @@ Locales\frFR.lua
 Locales\itIT.lua
 Locales\ptBR.lua
 Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
 Core\Modules.lua
 Core\WhatsNew.lua
 Services\Names.lua

@@ -25,6 +25,7 @@ V3.DEFAULTS = {
     ["guilds.warn"]    = true,
     ["guilds.decline"] = true,
     ["guilds.who"]     = true,
+    ["who.players"]    = true,
 
     ["requests.trade"] = true,
     ["requests.party"] = true,

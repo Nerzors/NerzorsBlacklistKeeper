@@ -7,6 +7,7 @@ V3.Intro = Intro
 local WIDTH, HEIGHT, CW = 880, 600, 820
 local f, st
 
+local FOREVER = V3.flavor == "forever"
 local PRESETS = {
     { key = "core", icon = "intro-core", name = "Just the blacklist", text = "Add players and get warned. All modules off.", mods = {} },
     { key = "group", icon = "intro-group", name = "Groups and dungeons", text = "See whom you play with, and remember good players.", mods = { "groupFinder", "people" } },
@@ -19,8 +20,9 @@ local ABOUT = {
     core = { what = "Add players, with a reason and a note. NBK warns you when you meet them again.",
         where = "Main window, \"Blacklist\", and right-click on a player",
         rows = { { "Morthak", "leaves the dungeon", "danger" }, { "Grimtooth", "insults others", "danger" } } },
-    groupFinder = { what = "Marks groups in the group finder whose leader is on your blacklist, and warns about applicants.",
-        where = "Right in the group finder", rows = { { "Morthak", "The Necrotic Wake", "danger" }, { "Elunara", "Ara-Kara" }, { "Brunhild", "", "ok", 5 } } },
+    groupFinder = { what = FOREVER and "Marks groups in the group finder when their leader or a member is on your blacklist."
+            or "Marks groups in the group finder whose leader is on your blacklist, and warns about applicants.",
+        where = "Right in the group finder", rows = { { "Morthak", FOREVER and "" or "The Necrotic Wake", "danger" }, { "Elunara", FOREVER and "" or "Ara-Kara" }, { "Brunhild", "", "ok", 5 } } },
     people = { what = "Who was in your groups lately, and good players with stars and a note: the counterpart to the blacklist.",
         where = "Main window, \"Recent groups\" and \"Remember\"", rows = { { "Brunhild", "", "ok", 5 }, { "Elunara", "10 min. ago" }, { "Siv", "", "ok", 4 } } },
     chat = { what = "Hides or censors messages with words you choose, and keeps the messages of muted players.",
@@ -108,7 +110,7 @@ end
 local function languages()
     local L = V3.L
     local t = { { "auto", L["Automatic"] } }
-    for _, l in ipairs(V3.Locale.Available()) do t[#t + 1] = { l[1], l[2] } end
+    for _, l in ipairs(V3.Locale.Available()) do t[#t + 1] = { l[1], l[2], V3.Locale.Font(l[1]) } end
     return t
 end
 

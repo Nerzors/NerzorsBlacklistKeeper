@@ -10,6 +10,7 @@ local WIDTH, PAD, TOP, SHIFT = 400, 26, 52, 24
 -- ui:Confirm({
 --     id       one window per id; asking again replaces the open question, which
 --              then counts as No. Another id opens its own window beside it
+--     font                 of the text, when it is not the usual one
 --     title, text, yes, no,      yes = false: just the No button, to close it
 --     onYes, onNo          No, Esc and the close button
 --     extra, onExtra       third button, e.g. "Show entries"; no onNo
@@ -105,6 +106,7 @@ function M:Confirm(o)
     end
     f.o, f.answered = o, false
     f:SetTitle(o.title or "")
+    self:TextFont(f.text, o.font)
     f.text:SetText(o.text or "")
     local yes = o.yes or self.texts.yes or YES
     f.yes:Label(yes, 80); f.yesDanger:Label(yes, 80)

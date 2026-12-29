@@ -117,11 +117,21 @@ end
 News.ENTRIES = {
     {
 
-        version = "3.1.0-beta.1", date = "2026-12-26",
+        version = "3.1.0", date = "2026-12-29",
         sections = {
             {
                 kind = "new",
                 items = {
+                    {
+                        en = "NBK in the group finder of WoW: Forever: groups with a listed leader turn red, a red edge means another member is listed, and remembered leaders are green with your stars. Point at a group to see who and why.",
+                        de = "NBK in der Gruppensuche von WoW: Forever: Gruppen mit gelistetem Anführer werden rot, ein roter Rand heißt, ein anderes Mitglied ist gelistet, und gemerkte Anführer sind grün mit deinen Sternen. Fahr mit der Maus über eine Gruppe, um zu sehen, wer und warum.",
+                        flavor = "forever", module = "groupFinder", go = "settings:warn",
+                    },
+                    {
+                        en = "Players in /who: listed ones are red, remembered ones green. Until now only guilds were marked. You can switch it off under \"Warnings\".",
+                        de = "Spieler in /who: gelistete sind rot, gemerkte grün. Bisher wurden nur Gilden markiert. Abschalten kannst du es unter „Warnungen“.",
+                        go = "settings:warn",
+                    },
                     {
                         en = "Other addons can show their settings in NBK: at the bottom of the settings under \"External modules\", in NBK's look and found by the search. Above each page NBK says who made it, and that it is not from the NBK team.",
                         de = "Andere Addons können ihre Einstellungen in NBK zeigen: unten in den Einstellungen unter „Externe Module“, im Aussehen von NBK und mit der Suche zu finden. Über jeder Seite steht, von wem sie ist und dass sie nicht vom NBK-Team kommt.",
@@ -133,6 +143,21 @@ News.ENTRIES = {
                     {
                         en = "What another addon added starts private, names the addon on the player card, and can be found by its name. \"Take back...\" on the addon's page removes the last batch again; what you changed yourself stays.",
                         de = "Was ein anderes Addon eingetragen hat, ist zuerst privat, nennt das Addon auf der Spieler-Karte und lässt sich über dessen Namen finden. „Zurücknehmen...“ auf der Seite des Addons entfernt den letzten Schub wieder; was du selbst geändert hast, bleibt.",
+                    },
+                    {
+                        en = "NBK speaks Korean and Chinese (simplified and traditional). These are machine-translated drafts; corrections are welcome.",
+                        de = "NBK spricht Koreanisch und Chinesisch (vereinfacht und traditionell). Das sind maschinelle Entwürfe, Korrekturen sind willkommen.",
+                        go = "settings:look",
+                    },
+                },
+            },
+            {
+                kind = "note",
+                items = {
+                    {
+                        en = "NBK 2 switched the module \"Group finder\" off on Forever. If it is still off, switch it on under \"Modules\" and reload once.",
+                        de = "NBK 2 hat das Modul „Gruppensuche“ auf Forever abgeschaltet. Ist es noch aus, schalte es unter „Module“ ein und lade einmal neu.",
+                        flavor = "forever", go = "settings:modules",
                     },
                 },
             },

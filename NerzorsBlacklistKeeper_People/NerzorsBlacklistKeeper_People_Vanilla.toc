@@ -8,8 +8,11 @@
 ## Notes-itIT: Modulo di Nerzors Blacklist Keeper: preferiti e gruppi recenti. Si attiva nelle impostazioni di NBK, in Moduli.
 ## Notes-ptBR: Módulo do Nerzors Blacklist Keeper: favoritos e grupos recentes. Ligue ou desligue nas configurações do NBK, em Módulos.
 ## Notes-ruRU: Модуль Nerzors Blacklist Keeper: избранное и недавние группы. Включается в параметрах NBK, в разделе «Модули».
+## Notes-koKR: Nerzors Blacklist Keeper 모듈: 기억한 플레이어와 최근 파티. NBK 설정의 모듈에서 켜고 끕니다.
+## Notes-zhCN: Nerzors Blacklist Keeper 的模块：已记住的玩家与最近队伍。可在 NBK 设置的“模块”中开关。
+## Notes-zhTW: Nerzors Blacklist Keeper 的模組：已記住的玩家與最近隊伍。可在 NBK 設定的「模組」中開關。
 ## Author: Nerzors
-## Version: 3.1.0-beta.1
+## Version: 3.1.0
 ## Dependencies: NerzorsBlacklistKeeper
 ## Group: NerzorsBlacklistKeeper
 ## IconTexture: Interface\AddOns\NerzorsBlacklistKeeper\Media\Brand\Logo_Classic
@@ -23,6 +26,9 @@ Locales\frFR.lua
 Locales\itIT.lua
 Locales\ptBR.lua
 Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
 Remember.lua
 Rate.lua
 RememberPage.lua

@@ -21,6 +21,9 @@ V3.UI = LibStub("NerzorsUILib-2.0"):New({
 
 V3.WhenOpen(function()
     local L = V3.L
+
+    local font, anywhere = V3.Locale.WindowFont()
+    if font then V3.UI:SetFont(font, anywhere) end
     V3.UI.texts = { close = L["Close"], yes = L["Yes"], no = L["No"], copy = L["Press Ctrl+C to copy, Esc to close."] }
 end)
 

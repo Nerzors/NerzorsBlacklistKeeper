@@ -27,11 +27,12 @@
 </div>
 
 > [!NOTE]
-> **NBK 3.0 is here.** Rebuilt from the inside out: a new window, a start page, the player
-> card, one search for all lists, settings ordered by task and eight languages.
-> **Coming from NBK 2 or Core-Only?** There is nothing to do: at its first start NBK 3.0
+> **New in NBK 3.1:** the group finder on WoW: Forever, listed and remembered players marked in
+> `/who`, Korean and Chinese, and a safe place for other addons in NBK:
+> [patch notes](https://blacklistkeeper.com/en/patch-notes/v3-1-0).
+> **Coming from NBK 2 or Core-Only?** There is nothing to do: at its first start NBK 3
 > takes over your lists and settings by itself, and NBK 2's data stays as it was.
-> What's new and where your settings are now: [patch notes](https://blacklistkeeper.com/en/patch-notes/v3-0-0).
+> Where your settings are now: [patch notes of 3.0](https://blacklistkeeper.com/en/patch-notes/v3-0-0).
 
 > *"Trust is earned in dungeons and lost in one bad behavior."*
 
@@ -75,8 +76,9 @@ Light's judgment, plus a mute button.
   kept, too.
 - **Chat filter & messages** - a word filter, and a page that keeps what NBK hid from muted
   players.
-- **Group finder** - warnings for listed players in the Premade Group Finder and in
-  applications to your group (Retail).
+- **Group finder** - marks groups with listed or remembered players on Retail and WoW: Forever,
+  and warns when you apply or a listed player applies to your group (Retail).
+- **/who list** - listed players in red, remembered ones in green.
 - **Sharing** - send your blacklist and Remember list to your guild, group, friends or one
   player, over Battle.net too. Nothing changes without your click.
 - **Statistics you can click** - a bar opens the blacklist with exactly these players.
@@ -106,7 +108,7 @@ The whole guide with live demos: [blacklistkeeper.com/en/docs](https://blacklist
    ├── NerzorsBlacklistKeeper_People         (Remember & groups)
    ├── NerzorsBlacklistKeeper_Chat           (chat filter & messages)
    ├── NerzorsBlacklistKeeper_IgnoreManager  (ignore lists of all characters)
-   ├── NerzorsBlacklistKeeper_GroupFinder    (group finder, Retail only)
+   ├── NerzorsBlacklistKeeper_GroupFinder    (group finder, Retail and WoW: Forever)
    ├── NerzorsBlacklistKeeper_Sync           (sharing)
    ├── NerzorsBlacklistKeeper_ChatFilters    ┐
    ├── NerzorsBlacklistKeeper_Recents        ├ data from NBK 2 - no code, for the takeover
@@ -129,7 +131,7 @@ The whole guide with live demos: [blacklistkeeper.com/en/docs](https://blacklist
 | `_People` | Remember & groups: star ratings, group rating, Mythic+ question *(Retail)*, recent groups. | Optional |
 | `_Chat` | Chat filter & messages: word filter and message history of muted players. | Optional |
 | `_IgnoreManager` | The ignore lists of all your characters, and tools for them. | Optional |
-| `_GroupFinder` | Warnings in the Premade Group Finder. *(Retail only)* | Optional |
+| `_GroupFinder` | Marks and warnings in the group finder. *(Retail and WoW: Forever)* | Optional |
 | `_Sync` | Sharing with guild, group, friends and Battle.net friends. | Optional |
 | `_ChatFilters`, `_Recents`, `_RememberMe` | Data from NBK 2: no code, they only keep the old data for the takeover. They can stay on. | - |
 
@@ -159,8 +161,10 @@ Addons by others:
 | [tRP3_NBK](https://github.com/Nerzors/tRP3_NBK) | Veplo | Total RP 3 integration - surfaces blacklist status inside TRP3 profiles |
 
 **For addon developers:** NBK comes with `LibNBKApi-1.0` for Plater scripts, WeakAuras or
-your own UI. It reads the lists and reports changes; it can't write anything. The interface
-is unchanged in 3.0. Own pages in NBK's settings come back with 3.1.0.
+your own UI. It reads the lists and reports changes. Since NBK 3.1 (`NBKApi.VERSION >= 3`) your
+addon can also show a page of its own in NBK's settings and, when the player allows it, put
+players on the blacklist. It can only add, never change or remove. Guide with examples:
+[for developers](https://blacklistkeeper.com/en/docs/developers).
 
 ```lua
 local NBKApi = LibStub and LibStub("LibNBKApi-1.0", true)
@@ -185,6 +189,9 @@ The language follows your game client, or pick one under Settings > "Look" > "La
 | Spanish (Latin America) (`esMX`) | Full |
 | Spanish (Spain) (`esES`) | Full |
 | Russian (`ruRU`) | Community review |
+| Korean (`koKR`) | Community review |
+| Chinese, simplified (`zhCN`) | Community review |
+| Chinese, traditional (`zhTW`) | Community review |
 | Other locales | Fall back to English |
 
 *Community review* means the translation is complete but hasn't been proofread by a native

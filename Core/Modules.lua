@@ -6,7 +6,7 @@ V3.Modules = Modules
 local function folder(key) return V3.name .. "_" .. key end
 
 Modules.LIST = {
-    { key = "groupFinder", folder = folder("GroupFinder"), name = "Group finder", text = "Marks and warnings in the group finder", icon = "nav-groupfinder", page = "warn", retail = true },
+    { key = "groupFinder", folder = folder("GroupFinder"), name = "Group finder", text = "Marks and warnings in the group finder", icon = "nav-groupfinder", page = "warn", only = { retail = true, forever = true } },
     { key = "people", folder = folder("People"), name = "Remember & groups", text = "Recent groups, and good players with stars", icon = "nav-remember", page = "people" },
     { key = "chat", folder = folder("Chat"), name = "Chat filter & messages", text = "Word filter and message history", icon = "nav-chat", page = "chat" },
     { key = "ignoreManager", folder = folder("IgnoreManager"), name = "Ignore manager", text = "Ignore lists of all characters", icon = "nav-ignore", page = "ignore" },
@@ -32,7 +32,8 @@ end
 
 Modules.Exists = exists
 
-function Modules.Installed(m) return (not m.retail or V3.flavor == "retail") and exists(m.folder) end
+function Modules.Here(m) return not m.only or m.only[V3.flavor] == true end
+function Modules.Installed(m) return Modules.Here(m) and exists(m.folder) end
 function Modules.Loaded(m) return V3.IsAddOnLoaded(m.folder) end
 
 local function wanted()

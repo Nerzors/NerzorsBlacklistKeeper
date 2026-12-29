@@ -214,7 +214,8 @@ function M:Text(parent, text, size, key, justify)
     fs:SetFont(self.font, size or 13, "")
     fs:SetJustifyH(justify or "LEFT")
     fs:SetSpacing(2)
-    fs.fontSize = size or 13
+    fs.fontSize, fs.fontFile = size or 13, self.font
+    if self.anywhere and fs.SetNonSpaceWrap then fs:SetNonSpaceWrap(true) end
     fs:SetText(text or "")
     self:Paint(fs, "text", key or "text")
     return fs
@@ -247,7 +248,8 @@ end
 local function estimate(text, size)
     text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
     local _, n = text:gsub("[^\128-\191]", "")
-    return n * size * 0.62
+    local _, wide = text:gsub("[\227-\237][\128-\191][\128-\191]", "")     -- Korean, Chinese
+    return (n + wide * 0.6) * size * 0.62
 end
 
 local function late(ui, fs)
